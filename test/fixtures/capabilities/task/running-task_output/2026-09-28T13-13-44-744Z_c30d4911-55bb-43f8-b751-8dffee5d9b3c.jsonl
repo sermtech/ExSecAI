@@ -1,0 +1,2 @@
+{"type":"assistant","role":"assistant","content":[{"type":"text","text":"Starting the weekly digest."}]}
+{"type":"assistant","role":"assistant","content":[{"type":"tool_use","name":"memory_search","input":{"query":"weekly digest"}}]}

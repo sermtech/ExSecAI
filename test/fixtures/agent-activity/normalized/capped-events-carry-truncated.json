@@ -1,0 +1,30 @@
+{
+  "name": "capped events (as capActivityEvent sends them on the wire) carry `truncated`, and it lands on the item",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 7000
+  },
+  "events": [
+    { "type": "thinking_start" },
+    { "type": "thinking_delta", "delta": "head of a long thought", "truncated": 40 },
+    { "type": "thinking_delta", "delta": "", "truncated": 10 },
+    { "type": "thinking_end" },
+    { "type": "tool_start", "stepId": "w1", "tool": "write", "input": "{\"path\":\"big.txt\",\"content\":\"aaaa", "truncated": { "input": 900 } },
+    { "type": "tool_update", "stepId": "w1", "output": "partial head", "truncated": { "output": 5 } },
+    { "type": "tool_end", "stepId": "w1", "outcome": "ok", "output": "final head", "truncated": { "output": 1200 } }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      { "kind": "thinking", "text": "head of a long thought", "truncated": 50 },
+      {
+        "kind": "tool", "stepId": "w1", "tool": "write", "input": "{\"path\":\"big.txt\",\"content\":\"aaaa",
+        "status": "done", "startedAt": 7000, "endedAt": 7000, "output": "final head",
+        "truncated": { "input": 900, "output": 1200 }
+      }
+    ]
+  }
+}

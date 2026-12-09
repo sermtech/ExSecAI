@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Error Test Page</title></head>
+<body>
+  <h1>Error Page</h1>
+  <script>
+    // Intentional JS error for T19.2 testing
+    setTimeout(function() {
+      throw new Error('intentional-test-error');
+    }, 100);
+  </script>
+</body>
+</html>

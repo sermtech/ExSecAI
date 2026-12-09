@@ -1,0 +1,304 @@
+{
+  "id": "wf_mm9gz5ra3t97e9",
+  "name": "Example Family Co - 90-Day Digital Product & Library Class Expansion Plan",
+  "version": 1,
+  "createdAt": "2026-03-02T17:45:31.366Z",
+  "briefPath": "project-brief.md",
+  "context": {
+    "sharedDir": "context/",
+    "skills": []
+  },
+  "budget": null,
+  "budgetAction": "halt",
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Foundation & Research",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-1a",
+          "name": "Brand Assessment & Refresh",
+          "agent": "pi",
+          "agentPersona": "agents/designer.md",
+          "prdFile": "branches/branch-1a/prd.md",
+          "contextDir": "branches/branch-1a/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1b",
+          "name": "Marketplace Research",
+          "agent": "pi",
+          "agentPersona": "agents/market-researcher.md",
+          "prdFile": "branches/branch-1b/prd.md",
+          "contextDir": "branches/branch-1b/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1c",
+          "name": "Library Landscape",
+          "agent": "pi",
+          "agentPersona": "agents/outreach-specialist.md",
+          "prdFile": "branches/branch-1c/prd.md",
+          "contextDir": "branches/branch-1c/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1d",
+          "name": "Funnel Planning",
+          "agent": "pi",
+          "agentPersona": "agents/funnel-builder.md",
+          "prdFile": "branches/branch-1d/prd.md",
+          "contextDir": "branches/branch-1d/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-1",
+        "evaluator": "agents/gate-evaluator-phase1.md",
+        "criteria": [
+          "Brand assessment complete with updated style guide reflecting existing warm, family-friendly aesthetic",
+          "Marketplace research identifies 15+ competitor products on Etsy/Gumroad with pricing analysis and keyword recommendations",
+          "Library outreach list contains 10+ target libraries in Hudson/MA area with contact names, emails, and program coordinator details",
+          "Updated funnel plan documented including how existing lead magnet integrates with new product sales"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "Product Creation",
+      "dependsOn": [
+        "phase-1"
+      ],
+      "branches": [
+        {
+          "id": "branch-2a",
+          "name": "eBook 1 - Newborn Sleep Foundations",
+          "agent": "pi",
+          "agentPersona": "agents/content-writer.md",
+          "prdFile": "branches/branch-2a/prd.md",
+          "contextDir": "branches/branch-2a/context/",
+          "maxIterations": 12,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2b",
+          "name": "eBook 2 - Toddler Sleep Solutions",
+          "agent": "pi",
+          "agentPersona": "agents/content-writer.md",
+          "prdFile": "branches/branch-2b/prd.md",
+          "contextDir": "branches/branch-2b/context/",
+          "maxIterations": 12,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2c",
+          "name": "Existing Product Refresh",
+          "agent": "pi",
+          "agentPersona": "agents/content-writer.md",
+          "prdFile": "branches/branch-2c/prd.md",
+          "contextDir": "branches/branch-2c/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2d",
+          "name": "Checklists Design",
+          "agent": "pi",
+          "agentPersona": "agents/designer.md",
+          "prdFile": "branches/branch-2d/prd.md",
+          "contextDir": "branches/branch-2d/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2e",
+          "name": "Marketplace Listings",
+          "agent": "pi",
+          "agentPersona": "agents/funnel-builder.md",
+          "prdFile": "branches/branch-2e/prd.md",
+          "contextDir": "branches/branch-2e/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-2",
+        "evaluator": "agents/gate-evaluator-phase2.md",
+        "criteria": [
+          "2 NEW eBooks written, edited, proofread, and saved as properly formatted PDFs with professional covers",
+          "Existing \"Potty Training Success eBook\" refreshed with marketplace-optimized content and new cover design",
+          "All 4 checklists designed, tested for printability, and exported as PDFs",
+          "All 6 products (2 new eBooks + 1 refreshed eBook + 4 checklists + 1 existing sleep guide) uploaded to both Etsy and Gumroad with SEO-optimized titles, descriptions, tags, and competitive pricing"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-3",
+      "name": "Marketing & Classes",
+      "dependsOn": [
+        "phase-2"
+      ],
+      "branches": [
+        {
+          "id": "branch-3a",
+          "name": "Library Outreach",
+          "agent": "pi",
+          "agentPersona": "agents/outreach-specialist.md",
+          "prdFile": "branches/branch-3a/prd.md",
+          "contextDir": "branches/branch-3a/context/",
+          "maxIterations": 12,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3b",
+          "name": "Social Media",
+          "agent": "pi",
+          "agentPersona": "agents/funnel-builder.md",
+          "prdFile": "branches/branch-3b/prd.md",
+          "contextDir": "branches/branch-3b/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3c",
+          "name": "Paid Ads",
+          "agent": "pi",
+          "agentPersona": "agents/funnel-builder.md",
+          "prdFile": "branches/branch-3c/prd.md",
+          "contextDir": "branches/branch-3c/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3d",
+          "name": "Class Materials",
+          "agent": "pi",
+          "agentPersona": "agents/content-writer.md",
+          "prdFile": "branches/branch-3d/prd.md",
+          "contextDir": "branches/branch-3d/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-3",
+        "evaluator": "agents/gate-evaluator-phase3.md",
+        "criteria": [
+          "Three library partnerships confirmed with signed agreements and scheduled class dates (4-week series)",
+          "Social media profiles refreshed with 9+ posts promoting new products and library classes across Instagram, Facebook, Pinterest",
+          "Paid ads launched with tracking pixels installed, budget allocated, and creative highlighting both Etsy/Gumroad products and library class registrations",
+          "Class materials complete (slide deck, handouts including Sleep Schedule Guide, sign-up form capturing email, delivery script)"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-4",
+      "name": "Execution & Optimization",
+      "dependsOn": [
+        "phase-3"
+      ],
+      "branches": [
+        {
+          "id": "branch-4a",
+          "name": "Deliver Classes",
+          "agent": "pi",
+          "agentPersona": "agents/outreach-specialist.md",
+          "prdFile": "branches/branch-4a/prd.md",
+          "contextDir": "branches/branch-4a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-4b",
+          "name": "Monitor Funnel",
+          "agent": "pi",
+          "agentPersona": "agents/funnel-builder.md",
+          "prdFile": "branches/branch-4b/prd.md",
+          "contextDir": "branches/branch-4b/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-4c",
+          "name": "Sales Tracking",
+          "agent": "pi",
+          "agentPersona": "agents/market-researcher.md",
+          "prdFile": "branches/branch-4c/prd.md",
+          "contextDir": "branches/branch-4c/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-4d",
+          "name": "90-Day Report",
+          "agent": "pi",
+          "agentPersona": "agents/market-researcher.md",
+          "prdFile": "branches/branch-4d/prd.md",
+          "contextDir": "branches/branch-4d/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-4",
+        "evaluator": "agents/gate-evaluator-phase4.md",
+        "criteria": [
+          "All 4 library classes delivered with 15+ attendees per session",
+          "300+ email leads captured via Sleep Schedule Guide distribution and class sign-ups",
+          "$2,500+ in digital product revenue generated across Etsy and Gumroad",
+          "90-day report complete with ROI analysis, funnel conversion metrics, and next-quarter recommendations (expanding to more libraries, additional product bundles, etc.)"
+        ],
+        "actionOnFail": "halt",
+        "maxRetries": 1,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    }
+  ]
+}

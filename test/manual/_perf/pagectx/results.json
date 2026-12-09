@@ -1,0 +1,212 @@
+[
+  {
+    "model": "haiku",
+    "variant": "v0",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "5.00",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky Crisp",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "wrong",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "haiku",
+    "variant": "v1",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "5.00",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky Crisp",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "wrong",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "haiku",
+    "variant": "v2",
+    "error": null,
+    "answers": {
+      "Q1": "High",
+      "Q2": "3",
+      "Q3": "on",
+      "Q4": "10",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky Crisp",
+      "Q6": "unknown"
+    },
+    "scored": {
+      "Q1": "correct",
+      "Q2": "correct",
+      "Q3": "correct",
+      "Q4": "correct",
+      "Q5": "correct",
+      "Q6": "unknown"
+    }
+  },
+  {
+    "model": "haiku",
+    "variant": "v3",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky Crisp",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "haiku",
+    "variant": "v4",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "unknown",
+      "Q6": "unknown"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "unknown",
+      "Q6": "unknown"
+    }
+  },
+  {
+    "model": "sonnet",
+    "variant": "v0",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "5.00",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "wrong",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "sonnet",
+    "variant": "v1",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "5.00",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "wrong",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "sonnet",
+    "variant": "v2",
+    "error": null,
+    "answers": {
+      "Q1": "High",
+      "Q2": "3",
+      "Q3": "On",
+      "Q4": "10",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "correct",
+      "Q2": "correct",
+      "Q3": "correct",
+      "Q4": "correct",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "sonnet",
+    "variant": "v3",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky",
+      "Q6": "no"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "correct",
+      "Q6": "correct"
+    }
+  },
+  {
+    "model": "sonnet",
+    "variant": "v4",
+    "error": null,
+    "answers": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "unknown",
+      "Q6": "unknown"
+    },
+    "scored": {
+      "Q1": "unknown",
+      "Q2": "unknown",
+      "Q3": "unknown",
+      "Q4": "unknown",
+      "Q5": "unknown",
+      "Q6": "unknown"
+    }
+  }
+]

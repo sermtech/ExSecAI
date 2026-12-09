@@ -1,0 +1,28 @@
+{
+  "council": {
+    "id": "council_fixture_running",
+    "name": "Running Fixture Council",
+    "question": "Should we ship the running fixture?",
+    "brief": null,
+    "panel": [
+      { "id": "seat-0-abcde", "label": "Optimist", "persona": "You are Optimist.", "instructions": "", "backend": "pi", "model": null, "tools": "none", "context": "none", "skills": [], "canEnd": true, "temperature": 0.7 },
+      { "id": "seat-1-fghij", "label": "Skeptic", "persona": "You are Skeptic.", "instructions": "", "backend": "pi", "model": null, "tools": "none", "context": "none", "skills": [], "canEnd": true, "temperature": 0.7 }
+    ],
+    "backend": null,
+    "model": null,
+    "workflow": "quick",
+    "rounds": 3,
+    "defaultMode": "transcript",
+    "status": "running",
+    "currentRound": 1,
+    "createdAt": "2026-09-02T00:00:00.000Z",
+    "verdict": null,
+    "schedule": null,
+    "cost": null,
+    "costLogged": null
+  },
+  "messages": [
+    { "id": "msg-1-aaaaa", "speaker": "seat-0-abcde", "label": "Optimist", "round": 1, "content": "This looks promising.", "ts": "2026-09-02T00:01:00.000Z" },
+    { "id": "msg-1-bbbbb", "speaker": "seat-1-fghij", "label": "Skeptic", "round": 1, "content": "I have concerns about the timeline.", "ts": "2026-09-02T00:02:00.000Z" }
+  ]
+}

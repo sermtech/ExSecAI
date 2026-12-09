@@ -1,0 +1,250 @@
+{
+  "id": "wf_mlzmwzy6owodks",
+  "name": "Lecture Preparation and Ministry Package",
+  "version": 6,
+  "createdAt": "2026-02-23T20:34:06.463Z",
+  "briefPath": "project-brief.md",
+  "context": {
+    "sharedDir": "context/",
+    "skills": [
+      "research-master",
+      "presentation-designer"
+    ]
+  },
+  "budget": null,
+  "budgetAction": "halt",
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Research",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-1a",
+          "name": "Biblical Commentary",
+          "agent": "pi",
+          "agentPersona": "agents/biblical-scholar.md",
+          "prdFile": "branches/branch-1a/prd.md",
+          "contextDir": "branches/branch-1a/context/",
+          "maxIterations": 15,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1b",
+          "name": "Theological Themes",
+          "agent": "pi",
+          "agentPersona": "agents/biblical-scholar.md",
+          "prdFile": "branches/branch-1b/prd.md",
+          "contextDir": "branches/branch-1b/context/",
+          "maxIterations": 12,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1c",
+          "name": "Congregation Context",
+          "agent": "pi",
+          "agentPersona": "agents/biblical-scholar.md",
+          "prdFile": "branches/branch-1c/prd.md",
+          "contextDir": "branches/branch-1c/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-1",
+        "evaluator": "agents/gate-evaluator-phase1.md",
+        "criteria": [
+          "Exegesis covers original language, context, and key commentaries",
+          "Theological themes connected to broader biblical narrative",
+          "Applications relevant to congregation context"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-3",
+      "name": "Materials",
+      "dependsOn": [
+        "phase-1"
+      ],
+      "branches": [
+        {
+          "id": "branch-3a",
+          "name": "Presentation Slides",
+          "agent": "pi",
+          "agentPersona": "agents/design-specialist.md",
+          "prdFile": "branches/branch-3a/prd.md",
+          "contextDir": "branches/branch-3a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3b",
+          "name": "Bulletin Handout",
+          "agent": "pi",
+          "agentPersona": "agents/design-specialist.md",
+          "prdFile": "branches/branch-3b/prd.md",
+          "contextDir": "branches/branch-3b/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3c",
+          "name": "Social Media",
+          "agent": "pi",
+          "agentPersona": "agents/design-specialist.md",
+          "prdFile": "branches/branch-3c/prd.md",
+          "contextDir": "branches/branch-3c/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3d",
+          "name": "Email Announcement",
+          "agent": "pi",
+          "agentPersona": "agents/content-creator.md",
+          "prdFile": "branches/branch-3d/prd.md",
+          "contextDir": "branches/branch-3d/context/",
+          "maxIterations": 5,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-3",
+        "evaluator": "agents/gate-evaluator-phase3.md",
+        "criteria": [
+          "All materials use consistent visual theme",
+          "Key scripture references appear in all materials",
+          "Social media content optimized for each platform"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 1,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-4",
+      "name": "Final Package",
+      "dependsOn": [
+        "phase-3"
+      ],
+      "branches": [
+        {
+          "id": "branch-4a",
+          "name": "Index and Compile",
+          "agent": "pi",
+          "agentPersona": "agents/editor.md",
+          "prdFile": "branches/branch-4a/prd.md",
+          "contextDir": "branches/branch-4a/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-4",
+        "evaluator": "agents/gate-evaluator-phase4.md",
+        "criteria": [
+          "All deliverables present and accessible",
+          "No broken links or references",
+          "Package ready for distribution"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 1,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "Content Creation",
+      "dependsOn": [
+        "phase-4"
+      ],
+      "branches": [
+        {
+          "id": "branch-2a",
+          "name": "Lecture Draft",
+          "agent": "pi",
+          "agentPersona": "agents/content-creator.md",
+          "prdFile": "branches/branch-2a/prd.md",
+          "contextDir": "branches/branch-2a/context/",
+          "maxIterations": 15,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2b",
+          "name": "Children Quiz",
+          "agent": "pi",
+          "agentPersona": "agents/content-creator.md",
+          "prdFile": "branches/branch-2b/prd.md",
+          "contextDir": "branches/branch-2b/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2c",
+          "name": "Teen Activities",
+          "agent": "pi",
+          "agentPersona": "agents/content-creator.md",
+          "prdFile": "branches/branch-2c/prd.md",
+          "contextDir": "branches/branch-2c/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2d",
+          "name": "Study Guide",
+          "agent": "pi",
+          "agentPersona": "agents/content-creator.md",
+          "prdFile": "branches/branch-2d/prd.md",
+          "contextDir": "branches/branch-2d/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-2",
+        "evaluator": "agents/gate-evaluator-phase2.md",
+        "criteria": [
+          "Lecture has clear structure (intro, 3 points, application, conclusion)",
+          "Children's quiz is age-appropriate and interactive",
+          "Teen activities engage critical thinking",
+          "Study guide has discussion questions for each section"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    }
+  ],
+  "maxParallelBranches": 1
+}

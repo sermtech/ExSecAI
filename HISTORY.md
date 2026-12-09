@@ -1,0 +1,2668 @@
+# ExSecAI history
+
+This repository was squashed for publication. The private development history had 2662 commits, from 2026-01-28 to 2026-12-09, adding 2174074 lines and removing 1026143 (sum of per-commit insertions and deletions). The dates and subjects below are the only part of that history kept; author names and emails are not included.
+
+## Commits (oldest first)
+
+- 2026-01-28  Initial commit
+- 2026-02-06  Add supervisor script and project configuration
+- 2026-02-06  Checkpoint: add project config, tasks, tooling, and workspace files
+- 2026-02-06  Add comprehensive README documenting supervisor system capabilities
+- 2026-02-06  Add executive secretary plan and install 100+ agent skills
+- 2026-02-06  Expand executive secretary plan with 10 SOTA-informed features (F9-F18)
+- 2026-02-06  Apply v4 deep review to executive secretary plan
+- 2026-02-06  Apply v5 deep review: fix 3 critical + 6 high issues in executive secretary plan
+- 2026-02-06  Add web UI dashboard plan and Lovable prompt
+- 2026-02-07  Implement Phase 1+2 of AI executive secretary
+- 2026-02-07  THIS - Before superdesign
+- 2026-02-07  Add SuperDesign dashboard designs (dark + light glass themes)
+- 2026-02-07  Add web UI dashboard with Express API server and React SPA client
+- 2026-02-07  Bind dashboard server to 0.0.0.0 for LAN/Tailscale access
+- 2026-02-07  Add composable AGENTS/ directory for agent role definitions
+- 2026-02-08  Add collapsible right-side chat panel with pi-coding-agent WebSocket integration
+- 2026-02-08  Fix WebSocket upgrade by using explicit http.createServer
+- 2026-02-08  Fix chat panel echo by removing duplicate session subscription and clearing stream buffer on reconnect
+- 2026-02-08  Add browser terminal with xterm.js + node-pty in tabbed panel
+- 2026-02-08  Make docked panel push main content aside via CSS custom property
+- 2026-02-08  Fix Ctrl+V paste and Ctrl+C copy in embedded terminal
+- 2026-02-08  Remove unused skill directories and add utility files
+- 2026-02-08  Add multi-terminal support with tabs and split view
+- 2026-02-08  Add collapsible sidebar and clean up unused skills/plans
+- 2026-02-08  Add VS Code-like file browser with Monaco editor, PDF viewer, and image support
+- 2026-02-08  Add save, undo, and redo toolbar buttons to file editor
+- 2026-02-08  Add in-app scheduler with Croner for task orchestration
+- 2026-02-08  Add task abort (kill + re-run) for in-progress tasks
+- 2026-02-08  Add modular channel router, Telegram channel, and memory system
+- 2026-02-08  Fix followUp prompts being silently dropped by channel router
+- 2026-02-08  Add grep/find/ls tools to agent and simplify memory instructions
+- 2026-02-08  Add show/hide dotfiles toggle to file explorer toolbar
+- 2026-02-08  Add postinstall patch for pi-ai tool call JSON parsing crash
+- 2026-02-09  BEFORE finish_reason patch
+- 2026-02-09  Fix finish_reason handling for proxies that misreport tool calls
+- 2026-02-09  Add nanogpt-fixed provider extension for tool call normalization
+- 2026-02-09  Add Fix 6: plain-text tool call extraction to nanogpt-fixed extension
+- 2026-02-09  Add Telegram integration upgrade: HTML formatting, reply threading, groups, settings UI
+- 2026-02-09  Add Projects feature: subdirectory-based task organization with Kanban UI
+- 2026-02-09  Fix Projects feature runtime bugs: broken task loading, log routes, and navigation
+- 2026-02-09  Add task CRUD on Projects page with drag-and-drop move and Schedule project filter
+- 2026-02-09  Fix dropdown menus hidden behind task cards and move route 404
+- 2026-02-09  Add daily cost budget settings to Settings page with enable/disable toggle
+- 2026-02-09  Fix Projects page buttons pushed off screen by flexbox overflow
+- 2026-02-10  Implement Pre-Step 0 (per-task locking) and Tier 1 (agent roles + summarization)
+- 2026-02-10  Implement v3 Step 0: Error Classification (OpenClaw pattern)
+- 2026-02-10  Implement v3 Steps 3-6: Enterprise Orchestration Patterns
+- 2026-02-10  Implement v4 Tier 2: Advanced Task Evaluation and Hierarchical Planning
+- 2026-02-10  Implement Multi-Agent Collaboration Patterns (Optional Advanced Feature)
+- 2026-02-10  Implement agent management, heartbeat monitoring, and activity timeline UI
+- 2026-02-10  Fix agent assignment persistence in task detail view
+- 2026-02-10  Fix supervisor process spawning - use detached background process
+- 2026-02-10  Implement error handling and loading states for "Run Now" button - fixes silent failures
+- 2026-02-10  Enable Personal project to fix task execution filtering
+- 2026-02-10  Fix TaskQueue deadlock in supervisor execution
+- 2026-02-10  Add debug logging to TaskQueue for verification
+- 2026-02-10  Fix critical bug: process.pid() called as function instead of property
+- 2026-02-10  Fix stale lock files blocking task execution
+- 2026-02-10  Improve stale lock file handling with process validation
+- 2026-02-10  Organize unassigned tasks into dedicated GENERAL folder
+- 2026-02-10  Create comprehensive task examples directory with 8 domain examples and 2 master references
+- 2026-02-10  Improve AGENTS.md with corrected tool references and decision frameworks
+- 2026-02-10  Enhance MEMORY system with identity and architecture documentation (Option D Hybrid)
+- 2026-02-10  Remove deprecated 'General' project config entry
+- 2026-02-10  Add task filtering with modal UI for Projects page
+- 2026-02-10  Fix task detail page Output Files, Results, and Session tabs for project-scoped tasks
+- 2026-02-10  Add enhanced log viewer and file preview modal to task detail page
+- 2026-02-10  Fix WebUI chat to use Pi's configured default model
+- 2026-02-10  Fix WebUI chat to use extension-registered providers (nanogpt-fixed)
+- 2026-02-10  Add inline markdown editor for agents page
+- 2026-02-10  Broadcast channel events to all channels for real-time cross-channel chat
+- 2026-02-10  Fix supervisor to use Pi's configured default model
+- 2026-02-10  Fix task detail log viewer not scrollable when content overflows
+- 2026-02-10  Fix output file/folder deletion failing silently on task detail page
+- 2026-02-11  Rewrite README to reflect current architecture and capabilities
+- 2026-02-11  Add PLAN v5/v5.1 memory system and autonomy architecture
+- 2026-02-11  Add self-architecture skill with progressive-disclosure docs
+- 2026-02-11  Add comprehensive skills and agents library for autonomous task supervisor
+- 2026-02-11  Add 12 specialized agent persona definitions
+- 2026-02-11  Implement dashboard UI improvements: Logs, Skills, and Quick-Insert
+- 2026-02-11  Refactor: Simplify dashboard UI code for clarity and consistency
+- 2026-02-11  Implement Quick Insert Palette for task editing with Templates integration
+- 2026-02-12  Simplify architecture: extract supervisor modules, unify schedule parsing, add route helpers
+- 2026-02-12  Fix task creation from template crash: add missing session-events route
+- 2026-02-12  Bulk update: clean up old tasks/outputs, add new projects, update configs and dashboard
+- 2026-02-12  Update self-architecture skill to reflect supervisor modularization
+- 2026-02-12  Add creative-director agent and relocate multi-agent task outputs to TASKS/GENERAL/
+- 2026-02-12  Implement Plan v5.2: Memory system, CONFIG directory, bootstrap context, hooks, and heartbeat
+- 2026-02-12  Refactor: simplify and consolidate code across 8 core files
+- 2026-02-12  Refactor heartbeat to self-contained .md task with Active Hours/Days support
+- 2026-02-12  Add ClawHub skill registry integration with marketplace UI and CLI
+- 2026-02-12  Add Ralph Loop skill: agent-agnostic autonomous coding loop
+- 2026-02-12  Add Ralph Loops dashboard page with REST API and process management
+- 2026-02-12  ralph: US-001 - Project setup and Three.js scaffold
+- 2026-02-12  ralph: US-002 - Animated landing page with 3D starfield background
+- 2026-02-12  ralph: US-003 - Game selector menu page with 3D card previews
+- 2026-02-12  ralph: US-004 - Space Shooter mini-game with 3D ship, asteroids, and scoring
+- 2026-02-12  Fix ralph-loops log file to append on restart instead of overwriting
+- 2026-02-12  ralph: US-005 - Maze Runner mini-game with first-person 3D navigation
+- 2026-02-12  ralph: US-006 - Polish and integration with transitions, loading, consistent theme
+- 2026-02-12  Add aiexsec-ralph Claude Code skill for Ralph Loop management
+- 2026-02-12  Add file browser to Ralph Loop detail page with generalized FilePreviewModal
+- 2026-02-12  Add two-tier PDF attachment support to dashboard chat
+- 2026-02-12  Add browser-based voice input to dashboard chat using Moonshine Web
+- 2026-02-12  Expand voice input to support Whisper models and Chrome Web Speech API
+- 2026-02-12  Fix doubled words in voice transcription by separating peek from flush messages
+- 2026-02-13  Add Live Assist feature design document
+- 2026-02-13  Add Live Assist implementation plan with phased build sequence
+- 2026-02-13  Add comprehensive implementation prompt for Live Assist feature
+- 2026-02-13  Implement Live Assist feature for real-time audio transcription and AI agent assistance
+- 2026-02-13  Add all pending project state: tasks, memory, configs, agents, test assets, and session data
+- 2026-02-13  Fix Live Assist WebSocket stability, transcription flush race condition, and TypeScript build errors
+- 2026-02-13  Auto-select new action cards and persist session setup preferences
+- 2026-02-13  Fix Live Assist pause/unpause and add session management features
+- 2026-02-13  Fix Live Assist pause to discard buffered audio instead of flushing it
+- 2026-02-13  Simplify Live Assist transcription and page code
+- 2026-02-13  Fix AUTO button scheduler state persistence across restarts
+- 2026-02-13  Add horizontal scroll controls and compact task cards to Projects page
+- 2026-02-13  Polish TaskCard: remove agent badge, mute priority, surface archive, add status colors
+- 2026-02-13  Extract constants and lookup objects in TaskCard for readability
+- 2026-02-13  Fix Pi agent cwd bug and make Ralph projects self-contained
+- 2026-02-13  ralph: US-001 - Data Ingestion Service with mock SCADA, SQLite storage, auth & reconnection
+- 2026-02-13  ralph: US-001 - mark story complete, update progress log
+- 2026-02-13  ralph: US-002 - Efficiency Analysis Engine with loss calculator, tap optimizer, and 21 tests
+- 2026-02-13  ralph: US-002 progress tracking - mark story complete
+- 2026-02-13  Fix 5 bugs in Pi agent runner script SDK usage
+- 2026-02-13  Simplify PiAdapter: consolidate pkgPath, extract isCommandAvailable helper
+- 2026-02-13  Isolate ralph projects as independent git repos under RALPH/
+- 2026-02-13  Fix infinite recursion in ralph-loops route and simplify config helpers
+- 2026-02-13  Add model hot-reload to dashboard chat without server restart
+- 2026-02-13  Add activity card stream and inline output files to task detail page
+- 2026-02-13  Simplify task detail view: deduplicate regex, helpers, and style mappings
+- 2026-02-13  Extract shared agent-bootstrap.js to deduplicate session setup in chat and live-assist
+- 2026-02-13  Enrich activity card stream with structured content, hover previews, and UX fixes
+- 2026-02-13  Fix activity cards, last-run badges, and cost tracking on dashboard
+- 2026-02-14  Fix activity card navigation links by appending .md to taskName
+- 2026-02-14  Enrich HeartbeatMonitor with last-run result data (status, duration, tokens, cost)
+- 2026-02-14  Add inline status filter chips and mute inactive cards on Projects page
+- 2026-02-14  Add compact two-line row view as default on Projects page with view toggle
+- 2026-02-14  Hide CompactTaskRow action buttons until hover for cleaner compact view
+- 2026-02-14  Hide empty project columns when filtering on Projects page
+- 2026-02-14  Fix chat showing LIVE_ASSIST_NOOP after live assist session ends
+- 2026-02-14  Add tool result/error summaries and duration to chat tool rows
+- 2026-02-14  Fix agent-browser tasks locking system indefinitely with task timeouts and browser cleanup
+- 2026-02-14  Fix tasks stuck permanently in "In Progress" with no active process
+- 2026-02-14  Move updateTaskStatus to top of try block for immediate In Progress feedback
+- 2026-02-14  Add model health diagnostic and harden supervisor error handling
+- 2026-02-14  Add sort controls and file date columns to Tasks page
+- 2026-02-15  Fix STT pipeline deferred idle gap and Chrome restart errors, add lazy route loading and vendor chunk splitting
+- 2026-02-15  Overhaul STT architecture: sinc resampler, adaptive VAD, server-side streaming
+- 2026-02-15  Add lookback buffer, push-to-talk mode, and server STT in Chat panel
+- 2026-02-15  Simplify STT codebase: deduplicate resampler, extract shared utilities, consolidate patterns
+- 2026-02-15  Unify STT hooks and fix lost-first-second audio bug
+- 2026-02-15  Complete STT 4-layer re-architecture (Phases 1-4)
+- 2026-02-15  Fix ONNX VAD race condition: serialize session.run() calls and fix flush ordering
+- 2026-02-15  Add live assist enhancements design document
+- 2026-02-15  Phase 1: improve card selection highlight and add session duration
+- 2026-02-15  Phase 2: stream cards in detail panel, compact middle column indicators
+- 2026-02-15  Phase 3: add text input and source icons to live assist transcript
+- 2026-02-15  Phase 4: add restart session button and AI title suggestion on stop
+- 2026-02-15  Phase 5: add copy button, export markdown, keyboard shortcuts, chunk bookmarks
+- 2026-02-15  Fix live assist session hangs, add mute mic, title indicator, and session delete
+- 2026-02-15  Add edit agent/skills while paused and persist skills in localStorage
+- 2026-02-15  Add exsecAI-self operational knowledge skill for agent self-reference
+- 2026-02-15  Add channel-agnostic outbound notification system
+- 2026-02-15  Update system-overview with project tree, agent capabilities, and exsecAI-self reference
+- 2026-02-15  Fix enriched context logs: add JSONL event streaming and Pi SDK format parsing
+- 2026-02-15  Fix Kimi K2.5 tool call ID regression via client-side rewriting (Fix 7 + 7b)
+- 2026-02-15  Add Fix 7b enhancement + Fix 7c for Kimi empty tool name recovery
+- 2026-02-15  Add Fix 7d: filter phantom empty-argument tool calls for Kimi K2.5
+- 2026-02-15  Fix 7d: also drop solitary phantom tool calls (empty name + empty args)
+- 2026-02-15  Add research: Kimi K2.5 tool calling community solutions and validation
+- 2026-02-16  Add Fix 7e: inject reasoning_content on Kimi assistant tool-call messages
+- 2026-02-16  Add permanent delete and standardized task/project UI with confirmation modals
+- 2026-02-16  Move Archive and Delete buttons to hover action bar for direct access
+- 2026-02-16  Simplify delete confirmation to native browser confirm() popups
+- 2026-02-16  Add single-task supervisor mode and browser process cleanup
+- 2026-02-16  Fix pre-existing TypeScript errors in STT/VAD modules
+- 2026-02-16  Fix subagent/multiagent dirs appearing as projects on Projects page
+- 2026-02-16  Add optional HTTPS support for LAN/mobile mic access
+- 2026-02-16  Fix ONNX STT failing on LAN devices: add COOP/COEP headers and probe WebGPU adapter
+- 2026-02-16  Add mobile-responsive layout for Live Assist page
+- 2026-02-16  Fix HTTP/HTTPS protocol mismatch causing Telegram notification failures
+- 2026-02-16  Rebrand to ExSecAI (Executive Secretary AI) across all user-facing strings
+- 2026-02-16  Add mobile UX improvements and press-and-hold voice recording
+- 2026-02-16  Fix stuck FAB recording state and add morphing icon for voice discoverability
+- 2026-02-16  Fix STT sending word-by-word on Chrome mobile instead of complete phrases
+- 2026-02-16  Fix RangeError in aggregateDailyCosts when events have invalid timestamps
+- 2026-02-16  Fix STT word duplication on Android Chrome (Chromium bug #40324711)
+- 2026-02-16  Improve mobile touch targets and make ExSecAI title clickable
+- 2026-02-16  fix: improve text contrast ratios for WCAG AA compliance in dark and light modes
+- 2026-02-16  fix: add focus-visible styles, prefers-reduced-motion, and margin transitions
+- 2026-02-16  fix: mobile sidebar labels, nav grouping, scheduler label, aria-labels, scroll lock, light theme hover
+- 2026-02-16  fix: nested button HTML, touch targets, row hover, mobile horizontal scroll in TasksPage
+- 2026-02-16  fix: FilterPanel theme bypass, dialog ARIA, StatusBadge readability
+- 2026-02-16  fix: mobile 2-col stat grid, compact cards, overdue heartbeat styling, cost bar label
+- 2026-02-16  feat: richer ChatPanel empty state with suggested prompts, improved tab indicator
+- 2026-02-16  fix: mobile file browser stack layout with back navigation, file tree button tooltips
+- 2026-02-16  feat: agent card color accents, 3-col grid on lg, modal accessibility
+- 2026-02-16  fix: detect system color scheme preference, fix stale closure in column drag
+- 2026-02-16  feat: improved empty states for files and dashboard, Live Assist setup description
+- 2026-02-16  fix: extract duplicated formatDuration to lib/format.ts, strip markdown in heartbeat findings
+- 2026-02-16  fix: replace FilesPage negative margin hack with full-bleed utility, document border-radius convention
+- 2026-02-16  fix: sticky Live Assist start button on mobile for keyboard visibility
+- 2026-02-16  feat: shared PageSkeleton component, adopt in AgentsPage
+- 2026-02-16  chore: add .ckb/ to .gitignore and untrack CKB database files
+- 2026-02-16  chore: untrack .ckb/ files on master before merge
+- 2026-02-16  Merge branch 'feature/live-assist'
+- 2026-02-16  fix: scheduler reloadAll ignoring config, task abort/move 404 on nested names
+- 2026-02-16  feat: add agent-browser Windows wrapper to bypass broken Rust binary
+- 2026-02-16  refactor: consolidate dashboard pages and deduplicate WebSocket hooks
+- 2026-02-16  fix: dashboard recent activity + upcoming schedule, remove broken approval system
+- 2026-02-16  style: unify SkillCard with AgentCard card pattern
+- 2026-02-16  disable: gray out ClawHub marketplace tab pending fixes
+- 2026-02-16  fix: analytics page - accurate success rate, aggregated tokens, cost per task
+- 2026-02-16  feat: add PRD builder tip to Ralph Loops page
+- 2026-02-16  feat: overhaul Memory page + app-wide markdown toggle editor
+- 2026-02-17  fix: header "Last run" badge shows "Never" despite active runs
+- 2026-02-17  docs: update system-overview.md to reflect current architecture
+- 2026-02-17  fix: remove duplicate learnings.md from memory page
+- 2026-02-17  feat: simplify Live Assist setup UX and unify STT settings
+- 2026-02-17  feat: Live Assist UX overhaul - 5 phases of improvements
+- 2026-02-17  fix: prevent mobile overflow in Live Assist setup and AgentPicker
+- 2026-02-17  fix: use theme-aware background for header in light mode
+- 2026-02-17  feat: add ES monogram favicon replacing default Vite logo
+- 2026-02-17  feat: redesign TaskDetailPage UX and add markdown preview for output files
+- 2026-02-17  fix: add auto-send for chrome-native STT on iPad Chrome Live Assist
+- 2026-02-17  fix: chrome-native STT auto-send for iPad + server streaming guard
+- 2026-02-17  feat: extract shared agent tools for chat and live-assist sessions
+- 2026-02-17  fix: restore AI title generation on live assist session stop
+- 2026-02-17  refactor: simplify live-assist handler and page after title fix
+- 2026-02-18  fix: absolute-overlay action buttons in ProjectsPage CompactTaskRow
+- 2026-02-18  feat: add date sort options to Projects page task list
+- 2026-02-18  fix: persist Projects page sort selection across restarts
+- 2026-02-18  fix: persist Tasks sort + fix Projects sort dropdown transparency
+- 2026-02-18  feat: redesign task detail output files UX - Files tab first, JSONL as activity cards, smart sort, click-to-preview Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+- 2026-02-18  fix: prevent heartbeat stuck In Progress + Multi Agent false opt-out
+- 2026-02-18  feat: redesign Tasks page - compact/cards toggle + search + Projects page parity
+- 2026-02-19  feat: redesign Tasks page - slim column table with hover-reveal actions
+- 2026-02-19  feat: mobile UI layer - bottom nav, Tasks hybrid rows, touch targets
+- 2026-02-19  feat: Projects page mobile redesign - tabs + overview grid
+- 2026-02-19  fix: improve dashboard UI readability - bump font sizes and fix WCAG contrast
+- 2026-02-20  feat: add Delete Permanently button to task detail page + fix 404 for bare-name tasks
+- 2026-02-20  feat: add HUD ticker to header - rotating live status display
+- 2026-02-20  fix: show heartbeat countdown in HUD when idle regardless of API state
+- 2026-02-20  refactor: extract shared UI components and eliminate dashboard duplication
+- 2026-02-20  feat: add live trace streaming and auto-refresh to TaskDetailPage
+- 2026-02-20  feat: add pause/resume, execution trace, task chains, and approvals UI
+- 2026-02-20  docs: add complete tools inventory and enhance Custom task template
+- 2026-02-21  docs: sync self-architecture skill and CLAUDE.md with actual codebase state
+- 2026-02-21  fix: prevent TraceTailer unhandled error from crashing dashboard server
+- 2026-02-21  feat: incremental LanceDB memory sync with file watcher
+- 2026-02-21  docs: update memory system architecture with incremental sync details
+- 2026-02-22  fix: add error handlers to prevent server crashes from unhandled events
+- 2026-02-23  docs: add multi-tenant preparation refactoring plan
+- 2026-02-23  feat: add WorkspaceContext module for dependency consolidation
+- 2026-02-23  refactor: extract ProcessManager class from process-registry module
+- 2026-02-23  refactor: extract ChatSessionManager class from agent-chat module
+- 2026-02-23  refactor: extract TaskStreamManager class from task-stream-handler
+- 2026-02-23  refactor: extract MemoryIndexManager class from memory-index-singleton
+- 2026-02-23  refactor: remove STT singleton, inject STTService via dependency injection
+- 2026-02-23  refactor: wire WorkspaceContext into server index.js
+- 2026-02-23  feat: add WorkspaceServices container for bundled dependency injection
+- 2026-02-23  refactor: standardize error handling across route handlers
+- 2026-02-23  fix: add Express global error-handling middleware
+- 2026-02-23  refactor: extract TaskService class with task CRUD operations
+- 2026-02-23  refactor: deduplicate tasks.js route handlers via TaskService
+- 2026-02-23  refactor: extract FileService from files route handlers
+- 2026-02-23  refactor: extract RalphLoopService from ralph-loops route handlers
+- 2026-02-23  refactor: make API base URL configurable for multi-tenant
+- 2026-02-23  refactor: migrate WS hooks to shared useWebSocketBase
+- 2026-02-23  feat: add ErrorBoundary component to catch page-level crashes
+- 2026-02-23  feat: add request logging middleware for audit trail
+- 2026-02-23  fix: require DASHBOARD_PASS in production mode
+- 2026-02-23  refactor: decompose ChatPanel into ChatMessageList, ChatInputBar, ChatToolActivity
+- 2026-02-23  refactor: decompose TaskDetailPage into TaskDetailHeader, TaskContentEditor, TaskOutputViewer
+- 2026-02-23  test: add integration smoke tests for server startup and core routes
+- 2026-02-23  feat: persist page state across navigation for FilesPage, MemoryPage, SkillsPage, SchedulePage, RalphLoopsPage
+- 2026-02-23  feat: UI/UX improvements for Projects & Tasks pages
+- 2026-02-23  feat: add prev/next task navigation on TaskDetailPage
+- 2026-02-23  feat: display human-readable task titles from markdown headings
+- 2026-02-23  feat: visual overhaul for task status icons, row tints, and text styling
+- 2026-02-23  feat(ralph): add six resilience patterns to loop engine
+- 2026-02-23  docs(ralph): update skill docs and service JSDoc for six resilience patterns
+- 2026-02-23  feat(workflows): complete orchestrator with log, output, brief, steering tabs and notifications
+- 2026-02-23  feat(workflows): add auto-layout button to workflow editor toolbar
+- 2026-02-23  fix(workflows): auto layout button now reorganizes nodes via dagre
+- 2026-02-23  fix(workflows): enable interactive minimap panning and zooming
+- 2026-02-23  fix(workflows): remove nested ReactFlowProvider that broke minimap
+- 2026-02-23  fix(workflows): survive server restarts with OS-level PID liveness check
+- 2026-02-23  fix(workflows): resolve circular JSON crash, switch gates/synthesis to Pi agent
+- 2026-02-23  feat(workflows): add live node detail panel and enhanced node indicators
+- 2026-02-23  fix(dashboard): add stuck task recovery on server startup and recover a stuck meeting task
+- 2026-02-23  fix(workflows): add branch auto-restart with backoff and fix halted workflow resume
+- 2026-02-23  feat(workflows): unified workflow resilience, concurrency and node controls
+- 2026-02-23  fix(workflows): allow right-click context menu on non-running workflow branches
+- 2026-02-23  fix(workflows): fix branch node status display, output tab, and PRD file split
+- 2026-02-24  fix(workflows): revert spawn shell:false regression and sanitize gate JSON
+- 2026-02-24  docs(workflows): add actor model + FSM architecture design for orchestrator refactor
+- 2026-02-24  docs(workflows): add TDD implementation plan and update FSM with paused->failed
+- 2026-02-24  docs(workflows): remove backward-compatibility constraint, prefer clean architecture
+- 2026-02-24  feat(workflow): TDD refactor of orchestrator with FSM, command queue, and service layer
+- 2026-02-24  fix(test): register tsx loader so ralph-loop-engine tests can import .ts files
+- 2026-02-24  ralph: US-004 - Social media content optimized for each platform
+- 2026-02-24  feat(dashboard): add workflow timeline layout to Ralph Loops page
+- 2026-02-24  fix(dashboard): fix workflow navigation, file preview crash, and branch card a11y
+- 2026-02-24  fix(dashboard): add fileType field to FileService.readFile() response
+- 2026-02-24  feat(pi-sdk): add GLM-5 and MiniMax M2.5 model support without full upgrade
+- 2026-02-25  feat(tts): integrate Kokoro TTS for full voice interaction
+- 2026-02-25  fix(tts): enable auto-play of agent responses when TTS is active
+- 2026-02-25  feat(tts): add play button to replay last assistant message + debug logs
+- 2026-02-25  chore(tts): remove debug logs added during investigation
+- 2026-02-25  fix(workflow): repair brief parser and add auto-generate after brief
+- 2026-02-25  ralph: US-002 - Add 4 concrete actionable pathways with step-by-step plans, specific programs, costs, and first actions
+- 2026-02-25  feat(workflows): add context-aware chat integration and workflow customization
+- 2026-02-25  ralph: US-002 - Enhance actionable pathways with step-by-step plans, specific programs, companies, and costs
+- 2026-02-25  fix(workflow): address code review findings -- dead code, FSM validation, missing tests
+- 2026-02-25  ralph: US-003 - Research deliverable with named targets
+- 2026-02-25  feat(workflow): add DAG topology support -- generation, UI picker, concurrent execution
+- 2026-02-25  fix(workflow): recurse subdirectories in listOutput so Output tab shows all files
+- 2026-02-25  ralph: US-004 - Portfolio roadmap with 5 project ideas
+- 2026-02-26  feat(ralph): layered guardrails system -- global, workflow, and branch
+- 2026-02-26  fix(workflow): reconcile stale state when workflow is regenerated
+- 2026-02-26  fix(editor): stale closure in Monaco Ctrl+S caused guardrails to save empty
+- 2026-02-26  fix(workflow): filter .git and infra dirs from Output tab in listOutput
+- 2026-02-26  feat(dashboard): add fullscreen toggle to chat/terminal panel
+- 2026-02-26  feat(dashboard): use PdfViewer in FilePreviewModal instead of iframe
+- 2026-02-26  fix(dashboard): stream binary files from workflow output-content endpoint
+- 2026-02-26  fix(dashboard): pin pdfjs-dist to 5.4.296 to match react-pdf
+- 2026-02-26  feat(dashboard): render HTML files in FilePreviewModal with sandboxed iframe
+- 2026-02-26  fix(workflow): handle play_branch when branch already running
+- 2026-02-26  feat(channels): add WhatsApp channel via Baileys
+- 2026-02-26  feat(settings): add WhatsApp notifications sub-section
+- 2026-02-26  docs: add agent backend modularization plan and feasibility assessment
+- 2026-02-26  fix(workflow): allow stop on terminal workflow states
+- 2026-02-27  fix(workflow): overhaul orchestrator with critical bug fixes and SOTA patterns
+- 2026-02-27  refactor(workflow): post-overhaul code simplification
+- 2026-02-27  fix(ralph): prevent premature loop exit and auto-clear blocked state on restart
+- 2026-02-27  fix(workflow): correct cache invalidation for guardrails, steering, brief and agent saves
+- 2026-02-27  feat(workflow): add Ralph loop navigation to branch context menu
+- 2026-02-27  fix(workflow): fix gate evaluation parse failures and unstoppable-during-eval
+- 2026-02-27  fix(ralph): reject PRDs with zero-checkbox stories at startup and creation
+- 2026-02-27  docs(ralph): document loop continuation workflow after completion
+- 2026-02-27  feat(model-selection): three-tier LLM model selection across all surfaces
+- 2026-02-27  docs(skills): update architecture docs for three-tier model selection
+- 2026-02-28  feat(council): implement multi-agent council discussion system (Phases 1-3)
+- 2026-02-28  feat(council): LLM-based auto speaker selection via Anthropic API
+- 2026-02-28  feat(council): user message injection via POST /inject + Discussion tab input
+- 2026-02-28  feat(council): user-as-participant mode with user_turn pause/resume
+- 2026-02-28  feat(council): event-driven mode with next_turn command and Next Turn button
+- 2026-02-28  feat(council): inject per-agent skill CLI hints into discussion prompts
+- 2026-02-28  feat(council): token cost tracking with live display in controls bar
+- 2026-02-28  feat(council): convergence detection via Jaccard similarity with UI banner
+- 2026-02-28  feat(council): output tab with memory block viewer and markdown/JSON download
+- 2026-02-28  feat(council): save-as-template, LanceDB persistence, and crash recovery
+- 2026-02-28  docs(council): add Phase 5 plan + implementation record
+- 2026-02-28  fix(council): address Phase 5 code review findings
+- 2026-02-28  refactor(council): Phase 5 code simplification (~11 net lines removed)
+- 2026-02-28  fix(server): move councils route registration after councilWs init
+- 2026-02-28  fix(council): correct route ordering and agent turn API
+- 2026-02-28  docs(skills): add comprehensive Councils feature documentation
+- 2026-02-28  feat(council): add agent activity side panel
+- 2026-02-28  fix(council): implement true resume for stopped/paused councils
+- 2026-02-28  fix(council): update state and broadcast after SIGKILL on stop
+- 2026-02-28  feat(council): UI/UX improvements - edit modal, auto-scroll, position restore, agent editing
+- 2026-02-28  feat(council): unified AgentEditorModal with persona template picker
+- 2026-02-28  fix(council): batch 1 - bug fixes for dead fields and silent mutation failures
+- 2026-02-28  feat(council): batch 2 - accessibility improvements (ARIA, keyboard nav)
+- 2026-02-28  feat(council): batch 3 - consistency and polish improvements
+- 2026-02-28  feat(council): batch 4 - data and functionality improvements
+- 2026-02-28  feat(council): batch 5 - performance and resilience improvements
+- 2026-03-01  fix(tests): resolve 5 pre-existing test failures across workflow and file-service
+- 2026-03-01  feat(councils): collapsible left panel with border toggle button
+- 2026-03-01  fix(councils): stale topology on council switch + UX improvements
+- 2026-03-01  chore: sync all accumulated changes since last commit
+- 2026-03-01  feat(dashboard): model filtering, pending model fix, council auto-scroll
+- 2026-03-01  fix(councils): fix unstoppable council - EPERM crash + orphan process + PID tracking
+- 2026-03-01  feat(councils): real-time text streaming in discussion and topology panel
+- 2026-03-01  feat(councils): show agent labels in discussion tab + UX improvements
+- 2026-03-01  feat(councils): add council reset action
+- 2026-03-01  fix(councils): address code review issues on reset feature
+- 2026-03-01  fix(councils): wire personaOverride + label into agent persona resolution
+- 2026-03-01  feat(councils): dynamic TO: agent addressing in council discussions
+- 2026-03-01  feat(councils): reset context fix, step-round, streaming UX improvements
+- 2026-03-01  fix(councils): auto-scroll to bottom on initial message load
+- 2026-03-01  fix(councils): defer initial scroll-to-bottom by one animation frame
+- 2026-03-01  fix(councils): use alignToBottom + double-rAF for reliable scroll-to-bottom
+- 2026-03-01  fix(councils): scroll-to-bottom via native scrollTop instead of Virtuoso index
+- 2026-03-01  fix(councils): use setTimeout(150) for initial scroll-to-bottom
+- 2026-03-01  fix(councils): first-message gap, Resume vs Restart Fresh, WS replay
+- 2026-03-01  docs(councils): document replay as synthetic WS event type in council-handler
+- 2026-03-01  feat: per-instance LLM model selection and chat model persistence
+- 2026-03-01  fix: code review corrections for model selection implementation
+- 2026-03-01  fix(simplify): eliminate double settings read, deduplicate pi args, tighten model resolution
+- 2026-03-01  refactor: consolidate JSON config reads and model spec parsing
+- 2026-03-01  refactor: eliminate remaining inline settings reads and dead code
+- 2026-03-01  fix(councils): make brief.md the single source of truth for agent topic
+- 2026-03-01  fix(councils): merge Restart Fresh into Reset button
+- 2026-03-02  feat: real-time state-change notifications across dashboard
+- 2026-03-02  refactor: replace stale google-workspace references with google-all
+- 2026-03-02  refactor: update remaining googleworkspacemcp references to google-all
+- 2026-03-02  docs(google-all): make SKILL.md Windows-primary with PowerShell examples
+- 2026-03-02  fix(ralph): warn on bare bullets in PRD story sections
+- 2026-03-02  fix: purge stale google-workspace references that broke agent tasks
+- 2026-03-02  feat(workflows): add rebuild-from-brief operation
+- 2026-03-02  fix(workflows): guard rebuild against running workflows + fix docs table
+- 2026-03-02  chore: rebuild workflow from brief
+- 2026-03-02  fix(workflows): default maxParallelBranches to 1 for serial execution
+- 2026-03-02  fix(workflows): use nullish coalescing for maxParallelBranches fallback
+- 2026-03-02  fix(dashboard): handle binary responses in FilePreviewModal for image/PDF preview
+- 2026-03-02  feat(dashboard): add SSE live log streaming for Ralph loops and workflows
+- 2026-03-02  feat(dashboard): wire SSE live log streaming into NodeDetailPanel
+- 2026-03-02  feat(dashboard): show full agent execution events in Ralph loops and workflow branches
+- 2026-03-02  fix(ralph): load extension providers so dashboard default model is respected
+- 2026-03-02  fix(dashboard): reverse card order to newest-first and fix Raw Events loading hang
+- 2026-03-02  fix(dashboard): apply newest-first ordering to Raw Events and fallback text views
+- 2026-03-02  fix(workflow): fix branch replay crash and add reset for branches and ralph loops
+- 2026-03-03  fix(chat): prevent settings page from overwriting chat model and sync from server on connect
+- 2026-03-03  fix(extensions): generalize lm-studio-fixed to openai-fixed for all providers
+- 2026-03-03  fix(openai-fixed): add Qwen XML tool call extraction for local models
+- 2026-03-03  fix(nanogpt-fixed): add Kimi K2.5 tool call reliability fixes 8/9/10
+- 2026-03-03  fix(chat,ralph): fix chat model persistence and ralph loop model resolution
+- 2026-03-03  fix(ralph): prevent agent from editing wrong PRD file and losing progress
+- 2026-03-03  fix(dashboard): deduplicate streaming activity cards in log viewer
+- 2026-03-04  feat(ralph): add --verify-edits flag for post-edit self-verification
+- 2026-03-04  feat(settings): expose parallel task concurrency limit in dashboard UI
+- 2026-03-04  fix(patch-deps): guard compaction signal race condition in Pi SDK
+- 2026-03-05  fix(smart-crawler): address bug report issues and harden agent docs
+- 2026-03-05  refactor(google-all): sync with global canonical copy via junction
+- 2026-03-05  refactor(skills): remove local copies of skills migrated to global
+- 2026-03-06  docs(ralph-skill): enforce prd.md naming convention
+- 2026-03-06  feat(settings): add thinking level control to dashboard
+- 2026-03-06  feat(settings): add unlimited thinking level option
+- 2026-03-06  fix(dashboard): prevent navigation freeze during task execution
+- 2026-03-06  refactor(arch): extract scripts/core/ and rename scripts/lib/ to scripts/supervisor/
+- 2026-03-06  refactor(routes): group 25 route files into 6 logical subdirectories
+- 2026-03-06  refactor(client): split types.ts and api.ts into domain modules
+- 2026-03-06  refactor(hooks): migrate useTerminal to useWebSocketBase
+- 2026-03-06  docs(CLAUDE.md): update project structure to reflect architecture refactoring
+- 2026-03-06  docs(arch): add interactive HTML architecture visualization
+- 2026-03-06  refactor: simplify post-architecture code (dead imports, dedup, unified URL builders)
+- 2026-03-08  fix: remove references to scanTasksCached/invalidateTaskCache from reverted commits
+- 2026-03-08  fix(client): resolve all 110 ESLint errors across dashboard client
+- 2026-03-09  refactor(prompt): move context to system prompt and slim APPEND_SYSTEM.md
+- 2026-03-09  feat(dashboard): add Prompt Library page with CRUD, compose, and scheduling
+- 2026-03-09  feat(prompt-library): auto-send, compose-to-chat, copy, duplicate, sort, and last-used tracking
+- 2026-03-09  fix(prompt-library): UX polish -- action overflow, responsive layout, portal dropdowns
+- 2026-03-09  feat(prompt-library): list view, collapsible sidebar, pin, and container-aware grid
+- 2026-03-09  docs(ralph): restructure SKILL.md with quick-start, task sizing, and clearer layout
+- 2026-03-09  docs(workflow): restructure SKILL.md with quick-start example and clearer layout
+- 2026-03-09  feat(terminal): persist sessions across page refresh
+- 2026-03-09  fix(terminal): address code review -- race condition, stale sessions, tab close
+- 2026-03-09  Merge branch 'feature/terminal-session-persistence'
+- 2026-03-10  fix(browser): prevent agent-browser from freezing agents
+- 2026-03-10  feat(skills): add debug skill with systematic debugging workflow
+- 2026-03-10  fix(smart-crawler): replace networkidle with domcontentloaded in BrowserManager
+- 2026-03-10  fix(chat): add stalled-response warning when streaming hangs >60s
+- 2026-03-10  fix(smart-crawler): sync local with global copy (3 timeout fixes + yt-intelligence)
+- 2026-03-10  fix(chat): pass projectRoot to readAdvancedSettings in channel-router
+- 2026-03-10  fix(smart-crawler): add max_content_chars to prevent LLM context overflow
+- 2026-03-10  feat(supervisor): add memory_write dedup and evaluation feedback for recurring tasks
+- 2026-03-10  feat(bootstrap): add configurable context profiles (full/light/none)
+- 2026-03-10  fix(smart-crawler): restructure SKILL.md for small model safety
+- 2026-03-11  fix(docs): sync Ralph PRD format in .pi architecture doc with .claude version
+- 2026-03-11  feat(prompt-library): replace cron input with human-friendly schedule UI
+- 2026-03-11  fix(prompt-library): address code review issues in schedule UI
+- 2026-03-11  feat(google-all): enrich gmail-search results and improve SKILL.md for small LLM agents
+- 2026-03-11  chore(skills): add excel-master stub and remove migrated qwen-skills-import
+- 2026-03-11  feat(prompts): migrate prompt storage from JSON to .md task files
+- 2026-03-11  feat(prompt-library): implement A3b Shimmer Strips card design
+- 2026-03-11  feat(ralph): add SPARK Mission Mode for goal-driven autonomous loops
+- 2026-03-11  fix(ralph): address code review findings for SPARK mission mode
+- 2026-03-11  feat(skills): add ExSecAI-mission Pi skill for SPARK Mission Mode
+- 2026-03-11  fix(skills): strengthen ExSecAI-mission skill for long-horizon reliability
+- 2026-03-12  feat(dashboard): integrate SPARK Mission Mode into Ralph Loops UI
+- 2026-03-12  fix(test): resolve agent-browser E2E test harness spawn hang on Windows
+- 2026-03-12  docs(skills): expand ExSecAI-mission skill with step-by-step scenarios, dashboard docs, and templates
+- 2026-03-12  fix(dashboard): resolve mission detail view crash (React error #300)
+- 2026-03-12  fix(dashboard): default mission agent to pi instead of claude
+- 2026-03-12  fix(dashboard): default prdFile/progressFile in _loadConfig for legacy configs
+- 2026-03-12  fix(ralph): default maxIterations/timeout/delay in _loadConfig
+- 2026-03-12  feat(ralph): add configurable stuck threshold for mission loops
+- 2026-03-12  fix(ralph): prevent agent path confusion and judge timeout in SPARK missions
+- 2026-03-12  fix(ralph): harden SPARK mission parser and state reset
+- 2026-03-12  test(ralph): add BDD tests for parseMission, parseSparkEval, and state reset
+- 2026-03-12  feat(ralph): auto-register missions with dashboard + register 11 new missions
+- 2026-03-12  docs(mission-skill): add code fence warning, relative paths rule, auto-registration
+- 2026-03-12  docs(ralph): sync code fence and path warnings to PRD skill; update RALPH submodule
+- 2026-03-13  fix(yt-intelligence): fix setuptools build error and rewrite SKILL.md for agents
+- 2026-03-14  refactor: deduplicate ~320 lines across server services, routes, and client hooks
+- 2026-03-14  fix: address code review findings from dedup refactor
+- 2026-03-14  refactor: extract shared card mappers in parseLogEvents.ts (~80 lines deduped)
+- 2026-03-14  refactor: consolidate log resolve helpers and extract readTaskLog (~35 lines deduped)
+- 2026-03-14  refactor: extract useMediaCallbacks hook for shared STT/TTS callbacks (~27 lines deduped)
+- 2026-03-14  fix: address code review findings from dedup refactor
+- 2026-03-14  feat: create Pi SDK adapter layer (scripts/core/pi-sdk-adapter.js)
+- 2026-03-14  refactor: migrate all SDK consumers to use pi-sdk-adapter
+- 2026-03-14  feat: upgrade Pi SDK 0.52.7 -> 0.58.0
+- 2026-03-14  chore: update patches and vendored models for Pi SDK 0.58.0
+- 2026-03-14  feat: add --evolve mode to Ralph with external evaluation and auto-revert
+- 2026-03-14  fix: address code review findings for evolve mode
+- 2026-03-15  docs: update CLAUDE.md project structure with evolve mode files
+- 2026-03-15  docs: add real-world evolve lessons, backtest example, and RALPH-GUIDE evolve section
+- 2026-03-15  feat: redesign Ralph Loops page with sidebar navigation and compact rows
+- 2026-03-15  fix: deduplicate ralph loop branches by directory to eliminate duplicate rows
+- 2026-03-15  feat: default workflow groups collapsed with expand/collapse all toggle
+- 2026-03-15  feat: add sort-by-type option for ralph loops (prd/mission/evolve)
+- 2026-03-15  fix: add evolve mode to ModeBadge with distinct amber styling
+- 2026-03-15  feat: make HudTicker items clickable to navigate to task/ralph detail
+- 2026-03-16  fix: prevent smart-crawler ghost terminal windows on shutdown
+- 2026-03-16  fix: add CREATE_NO_WINDOW to all asyncio subprocess shell calls in smart-crawler
+- 2026-03-16  fix: eliminate ghost terminal from smart-crawler server auto-start
+- 2026-03-16  fix: deduplicate MCP servers and disable git fsmonitor to prevent ghost processes
+- 2026-03-16  feat: Ralph-style navigation for Workflows & Councils pages
+- 2026-03-16  fix: remove WorkflowSidebar, extract shared Pill, add a11y and memoization
+- 2026-03-16  refactor: simplify council system -- topology-driven turns, [CONCLUDE], dead code removal
+- 2026-03-16  fix: address review findings -- normalize config in runner, fix stale docs
+- 2026-03-16  fix: anchor parseTaskOption regex, add safer defaults, real-time subagent visibility + kill controls
+- 2026-03-16  fix: replace hard chat timeout with inactivity watchdog, fix leak + falsy-0 bugs
+- 2026-03-16  feat: add per-council context profile selector (full/light/none)
+- 2026-03-16  fix: add context profile to CreateCouncilModal, extract ContextProfile type
+- 2026-03-17  fix: council streaming regression -- forward thinking_delta, stop forcing thinking off
+- 2026-03-17  fix: add <think> tag stripping to openai-fixed extension (Fix 4)
+- 2026-03-17  feat: add webhook hooks subsystem (/hooks/wake, /hooks/agent, /hooks/:name)
+- 2026-03-17  fix: address code review findings in webhook hooks subsystem
+- 2026-03-17  feat: organize prompts into dedicated TASKS/PROMPTS/ project folder
+- 2026-03-17  fix: address code review findings in prompt organization
+- 2026-03-18  fix: replace raw spawn calls in tasks.js with canonical spawnSupervisorForTask()
+- 2026-03-18  fix: resolve Pi SDK startup issues in skills and extensions
+- 2026-03-18  feat: add evolve-mode support to dashboard Ralph loop system
+- 2026-03-18  refactor: deduplicate section parsing and spawn args in ralph-loop-service
+- 2026-03-18  fix: remove double-division of evolve iteration duration in dashboard
+- 2026-03-18  fix: evolve-mode UI gaps -- filter pill, stuck threshold, guardrails, EvolveTab extraction
+- 2026-03-18  refactor: decompose ralph-loop-service and workflow-service into satellite modules
+- 2026-03-18  refactor: dedup tool card/result merge, log fallback, and council lifecycle
+- 2026-03-18  fix: inject skill docs into Live Assist agent context
+- 2026-03-18  fix: address code review findings for skill docs injection
+- 2026-03-19  feat: add Google Calendar view for Schedule page with RRULE support
+- 2026-03-19  fix: address code review findings for calendar feature
+- 2026-03-19  feat: add multi-calendar layers with Google Calendar sync
+- 2026-03-19  feat: fix Google Calendar event popover click + add event edit/update support
+- 2026-03-19  fix: handle all-day event format and improve CLI error propagation
+- 2026-03-19  fix: restore click-to-create on calendar dates with existing events
+- 2026-03-19  feat: add Create Task from Google Calendar event popover
+- 2026-03-20  feat: add duplicate action for Ralph loops and workflows
+- 2026-03-20  fix: add security guards to duplicate endpoints
+- 2026-03-20  fix: normalize paths in duplicate loop security guard (Windows slash mismatch)
+- 2026-03-22  feat: add Workspace mode for Ralph loop engine
+- 2026-03-22  fix: workspace approve/reject security and type safety
+- 2026-03-22  feat: workspace gap fixes (G-1 insert palette, G-2 nav badge, G-3 knowledge phase guard)
+- 2026-03-22  refactor: simplify workspace gap fixes (code reuse, lazy fetching, polling)
+- 2026-03-22  fix: prevent LogViewer auto-scroll from scrolling entire Settings page
+- 2026-03-22  feat: add plan-before-act instruction to chat agent system prompt
+- 2026-03-22  chore: update .gitignore with missing exclusions
+- 2026-03-22  chore: clean up stale task and multiagent artifacts
+- 2026-03-22  chore: clean up stale memory, councils, and temp root files
+- 2026-03-22  chore: update configs, ralph loops, and calendar cache
+- 2026-03-22  feat: council dashboard UI components and topology updates
+- 2026-03-22  feat: dashboard enhancements (ralph UI, AI expand, voice FAB, utilities)
+- 2026-03-22  chore: update skills, CLAUDE.md, and project config
+- 2026-03-22  chore: update workflows and live-assist sessions
+- 2026-03-22  chore: remove stale root-level temp files and mockups
+- 2026-03-22  chore: add memory content (daily notes, knowledge, contacts, announcements)
+- 2026-03-22  chore: add new tasks, councils, agents, and task outputs
+- 2026-03-22  feat: add new skills and unbrowse patch
+- 2026-03-22  chore: add tests, architecture visualization, and tools
+- 2026-03-22  chore: gitignore stray root-level scratch files
+- 2026-03-22  feat: add keyboard-first navigation system to dashboard
+- 2026-03-22  fix: address code review issues in keyboard navigation
+- 2026-03-22  feat: remove request_human_input tool, wait-token, and approvals system
+- 2026-03-22  refactor: simplify keyboard navigation system after code review
+- 2026-03-22  feat: add Folder Workspaces IDE feature
+- 2026-03-22  fix: address code review issues in folder workspace chat
+- 2026-03-22  refactor: simplify folder workspace code -- extract ws-helpers, remove dead code, fix TOCTOU
+- 2026-03-22  feat: rename Folder Workspaces to Workspaces, remove old workspace system, add IDE features
+- 2026-03-22  feat: add video-master skill -- AI-driven video creation pipeline
+- 2026-03-22  feat: workspace IDE UX improvements -- model defaults, context levels, Ralph modal, Ctrl+/ shortcut
+- 2026-03-22  fix: replace Pixabay audio with Freesound API in video-master
+- 2026-03-23  feat: add slash commands (/) and @mentions autocomplete for all chat surfaces
+- 2026-03-23  refactor: simplify slash commands/mentions -- extract shared action utility, absorb parse into hook
+- 2026-03-24  feat: add Factory AI Missions -- settings, bug fixes, auto-decompose, checkpoints, steering, skill extraction
+- 2026-03-24  fix: address code review findings for Factory AI Missions
+- 2026-03-24  feat: add Factory pipeline live feedback and observability
+- 2026-03-24  refactor: simplify Factory pipeline observability code
+- 2026-03-24  feat: add Factory pipeline to chat sessions
+- 2026-03-24  fix: sanitize factory config input and remove _outputDir mutation
+- 2026-03-24  refactor: simplify Factory pipeline code after code-simplifier review
+- 2026-03-25  fix: align dashboard PRD parser with engine, prevent duplicate loop registration, improve error hints
+- 2026-03-25  feat: add persistent error logging to dashboard server
+- 2026-03-25  feat: add listing-site scraping endpoints to smart-crawler
+- 2026-03-25  feat: add listing search docs and missing CLI filters
+- 2026-03-25  fix: listing search - correct URL path, price filter key, and cookie isolation
+- 2026-03-25  docs: add example output and error recovery to listing-site SKILL.md
+- 2026-03-25  fix: omit timeMax from Google Calendar API when not provided
+- 2026-03-27  docs: add multi-domain evaluation framework to ExSecAI-ralph skill
+- 2026-03-28  fix: return array from by-name outputs route to prevent TaskDetailPage crash
+- 2026-04-01  fix: multi-agent logical gaps - factory pipeline bug, new patterns, tighter detection
+- 2026-04-01  fix: address code review findings and simplify multi-agent helpers
+- 2026-04-01  ralph: US-001 - Complete research document with 5+ scholarly sources
+- 2026-04-03  before CODEX CHANGES
+- 2026-04-04  fix(ralph): Windows process tree kill on timeout + ClaudeAdapter model flag
+- 2026-04-04  fix(ralph): clean agent context on stop and reset
+- 2026-04-04  fix(ralph): force process exit after Pi SDK iteration completes
+- 2026-04-05  feat(ralph-loops): redesign navigation with Board/List/Grid views, filter sidebar, and category tagging
+- 2026-04-05  fix(ralph-loops): address review findings and simplify shared patterns
+- 2026-04-05  fix(navigation): migrate detail views to URL-based routing for proper browser back button
+- 2026-04-05  chore: upgrade Pi SDK 0.58.0 -> 0.65.0, remove all postinstall patches
+- 2026-04-05  feat(dashboard): add "Chat with this" contextual chat button across the app
+- 2026-04-05  fix(chat-with-this): review fixes and simplification
+- 2026-04-05  feat(dashboard): keyboard-centered UX -- auto-focus chat input, modal escape handlers, cheat sheet update
+- 2026-04-05  fix(ralph-loops): exclude workflow loops from main views to avoid duplication
+- 2026-04-05  fix(chat): redesign mobile chat UX -- overflow menu, keyboard fix, safe areas
+- 2026-04-05  fix(chat): keep send button visible when mobile keyboard opens
+- 2026-04-05  fix(chat): prevent iOS Safari auto-zoom on mobile chat input
+- 2026-04-05  fix(dashboard): CSS visibility toggle for markdown editors -- no more DOM destruction on mode switch
+- 2026-04-05  feat(memory): add LightRAG-inspired knowledge graph to memory system
+- 2026-04-05  fix(memory-kg): address critical/high issues from code review
+- 2026-04-05  feat(memory-kg): wire auto_inject setting into agent session bootstrap
+- 2026-04-05  fix(chat): persist knowledge graph toggle state in localStorage
+- 2026-04-05  feat(self-evolution): add structured reflection, insight injection, and dashboard settings
+- 2026-04-05  fix(self-evolution): address code review -- ordering, data loss, hooks, regex
+- 2026-04-05  test(self-evolution): add 19 BDD integration tests across 5 scenario groups
+- 2026-04-05  refactor(bootstrap): deduplicate contextKey computation
+- 2026-04-05  feat(self-evolution): add reflection hooks for chat, live-assist, and ralph
+- 2026-04-05  chore(config): persist self_evolution runtime config and model update
+- 2026-04-06  feat(self-evolution): add user learning to reflection prompts
+- 2026-04-06  fix(self-evolution): consolidate personal learnings to knowledge/personal/
+- 2026-04-07  fix(chat): surface API errors to UI and use local model registry
+- 2026-04-07  fix(chat): address code review findings
+- 2026-04-07  feat(install): add portable installer for Windows and macOS
+- 2026-04-07  fix(ralph): adapt runner script for Pi SDK 0.65.0 runtimeHost API
+- 2026-04-07  fix(ralph): reset checkboxes and paths when duplicating loops
+- 2026-04-07  fix(smart-crawler): update crawler_server; remove redundant root .env.example
+- 2026-04-07  chore(install): rebuild portable package with Ralph and smart-crawler fixes
+- 2026-04-07  feat(install): add beautiful LAN server for tarball distribution
+- 2026-04-07  feat(install): use random high ports for LAN server
+- 2026-04-07  feat(install): add kill scripts to stop LAN server by port
+- 2026-04-07  fix(install): resolve Windows port binding permission error
+- 2026-04-07  feat(install): use fixed port 52847 instead of random
+- 2026-04-07  docs(install): update comments to reference fixed port 52847
+- 2026-04-07  fix(ralph): normalize CRLF line endings in PRD parser
+- 2026-04-07  fix(ralph): eliminate double SDK init causing bindExtensions crash
+- 2026-04-07  fix(ralph): use SDK 0.58.0 createAgentSessionRuntime pattern for Pi adapter
+- 2026-04-07  fix(ralph): avoid duplicate getAgentDir import when modelInit already imports it
+- 2026-04-07  feat(server2): redesign file sharing UI
+- 2026-04-10  feat(files): add download action for open files by Codex
+- 2026-04-10  feat(chat): add per-message TTS play button
+- 2026-04-10  feat(tts): normalize chat text before synthesis
+- 2026-04-10  feat(tts): improve text normalization for speech
+- 2026-04-10  feat(tts): add session-aware streamed playback architecture
+- 2026-04-10  fix(dashboard): let markdown editor fill parent when no height set
+- 2026-04-10  perf(tts): move kokoro synthesis off main event loop and cut wire CPU
+- 2026-04-11  fix(tts): address review findings from worker-pool + hotspot refactor
+- 2026-04-11  refactor(tts): drop stale comment on _handleWorkerMessage chunk guard
+- 2026-04-11  fix(tts): fix long-message gaps and truncation
+- 2026-04-11  feat(scheduler): add idempotency guards to prevent duplicate task firing
+- 2026-04-11  perf: fix 6 CPU spike hotspots across server and client
+- 2026-04-11  fix(perf): address code review findings from CPU spike hotspot fixes
+- 2026-04-11  fix(tts): wire playing state and stop button to chat message rows
+- 2026-04-11  fix(tts): wire header play/stop button to ttsPlayback.isPlaying state
+- 2026-04-11  fix(tts): add loading state to header play button for TTS latency window
+- 2026-04-11  refactor(memory): consolidate to single learning pipeline, make self-evolution always-on
+- 2026-04-11  docs(memory): add memory protocol to SOUL.md for chat sessions
+- 2026-04-12  fix(memory): route Skill insights to knowledge/skills.md instead of evolution/insights.md
+- 2026-04-12  feat(memory): add knowledge graph visualization UI (Phase 1)
+- 2026-04-12  feat(graph): add entity/relationship CRUD endpoints (Phase 2)
+- 2026-04-12  fix(graph): fix CRUD edge cases - dead code, duplicate insert, add/delete order, type coercion
+- 2026-04-12  feat(graph): add entity/relationship CRUD UI in GraphSidebar (Phase 2)
+- 2026-04-12  fix(graph): stable EdgeRow key, assertOk for silent failures, reset edit error state
+- 2026-04-12  feat(graph): add community detection and gap analysis endpoint (Phase 2)
+- 2026-04-12  fix(graph): robust CJS imports, bridge threshold, include zero-edge gaps, cap communities output
+- 2026-04-12  feat(graph): community coloring + gap analysis panel (Phase 2 Task 10)
+- 2026-04-12  feat(graph): semantic search + path storytelling
+- 2026-04-12  feat(graph): hover tooltip, zoom, edge labels, search dropdown, export PNG, orphans, ego-graph, find-similar, AI insights, right-click menu, keyboard nav
+- 2026-04-12  refactor(graph): simplifier + reviewer fixes post-batch-D
+- 2026-04-12  chore: system state, memory, tasks, prompts, workflows, profiling
+- 2026-04-12  feat(graph): UX overhaul batches E-I -- responsive, a11y, animations, completeness, perf
+- 2026-04-12  fix(graph): reviewer fixes -- worker leak, stale closure, escape regression, sidebar pointer-events, ARIA
+- 2026-04-12  refactor(graph): simplifier -- extract CollapsibleList in GapAnalysisPanel
+- 2026-04-12  feat(graph): GitNexus-inspired improvements -- sources, doc filter, edge types, weighted paths, impact analysis
+- 2026-04-12  fix(tests): fix 58 pre-existing test failures -- all unit tests now 534/534 pass
+- 2026-04-12  feat(chat): responsive header buttons with panel-width awareness
+- 2026-04-13  feat(ralph): add GAN mode -- generator + adversarial critic loop
+- 2026-04-13  refactor(ralph): simplify GAN loop -- remove dead code, dedup logic
+- 2026-04-13  fix(ralph): fix 7 GAN mode issues from code review
+- 2026-04-13  docs(skills): add GAN mode coverage to exsecai-ralph and exsecai-gan skills
+- 2026-04-13  docs(ralph): transform exsecai-ralph into all-mode hub skill
+- 2026-04-14  feat(mentor-therapy): full professional build -- Professional Mode, per-client memory, instruments, protocols
+- 2026-04-14  feat(longrun): add exsecai-longrun skill + dashboard page
+- 2026-04-14  Merge branch 'feat/longrun-skill'
+- 2026-04-14  refactor(longrun): address code review + simplifier findings
+- 2026-04-14  feat(longrun): add runtime selection + unified agent adapter
+- 2026-04-14  refactor(longrun): address simplifier + reviewer findings
+- 2026-04-15  feat(longrun): single-file task, scaffold modal, chat-with-run
+- 2026-04-15  docs(longrun): sync skill docs with single-file impl + add task_file_missing event type
+- 2026-04-15  fix(longrun): readers no longer create phantom run dirs
+- 2026-04-15  feat(longrun): UX polish -- modal, list, detail page
+- 2026-04-15  feat(longrun): duplicate/delete runs + cost + seq fixes
+- 2026-04-15  feat(longrun): templates + plan-review gate + self-steering
+- 2026-04-15  refactor(longrun): extract shared note-file helpers in state.ts
+- 2026-04-15  feat(longrun): easier model/harness selection in new-run modal
+- 2026-04-15  feat(longrun): skill dropdown in new-run creation modal
+- 2026-04-15  feat(longrun): edit run modal with PATCH checkpoint endpoint
+- 2026-04-15  fix(longrun): runner consumes skills array + client safety fixes
+- 2026-04-15  feat(longrun): Edit button on detail page + extract shared EditRunModal
+- 2026-04-16  feat(terminal): QUAD 2x2 layout + IDE-style pane UX + reconnect/expired banners
+- 2026-04-16  feat(terminal): configurable idle TTL (60 min) and scrollback (500 KB)
+- 2026-04-16  fix(terminal): always show Connecting message while in connecting state
+- 2026-04-16  fix(terminal): shorten default session names to T1..T8 so they fit the rail
+- 2026-04-16  fix(terminal): add visible pencil affordance next to pane name
+- 2026-04-16  fix(terminal): remove redundant Unlink button from pane strip
+- 2026-04-16  fix(terminal): rail-tile kill-X stays visible on touch devices
+- 2026-04-17  feat(terminal): shareable sessions across devices via per-session toggle
+- 2026-04-17  refactor(terminal): always-shared sessions, drop share/private toggle
+- 2026-04-17  fix(terminal): precise pending-tab adoption via tabHint, drop redundant seed
+- 2026-04-17  feat(terminal): mobile accessory bar with sticky modifiers
+- 2026-04-17  feat(terminal): mobile header + redesigned accessory bar
+- 2026-04-17  fix(terminal): capture mobile touches inside xterm viewport
+- 2026-04-17  fix(terminal): restore mobile scroll, selection, and TUI swipe nav
+- 2026-04-17  feat(workspace): task store, artifact tracker, plan-mode WS protocol
+- 2026-04-17  refactor(workspace): simplify Batch 1 after code-simplifier pass
+- 2026-04-17  feat(workspace): client types + REST + tasks hook for plan-mode UI
+- 2026-04-17  feat(workspace): Tasks and Schedule tabs in info panel
+- 2026-04-17  feat(workspace): plan-mode UX in chat panel with event stream
+- 2026-04-17  feat(workspace): simplify plan-mode card chrome (Batch 1)
+- 2026-04-17  feat(workspace): three-option plan approval + 1/2/3 keyboard nav (Batch 2)
+- 2026-04-17  feat(workspace): persistent plan-mode strip, exit button, task pill (Batch 3)
+- 2026-04-17  feat(workspace): consolidate tool steps + artifacts into collapsible blocks (Batch 4)
+- 2026-04-17  feat(workspace): plan-mode tool gating + intent-aware reject_plan (Batch 5)
+- 2026-04-17  feat(workspace): partition drafts from active tasks in Tasks tab (Batch 6)
+- 2026-04-17  feat(workspace): Ctrl/Cmd+Enter submits plan refine feedback
+- 2026-04-17  feat(workspace): copy-to-clipboard button on proposed plan cards
+- 2026-04-17  feat(workspace): consolidate plan cards so only latest per task renders
+- 2026-04-17  feat(workspace): resume-draft action to reload prompt into chat
+- 2026-04-18  feat(ralph): unify GAN engine picker, per-engine default model, modelSpec in PiRuntime
+- 2026-04-18  feat(dashboard): migrate list views from REST polling to SSE snapshot streams
+- 2026-04-18  fix(dashboard): close chokidar on early disconnect, ensure cold-start reactivity
+- 2026-04-18  refactor(dashboard): extract useSSEBackedQuery + useSSESnapshotToCache helpers
+- 2026-04-18  fix(dashboard): vite HTTPS port, SSE connection dot, forgiving Pi settings parse
+- 2026-04-18  docs(dashboard): consolidate stale JSDoc on useSSESnapshotToCache
+- 2026-04-18  fix(chat): run reflection fire-and-forget on old session
+- 2026-04-18  feat(chat): add chat history panel + rewind-to-prompt
+- 2026-04-19  feat(subagents): settings-gated spawn_subagent across task/chat environments
+- 2026-04-19  feat(ralph): add settings-gated spawn_subagent tool to Ralph runner
+- 2026-04-19  fix(types): resolve all 177 TypeScript errors across 45 source files
+- 2026-04-20  fix(subagents): wire 3 dead settings and fix task.dir bug
+- 2026-04-20  feat(subagents): recursive spawning with configurable depth control
+- 2026-04-20  fix(subagents): persist childSpawnCount across retry attempts
+- 2026-04-20  feat(dashboard): add Max Depth setting to Subagent Spawning section
+- 2026-04-20  fix(chat): bind projectRoot in chat spawn_subagent path
+- 2026-04-20  fix(chat): watchdog no longer aborts during tool execution
+- 2026-04-20  fix(chat): keep subagent timeout while tools still active
+- 2026-04-20  feat(longrun): add RLM recursive language model subsystem
+- 2026-04-20  refactor(longrun): extract shared session utils, simplify RLM engines
+- 2026-04-20  test(longrun): add RLM integration smoke-test task
+- 2026-04-22  feat(skills): register browser-harness for attached real-Chrome workflows
+- 2026-04-22  test(browser-harness): real-site smoke test against amazon.com
+- 2026-04-26  test(smart-crawler): add trust-data contract tests for deep-research
+- 2026-04-26  feat(smart-crawler): add deep_research_trust.json (T1+T2 host table)
+- 2026-04-26  test(smart-crawler): add Layer 1 contract tests for deep-research recipe
+- 2026-04-26  feat(smart-crawler): implement Layer 1 pure functions for deep-research
+- 2026-04-26  test(smart-crawler): add Layer 2 dispatcher skeleton tests
+- 2026-04-26  feat(smart-crawler): add Layer 2 subcommand dispatcher skeleton
+- 2026-04-26  test(smart-crawler): add decompose subcommand tests
+- 2026-04-26  feat(smart-crawler): implement decompose subcommand
+- 2026-04-26  test(smart-crawler): add search subcommand tests
+- 2026-04-26  feat(smart-crawler): implement search subcommand
+- 2026-04-26  test(smart-crawler): add extract-prompts subcommand tests
+- 2026-04-26  feat(smart-crawler): implement extract-prompts subcommand
+- 2026-04-26  test(smart-crawler): add parse-claims subcommand tests
+- 2026-04-26  feat(smart-crawler): implement parse-claims subcommand
+- 2026-04-26  test(smart-crawler): add gap-prompt subcommand tests
+- 2026-04-26  feat(smart-crawler): implement gap-prompt subcommand
+- 2026-04-26  test(smart-crawler): add parse-followups subcommand tests
+- 2026-04-26  feat(smart-crawler): implement parse-followups subcommand
+- 2026-04-26  test(smart-crawler): add extend-plan subcommand tests
+- 2026-04-26  feat(smart-crawler): implement extend-plan subcommand
+- 2026-04-26  test(smart-crawler): add synth-prompt subcommand tests
+- 2026-04-26  feat(smart-crawler): implement synth-prompt subcommand
+- 2026-04-26  test(smart-crawler): add cite-prompt subcommand tests
+- 2026-04-26  feat(smart-crawler): implement cite-prompt subcommand
+- 2026-04-26  test(smart-crawler): add format subcommand tests
+- 2026-04-26  feat(smart-crawler): implement format subcommand
+- 2026-04-26  docs(smart-crawler): add Scenario J (deep research recipe) to SKILL.md
+- 2026-04-26  docs(smart-crawler): add deep-research E2E example for NIST PQC query
+- 2026-04-26  fix(smart-crawler): persist source content in cmd_search
+- 2026-04-26  feat(smart-crawler): add --trust-overlay flag
+- 2026-04-26  feat(smart-crawler): add --chunk-index to fetch CLI
+- 2026-04-26  docs(smart-crawler): correct search example and add overlay/chunk-index guides
+- 2026-04-26  test(smart-crawler): RED - patchright as deep-research default + --channel-default + extend_plan honors channel_default
+- 2026-04-26  feat(smart-crawler): default deep-research channel to patchright
+- 2026-04-26  test(smart-crawler): RED - search-side fallback uses pick_channel_for_deep_research
+- 2026-04-26  feat(smart-crawler): search fallback uses pick_channel_for_deep_research
+- 2026-04-26  docs(smart-crawler): document patchright deep-research default and DDG opt-out
+- 2026-04-26  test(smart-crawler): RED - strip_scratchpad pure-function suite
+- 2026-04-26  feat(smart-crawler): add strip_scratchpad helper
+- 2026-04-26  test(smart-crawler): RED - --scratchpad flag on synth-prompt
+- 2026-04-26  feat(smart-crawler): add --scratchpad flag to synth-prompt
+- 2026-04-26  test(smart-crawler): RED - cite-prompt strips scratchpad from draft
+- 2026-04-26  feat(smart-crawler): cite-prompt strips scratchpad from draft
+- 2026-04-26  test(smart-crawler): RED - format strips scratchpad + result.json byte-stable
+- 2026-04-26  feat(smart-crawler): format strips scratchpad from cited draft
+- 2026-04-26  docs(smart-crawler): document --scratchpad on synth-prompt
+- 2026-04-26  test(smart-crawler): RED - --parallel 1 byte-stable equals sequential
+- 2026-04-26  feat(smart-crawler): add --parallel flag and factor sync impl
+- 2026-04-26  test(smart-crawler): RED - parallel dispatches concurrently + budget partitioned
+- 2026-04-26  feat(smart-crawler): parallel search via asyncio with per-sub-q budget
+- 2026-04-26  test(smart-crawler): RED - parallel ID assignment deterministic by (sub_q_id, url)
+- 2026-04-26  feat(smart-crawler): deterministic source IDs in parallel search
+- 2026-04-26  test(smart-crawler): RED - parallel handles partial sub-question failure
+- 2026-04-26  feat(smart-crawler): isolate per-sub-question failures in parallel search
+- 2026-04-26  test(smart-crawler): RED - parallel input validation (clamp + reject zero/negative)
+- 2026-04-26  feat(smart-crawler): validate --parallel (reject < 1, clamp to n_sqs)
+- 2026-04-26  test(smart-crawler): pin trust-overlay regression under --parallel >= 2
+- 2026-04-26  docs(smart-crawler): document --parallel on search subcommand
+- 2026-04-26  test(smart-crawler): RED - _validate_claim helper white-box suite
+- 2026-04-26  feat(smart-crawler): extract _validate_claim helper
+- 2026-04-26  test(smart-crawler): RED - extract-prompts --source-id per-source mode
+- 2026-04-26  feat(smart-crawler): add --source-id per-source mode to extract-prompts
+- 2026-04-26  test(smart-crawler): tighten extract-prompts unknown source-id stderr assertion
+- 2026-04-26  test(smart-crawler): RED - commit-claim subcommand + positive-int source-id
+- 2026-04-26  feat(smart-crawler): add commit-claim subcommand with per-source validation
+- 2026-04-26  test(smart-crawler): RED - parse-claims --strict mode
+- 2026-04-26  feat(smart-crawler): add --strict flag to parse-claims
+- 2026-04-26  test(smart-crawler): tighten parse-claims --strict missing-claims rc2 stderr assertion
+- 2026-04-26  docs(smart-crawler): document commit-claim, --source-id, and parse-claims --strict
+- 2026-04-26  test(smart-crawler): RED - extract_entities_from_scout pure helper suite
+- 2026-04-26  feat(smart-crawler): add extract_entities_from_scout helper
+- 2026-04-26  docs(smart-crawler): document title/excerpt chain-across quirk in extract_entities_from_scout
+- 2026-04-26  test(smart-crawler): RED - scout-prompt subcommand
+- 2026-04-26  feat(smart-crawler): add scout-prompt subcommand
+- 2026-04-26  test(smart-crawler): RED - scout-search subcommand
+- 2026-04-26  feat(smart-crawler): add scout-search subcommand
+- 2026-04-27  test(smart-crawler): RED - decompose --mode flag regression-safe stub
+- 2026-04-27  feat(smart-crawler): add decompose --mode flag (regression-safe stub)
+- 2026-04-27  test(smart-crawler): RED - decompose --mode scout-augmented branch
+- 2026-04-27  feat(smart-crawler): add decompose --mode scout-augmented branch
+- 2026-04-27  docs(smart-crawler): document scout pre-step and decompose --mode scout-augmented
+- 2026-04-27  docs(smart-crawler): document Round 2 enhancements and Phase 2 future work in design doc
+- 2026-04-27  docs(smart-crawler): design for absorbing scrapling into smart-crawler
+- 2026-04-27  chore: ignore .worktrees/ directory
+- 2026-05-01  perf(dashboard): eliminate idle CPU storms from boot pre-warm and MEMORY/ watcher
+- 2026-05-01  refactor(dashboard): simplify idle-CPU fix per code-simplifier review
+- 2026-05-05  perf(memory-index): mtime gate, lazy FTS, worker-thread embedder
+- 2026-05-05  refactor(memory-index): apply review + simplifier feedback
+- 2026-05-05  fix(dashboard): stop infinite render loop in useSSESnapshotToCache
+- 2026-05-05  docs(dashboard): tighten queryKey-ref comment in useSSESnapshotToCache
+- 2026-05-05  fix(chat): retry transient 5xx from upstream model providers
+- 2026-05-05  refactor(chat-retry): simplify per code-simplifier review
+- 2026-05-08  perf(memory-index): incremental graph rebuild + auto-sync toggle
+- 2026-05-08  refactor(memory-index): apply review + simplifier feedback
+- 2026-05-08  feat(journal-mode): tasks compile state across runs via _output/STATE.md
+- 2026-05-08  refactor(journal-mode): apply review + simplifier feedback
+- 2026-05-08  chore(config): gitignore exsecai-sync runtime artifacts; refresh local config
+- 2026-05-08  chore(workspace): purge legacy failure-rework task files and orphan ralph-loops
+- 2026-05-08  chore(memory): periodic memory updates (notes, insights, learnings)
+- 2026-05-08  chore(tasks): refresh prompt templates and active task files
+- 2026-05-08  chore(runtime): refresh calendar caches and dashboard error log snapshot
+- 2026-05-08  chore: remove a stray notes file from repo root
+- 2026-05-08  chore(gitignore): extend with runtime caches, pi state, MEMORY churn, task scratch
+- 2026-05-08  chore: add exsecai-sync skill, knowledge notes, and plan docs
+- 2026-05-08  chore: add latest knowledge note and recent task outputs
+- 2026-05-08  chore(gitignore): untrack and ignore embedded WORKFLOWS/ ralph-loop repos
+- 2026-05-08  fix(dashboard): keep chat panel close X visible at all widths
+- 2026-05-12  feat(longrun): tool-based contract, customTools fix, small-model nudges
+- 2026-05-12  fix(longrun): activate customTools in the LLM-visible tools array
+- 2026-05-12  docs(longrun): add 20-task ideas section + Qwen3.6 E2E proof task
+- 2026-05-12  fix(longrun): first-write-wins guard + surface request_wait validation errors
+- 2026-05-12  fix(windows): add windowsHide:true to all child_process spawns
+- 2026-05-12  feat(longrun): consolidate Mission + Journal into judge-aware longrun
+- 2026-05-12  fix(longrun): judge cost accounting + deferred Always-Open STATE.md write + steering tab restored
+- 2026-05-12  fix(judge): filter pi-mcp-adapter `mcp` proxy from judge session tool set
+- 2026-05-12  docs(skills): update exsecai SKILL.md files for Mission removal + judge round
+- 2026-05-12  fix(dashboard): surface judge state + finish Mission cleanup + trace history
+- 2026-05-12  fix(dashboard): apply mission filter once at source so loop counts match
+- 2026-05-13  fix(windows): close residual ghost-terminal leaks (shell:true, fork, python)
+- 2026-05-13  refactor(windows): apply code-simplifier review to ghost-terminal fix
+- 2026-05-14  refactor(longrun): extract as globally portable skill
+- 2026-05-14  fix(longrun): address verifier findings from a1608838
+- 2026-05-14  feat(longrun): rotate Pi SDK session every N iterations for unbounded runs
+- 2026-05-27  fix(scheduler): surface paused/cancelled/broken jobs + stuck-job watchdog + lastFired seed
+- 2026-05-27  fix(scheduler): drop 30-min in-memory idempotency window that broke sub-30-min schedules
+- 2026-05-27  fix(scheduler): persist Last Run on every fire -- single source of truth
+- 2026-05-27  fix(supervisor): --task mode bypasses batch filters that excluded scheduled prompts
+- 2026-05-27  refactor(scheduler+supervisor): simplifier consolidation + reviewer fail-fast fixes
+- 2026-05-30  feat(terminal/mobile): smart extra-keys row + optional full in-app keyboard
+- 2026-05-30  fix(terminal/mobile): stop scroll-chaining to page + opaque surfaces
+- 2026-05-30  chore: checkpoint working tree (MEMORY notes, TASKS outputs, .pi skills, CONFIG cleanup)
+- 2026-05-30  fix(terminal/mobile): scroll xterm scrollback on touch instead of the page
+- 2026-06-01  docs(plan): YouTube download-link design (smart-hybrid 360 direct / 480p+ self-hosted resumable)
+- 2026-06-01  feat(youtube-download): self-hosted resumable download links via /dl
+- 2026-06-01  refactor(youtube-download): reviewer+simplifier follow-ups
+- 2026-06-01  feat(youtube-download): browsable Downloads page at /dl
+- 2026-06-01  docs(prompt): small-model video-download prompt (YouTube + X/Vimeo/etc, few-shot)
+- 2026-06-02  fix(ralph-files): download raw files + folder ZIP, not JSON wrapper
+- 2026-06-02  fix(ralph-files): harden zip stream (review follow-ups)
+- 2026-06-04  feat(dashboard): multi-theme color schemes (8 presets + picker)
+- 2026-06-05  feat(local-sites): zero-dep local hosting hub skill
+- 2026-06-05  fix(local-sites): stop periodic console-window flash from tailscale probe
+- 2026-06-06  chore(skills): retire browser-harness (corrupts real Chrome cookie store)
+- 2026-06-10  feat(triggers): event-driven trigger engine (email polling + webhook push)
+- 2026-06-10  fix(triggers): review fixes (auth/token/fail-fast) + simplify + docs
+- 2026-06-11  feat(prompts): auto-inject prompt recipe catalog into chat (consult-PROMPTS-first)
+- 2026-06-11  refactor(prompts): simplify catalog injection after review
+- 2026-06-12  fix(ckb): declare real entrypoints in package.json (main pointed at nonexistent index.js)
+- 2026-06-12  chore(core): delete dead symbols EMBED_DIM and DAY_MAP (CKB + grep verified; GLEANING_PROMPT skipped -- referenced in tests)
+- 2026-06-12  docs: remove stale wait-tokens.json reference (file and mechanism do not exist)
+- 2026-06-12  chore(core): delete GLEANING_PROMPT -- only consumer was its own test
+- 2026-06-12  refactor(triggers): move fireTriggerTask to core/task-fire.js (supervisor needs it for On Error)
+- 2026-06-12  feat(triggers): dead-letter JSONL append/read helpers
+- 2026-06-12  fix(triggers): drop dead-letter helpers duplicating core/jsonl.js (review); accurate module doc
+- 2026-06-12  feat(triggers): buildFailurePayload for On Error branches
+- 2026-06-12  feat(supervisor): On Error branch + dead-letter record on final task failure
+- 2026-06-12  fix(supervisor): On Error review fixes -- error-chain depth-1 guard, dedupe, spawn comment
+- 2026-06-12  feat(triggers): Trigger Timeout / On Timeout parsing (waitpoint fields)
+- 2026-06-12  feat(triggers): waitpoint timeout sweep -- quiet triggers fire their On Timeout task
+- 2026-06-12  fix(triggers): timeout sweep honors skipped fires (no silent re-arm); seed lastFired from state on restart
+- 2026-06-12  docs(triggers): On Error / On Timeout / dead-letter documentation + example task
+- 2026-06-12  refactor(memory): extract RRF fusion into tested core/rrf.js
+- 2026-06-12  feat(memory): hybrid vector+FTS graphSearch via shared RRF fusion
+- 2026-06-12  fix(memory): rebuild graph FTS indexes on incremental rebuild so hybrid graphSearch activates
+- 2026-06-12  feat(memory): nightly dreaming consolidation task (small model, supersede-not-delete)
+- 2026-06-12  refactor(supervisor): extract retry-policy helpers (tested)
+- 2026-06-12  refactor(supervisor): extract task-config resolution module
+- 2026-06-12  refactor(supervisor): extract task-output module
+- 2026-06-12  refactor(chat): extract TTS websocket handlers behind ttsState param
+- 2026-06-12  refactor(chat): extract chat-history websocket handlers
+- 2026-06-12  fix(chat): co-locate HISTORY_MESSAGE_TYPES with its handler; direct-import snapshotProcessMetrics
+- 2026-06-12  refactor(memory): extract embedding worker client
+- 2026-06-12  refactor(memory): extract file scanner + chunker (tested)
+- 2026-06-12  refactor(ralph): extract prd-parser (pure, tested, CRLF-verified)
+- 2026-06-12  refactor(workflow): extract state load/reconcile module (tested)
+- 2026-06-12  refactor(workflow): extract gate evaluator (tested extractJson)
+- 2026-06-12  refactor(workflow): drop re-export shims -- importers use home modules directly
+- 2026-06-12  chore: review follow-ups -- ghost gleaning_enabled key, fail-fast parseDelayMs, dead chat code, comment clarity
+- 2026-06-12  docs: development decision -- memory hybrid retrieval, dreaming task, five-file decomposition
+- 2026-06-12  docs: list new modules in CLAUDE.md project-structure tree (final review follow-up)
+- 2026-06-12  chore: untrack task output artifacts (686 files); journal STATE.md stays trackable
+- 2026-06-12  feat(triggers): Status: Paused arms/disarms trigger tasks (visibility-first, mirrors scheduler)
+- 2026-06-12  feat(tasks): deploy real trigger workflow -- email watch + 2d chase-up + generic failure triage
+- 2026-06-12  docs(plan): hygiene/triggers/memory/decomposition implementation plan
+- 2026-06-12  docs(self-knowledge): teach ExSecAI its 2026-06-12 capabilities (error branches, waitpoints, paused arming, hybrid graph memory, dreaming)
+- 2026-06-12  docs(workspaces): Mission Control redesign - approved design + 3 HTML mockups
+- 2026-06-12  docs(threads): complete TDD implementation plan for Mission Control (14 tasks, 5 phases)
+- 2026-06-12  feat(threads): thread store - thread.json + events.jsonl with status machine
+- 2026-06-12  fix(threads): reject null status, server-authoritative event ts, order assertion
+- 2026-06-12  feat(threads): ThreadManager - session-per-thread, plan gate, local FIFO queue
+- 2026-06-12  fix(threads): single subscription per live thread, model plumbing, terminal-aware _fail
+- 2026-06-12  feat(threads): REST command routes + WS event fan-out + server wiring
+- 2026-06-12  fix(threads): 400 on missing prompt, 404 on commands for missing threads
+- 2026-06-12  feat(threads): worktree manager - create/squash-merge/conflict/prune
+- 2026-06-12  fix(worktrees): no user-file mutation - info/exclude instead of gitignore, no autocrlf override
+- 2026-06-12  feat(threads): diff service - numstat + per-file patches vs thread base
+- 2026-06-12  fix(threads): distinct NOTHING_TO_MERGE error, --no-renames diffs, exact untracked counts
+- 2026-06-12  feat(threads): worktree parallelism, merge/conflict/no-changes, review feedback, boot recovery
+- 2026-06-12  fix(threads): merge retry from conflict status; document accepted cap overshoot
+- 2026-06-12  feat(threads-ui): thread types, REST API module, useThreads + useThreadEvents hooks
+- 2026-06-12  feat(threads-ui): Mission Control page - composer, rail, activity stream
+- 2026-06-12  fix(threads-ui): monotonic event seeding, WS reconnect via useWebSocketBase, mutation error toasts, lint
+- 2026-06-12  feat(threads): diff-first review - file list, inline comments, merge/mark-done actions
+- 2026-06-12  test(threads): browser smoke harness + five happy-path results: P1/P2/P3 full PASS (plan-local, worktree+merge, refine), P4/P5 backend-PASS (steer+stop blocked by model-speed/native-confirm, queue-advance proven via API)
+- 2026-06-12  fix(threads): hide diff for merged, inline confirms, steer input hygiene, filter tool-private paths from diffs
+- 2026-06-12  feat(threads): automations fire threads; triage endpoint + rail badge + mark-read on view
+- 2026-06-12  feat(workspaces)!: replace chat-first IDE with Mission Control; delete superseded UI
+- 2026-06-12  docs: Mission Control shipped - CLAUDE.md structure/glossary/decisions + architecture skill updates
+- 2026-06-12  Merge feat/workspaces-mission-control: Workspaces Mission Control (threads + worktrees + diff-first review)
+- 2026-06-12  docs(threads): Mission Control extensions plan - mentions, plan-tasks breakdown, follow-ups, ralph/longrun/voice/editor/best-of-N
+- 2026-06-12  feat(threads-ui): @file mentions, quick-insert palette, insert-context chip
+- 2026-06-12  fix(threads-ui): surface file-cache failures, absolute hover highlight, staleness docs
+- 2026-06-12  feat(threads): parentId lineage + one-click follow-up threads
+- 2026-06-12  feat(threads): AutoMaker-style plan task breakdown backend - planStyle/planTasks, parseFencedTasks, approveTasks spawns children
+- 2026-06-12  feat(threads): AutoMaker-style plan task breakdown UI - editable task list, 3-way plan control, approve spawns children
+- 2026-06-12  fix(threads): clear stale planTasks on failed refine, approve-tasks race guard, parser hardening
+- 2026-06-12  feat(workspaces): restore Ralph loops drawer - workspace-scoped list + create
+- 2026-06-12  feat(longrun): optional --cwd - run detached sessions inside any folder
+- 2026-06-12  fix(longrun): injectable runCli - route tests no longer spawn real workers
+- 2026-06-12  feat(threads-ui): voice dictation in composer and steering input
+- 2026-06-12  feat(workspaces): open-in-editor jump from diff view (path-guarded)
+- 2026-06-12  feat(threads): optional best-of-N worktree attempts (default 1)
+- 2026-06-12  fix(workspaces): reject shell metachars + require real file in open-in-editor (RCE guard)
+- 2026-06-12  refactor(workspaces): extract shared loopInWorkspace dir-match helper
+- 2026-06-13  docs: Mission Control extensions - CLAUDE.md + architecture skill + memory
+- 2026-06-13  test(threads): browser smoke of extensions - A/C/D/F PASS, B passes server-side but Approve stuck-disabled after task edit, best-of-N both attempts fail (double-createWorktree race)
+- 2026-06-13  fix(threads): best-of-N schedule race guard + plan-task edit approve (record-first tasks)
+- 2026-06-13  test(threads): re-smoke confirms best-of-N concurrency + plan-task edit-approve fixed
+- 2026-06-13  fix(threads): never delete worktree on review-turn failure (data loss); best-of-N keeps parentId; filter session transcripts from diffs
+- 2026-06-13  Merge feat/mission-control-extensions: 8 Mission Control extensions
+- 2026-06-13  fix(threads-ui): follow-up resets attempts, voice keeps text on failure, mention error row doesn't block Enter
+- 2026-06-13  fix(security): validate editor_command (RCE); longrun resume keeps --cwd; cap plan-task edits
+- 2026-06-13  Merge fix/mission-control-extensions-review: post-merge review fixes
+- 2026-06-13  docs(workspaces): v2 conversational-rethink UX mockups (light theme, scrollable) for approval
+- 2026-06-13  docs(workspaces): conversational rethink build plan (9 tasks)
+- 2026-06-13  feat(threads): persist a result summary on completion (agent text or synthesized from diff)
+- 2026-06-13  feat(threads): snapshot diff before merge so Changes survive (post-merge review)
+- 2026-06-13  refactor(threads): route reuses TERMINAL_STATUSES instead of a local duplicate set
+- 2026-06-13  feat(threads): continue a finished thread - revive + reply seeded from on-disk transcript
+- 2026-06-13  fix(threads): continueThread claims status synchronously - no double-revival race
+- 2026-06-13  feat(ask): read-only workspace Ask lane - WS chat + history + wiring
+- 2026-06-13  fix(ask): always install read-only toolset (never empty); retry context injection on read error
+- 2026-06-13  feat(workspaces): page-level scroll - flowing document, sticky chrome, fixed drawers
+- 2026-06-13  feat(threads-ui): client plumbing - result/mergedDiff types, continue mutation, ask socket + history api
+- 2026-06-13  feat(threads-ui): result card + conversational thread + always-on Continue + persisted Changes
+- 2026-06-13  fix(threads-ui): conflict threads use steer + expanded recovery actions (not continue)
+- 2026-06-13  feat(threads-ui): workspace surface toggle + read-only Ask lane with promote-to-thread
+- 2026-06-13  feat(threads-ui): a11y labels + aria-live, FAB no longer overlaps Send, reachable plan approval
+- 2026-06-13  docs: workspace conversational rethink - CLAUDE.md + architecture skill + memory
+- 2026-06-13  docs: fix phantom workspace-ask-session.js refs (real files are routes/realtime/workspace-ask.js + routes/workspace/ask.js)
+- 2026-06-13  test(threads): browser smoke of conversational rethink - page-scroll WORKS, continue+merge+persisted-diff PASS, Ask backend PASS but Ask UI crashes on null content (matchAll), result-card stat says 0 files when 1 changed
+- 2026-06-13  fix(workspaces): workspace header + thread rail actually stick during page scroll
+- 2026-06-13  fix(ask): guard null assistant content (crash) + persist one user/assistant pair per ask
+- 2026-06-13  fix(threads): result summary computes the real worktree diff (was reporting 0 files)
+- 2026-06-13  test(threads): re-smoke confirms sticky chrome + result count + ask no-crash
+- 2026-06-13  fix(threads-ui): disable composer for draft/queued, load durable ask history, ThreadDiff.base nullable
+- 2026-06-13  Merge feat/workspace-conversational-rethink: results-visible + conversational workspace
+- 2026-06-14  feat(voice): crash-log helper for fatal-event forensics
+- 2026-06-14  feat(voice): auto-restart loop in dashboard launcher
+- 2026-06-14  feat(voice): forensic crash logging + exit-on-fatal for clean restart
+- 2026-06-14  fix(tts): watchdog on _callOnce so hung start/synthesize cannot freeze the pool
+- 2026-06-14  fix(tts): pause synth on ws.bufferedAmount to bound socket-buffer memory growth
+- 2026-06-14  fix(stt): single-flight transcription + hard buffer ceiling to stop shared-worker freeze
+- 2026-06-14  fix(tts): cap normalizer input length to protect the event loop
+- 2026-06-14  fix(stt): guard stdin errors so a dead worker pipe cannot crash the server
+- 2026-06-14  feat(stt): lazy auto-restart of a dead worker on next transcription
+- 2026-06-14  chore: gitignore dashboard-crash.log forensic output
+- 2026-06-14  Merge fix/voice-tts-stt-stability: stop TTS/STT freezing and crashing the server
+- 2026-06-14  docs: voice TTS/STT stability plan + CLAUDE.md decision (2026-06-14)
+- 2026-06-14  fix(tts): isolate kokoro in child_process so a hung synth can't crash the dashboard
+- 2026-06-14  Merge fix/tts-child-process-isolation: stop hung kokoro synth from crashing the dashboard
+- 2026-06-14  fix(prompts): Enter sends the variable-fill form (and Esc cancels)
+- 2026-06-14  Merge fix/prompt-variable-form-enter-to-send: Enter-to-send on prompt variable form
+- 2026-06-15  fix(workspace): surface real delegate error instead of generic 500
+- 2026-06-17  feat(pi): on-demand skill retrieval (search_skills) instead of preloading 114 skills
+- 2026-06-17  fix(chat): enable image/vision input + fail-fast guard for text-only models
+- 2026-06-19  fix(arch): move agent factory out of core/ into supervisor/ (fix dependency inversion)
+- 2026-06-19  refactor(chat): decompose ChatPanel into 3 presentational sub-components
+- 2026-06-19  refactor(settings): extract 4 reusable UI controls out of SettingsPage into components/ui
+- 2026-06-19  refactor(settings): add useSettingsForm + migrate 5 slices; unify on global toast
+- 2026-06-19  harden(settings): useSettingsForm skips server-sync while form is dirty
+- 2026-06-19  refactor(chat): simplify decomposed ChatPanel/ChatHeaderBar (code-simplifier pass)
+- 2026-06-19  refactor(ui): drop dead default exports from extracted settings controls (simplifier)
+- 2026-06-19  Merge branch 'fix/factory-context-boundary' into fix/chat-vision-image-input
+- 2026-06-19  Merge branch 'refactor/chatpanel-decompose' into fix/chat-vision-image-input
+- 2026-06-19  Merge branch 'refactor/settingspage-forms' into fix/chat-vision-image-input
+- 2026-06-19  docs(workspace-agent): design + implementation plan + approved mockup
+- 2026-06-19  feat(workspace-agent): AgentBackend contract + fake backend (M0.1)
+- 2026-06-19  feat(workspace-agent): PiBackend wraps ChatSessionManager (M0.2)
+- 2026-06-19  feat(workspace-agent): shared realtime-av helper for STT/TTS (M1.1)
+- 2026-06-19  feat(workspace-agent): WorkspaceAgentManager + agent-store (M1.2)
+- 2026-06-19  feat(workspace-agent): /ws/workspace-agent WS endpoint + server wiring (M1.3)
+- 2026-06-19  feat(workspace-agent): useWorkspaceAgentSocket client hook (M2.1)
+- 2026-06-19  feat(workspace-agent): AgentLane client view (M2.2)
+- 2026-06-19  feat(workspace-agent): wire AgentLane into Mission Control; retire Ask lane (M2.3)
+- 2026-06-19  feat(workspace-agent): TTS audio output in AgentLane (M2.4)
+- 2026-06-19  feat(workspace-agent): context-injection levels None/Minimal/Standard/Full (M6)
+- 2026-06-19  fix(workspace-agent): critical runtime bugs found in code review (pre-smoke)
+- 2026-06-19  refactor(workspace-agent): un-nest ternary in agent-context resultLine (simplifier)
+- 2026-06-19  docs(workspace-agent): session handoff note (2026-06-19)
+- 2026-06-19  feat(workspace-agent): live changes event + revertable workspace diff (M3.1)
+- 2026-06-19  feat(workspace-agent): GET /changes endpoint + shared getWorkspaceChanges (M3.1b)
+- 2026-06-19  feat(workspace-agent): live Changes/Files side panel + in-app editor (M3.2)
+- 2026-06-19  docs(workspace-agent): M3 done + full smoke; next is M5 (Claude backend)
+- 2026-06-20  feat(workspace-agent): ClaudeBackend over claude -p stream-json (M5.2, subscription)
+- 2026-06-20  feat(workspace-agent): Pi-tools MCP bridge + backend picker wiring (M5.3/M5.5)
+- 2026-06-20  feat(workspace-agent): client Pi<->Claude backend + model picker (M5.5 client)
+- 2026-06-20  fix(workspace-agent): M5 code-review hardening (child lifecycle, mcp race, picker)
+- 2026-06-20  fix(workspace-agent): seed display transcript on reload for Claude (M5.4)
+- 2026-06-20  docs(workspace-agent): M5 (Claude Code backend) done; next M4/M7
+- 2026-06-20  fix(workspace-agent): filter .ckb/.serena tool noise from diffs (M5 polish)
+- 2026-06-20  feat(workspace-agent): inline spin-off task cards (M4)
+- 2026-06-20  fix(workspace-agent): give AgentTaskCard diff an explicit bounded height (M4)
+- 2026-06-20  docs(workspace-agent): M4 done + .ckb/.serena diff filter; only M7 remains
+- 2026-06-20  refactor+fix(workspace-agent): verify+simplify wrap-up
+- 2026-06-20  feat(workspace-agent): M7 collision guard + cost display + mobile + agent-page panels
+- 2026-06-20  refactor(workspace-agent): simplifier pass on agent-manager (M7)
+- 2026-06-20  docs(workspace-agent): M7 done -- collision guard + cost + mobile + agent panels
+- 2026-06-20  fix(workspace-agent): surface a dedicated Files button in the agent header
+- 2026-06-20  feat(workspace): Terminal surface + modernized xterm rendering (Phase 1)
+- 2026-06-20  fix(workspace): keep the Terminal surface always-mounted (no idle expiry)
+- 2026-06-20  feat(ui): tablet/iPad mobile shell + reachable chat & nav on workspaces
+- 2026-06-20  fix(workspace): closed Files drawer no longer covers/blocks the left nav
+- 2026-06-20  feat(workspace): drop the Threads tab; Agent hub + automation cards + /@ composer
+- 2026-06-20  feat(workspace): full file CRUD + download in the Agent Files panel (Part B)
+- 2026-06-20  fix(workspace): /clear + /agent commands in the Agent composer (code review)
+- 2026-06-20  refactor(workspace): simplifier pass -- reuse handleServiceError in file routes
+- 2026-06-20  docs(mockups): two SOTA UX variations for workspace-agent file access
+- 2026-06-20  feat(workspace): Variation B -- bounded Agent pane + Cmd-K file palette + dock
+- 2026-06-20  fix(workspace): viewport-lock the page so the control bar + composer stay put
+- 2026-06-20  docs: handoff for workspace Agent control-bar/composer scroll bug
+- 2026-06-21  feat(dl): in-page video streaming on the Downloads page
+- 2026-06-21  feat(chat): Pi / Claude Code backend switcher on the main chat
+- 2026-06-21  feat(chat): run Pi and Claude as two persistent side-by-side lanes
+- 2026-06-21  refactor(chat): simplify backend-switcher + fix 3 reviewer findings
+- 2026-06-21  Docs: generalize skill-junction note (exsecai-evolve + exsecai-ralph)
+- 2026-06-22  feat(agent): hideable left file-tree rail with persisted state
+- 2026-06-22  fix(workspace): stop slim header overlapping the agent surface
+- 2026-06-22  fix(agent): add reopen strip when file rail is collapsed
+- 2026-06-22  polish(workspace): fix Ctrl+K palette collision, frost dropdowns, mobile rail, a11y
+- 2026-06-22  feat(files): keyboard nav + themed prompt/confirm dialogs
+- 2026-06-22  fix(terminal): preserve scrollback across Agent<->Terminal switch
+- 2026-06-22  polish(agent): header overflow menu + fix stall-timer on fresh turns
+- 2026-06-23  feat(ralph): redesign Loops page as a dense, sortable Library
+- 2026-06-23  fix(ralph): mangled table header (literal sort caret + sticky overlap)
+- 2026-06-23  feat(councils): retire topology engine, rebuild small + tested (server)
+- 2026-06-23  feat(councils): rebuild the client (live deliberation UI, 8 modes, inline seat editor)
+- 2026-06-23  feat(councils): edit a council's panel after creation + refresh arch doc
+- 2026-06-23  fix(councils): guard empty-panel edits, keep name in sync; simplify update()
+- 2026-06-23  feat(councils): readable resizable seat prompt editor + idle/polish pass
+- 2026-06-23  refactor(councils): dedupe BackendPill/field-class; fix verdict-rail + idle gating
+- 2026-06-23  feat(councils): per-seat Context level + Skills (orthogonal, Pi + Claude)
+- 2026-06-23  fix(councils): claude none-context drops CLAUDE.md via neutral cwd, not setting-sources
+- 2026-06-23  tweak(councils): soften the per-turn closing directive
+- 2026-06-23  feat(councils): agent can end the rounds + continue after completion
+- 2026-06-23  fix(councils): make Continue repeatable -- refetch detail on run-end
+- 2026-06-25  feat(files): Finder column view + upload, sort, CRUD parity, type-ahead
+- 2026-06-25  feat(files): column-traversal arrow keys, move (picker+drag+confirm), search
+- 2026-06-25  refactor(files): simplify + harden Finder column-view mockup
+- 2026-06-25  feat(files): port column arrow-traversal + whole-tree search to the app
+- 2026-06-25  feat(files): Finder column view + upload, sort, CRUD parity, type-ahead
+- 2026-06-25  feat(files): column-traversal arrow keys, move (picker+drag+confirm), search
+- 2026-06-25  refactor(files): simplify + harden Finder column-view mockup
+- 2026-06-25  feat(files): port column arrow-traversal + whole-tree search to the app
+- 2026-06-25  Merge Files Finder column view: arrow traversal + whole-tree search
+- 2026-06-25  fix(dashboard): stop crash-loop from undeclared transitive imports
+- 2026-06-25  perf(dashboard): cache Pi SDK infra so session-create stops blocking the event loop
+- 2026-06-30  fix(workspace-agent): restore Pi conversation on reopen (display + context)
+- 2026-06-30  harden(agent-chat): give lane.external a defined lifetime (review follow-up)
+- 2026-07-01  feat(dashboard): Services panel to start/stop/restart managed CLI apps
+- 2026-07-01  harden(commands): PID-reuse guard + fail-fast stop + simplifications (review follow-up)
+- 2026-07-01  feat(commands): adopt-by-port so already-running apps show as running
+- 2026-07-01  fix(commands): give codexbridge its port (39128) so adopt-by-port sees it
+- 2026-07-01  harden(commands): guard malformed persisted port + simplify (review follow-up)
+- 2026-07-01  fix(commands): capture full log output by launching non-detached
+- 2026-07-01  feat(commands): stop/restart externally-started (adopted) apps via port owner
+- 2026-07-02  docs(plans): implementation plans for the 6 approved product picks
+- 2026-07-02  feat(councils): pure verdict export formatter
+- 2026-07-02  feat(councils): exportVerdict appends durable record to MEMORY
+- 2026-07-02  feat(councils): verdict export route + save-to-memory / download buttons
+- 2026-07-02  feat(councils): schedule field on council definition
+- 2026-07-02  feat(councils): croner-backed council scheduler with pre-fire verdict archive
+- 2026-07-02  feat(councils): schedule routes + UI picker + scheduler wiring
+- 2026-07-02  harden(councils): drop dead isRunning fallback in scheduler (review follow-up)
+- 2026-07-02  feat(core): pure usage accumulator for Pi session cost
+- 2026-07-02  feat(threads): cost field on thread.json
+- 2026-07-02  feat(threads): accumulate per-turn usage into thread cost + cost_update event
+- 2026-07-02  feat(threads): thread cost flows into daily budget and analytics stats
+- 2026-07-02  feat(councils): per-seat and total usage accumulation on council runs
+- 2026-07-02  feat(councils): council run cost flows into daily budget and analytics
+- 2026-07-02  feat(client): cost chips on thread task card and council header
+- 2026-07-02  fix(cost): watermark delta logging + failed-run spend capture
+- 2026-07-02  fix(cost): stopped threads and approved-plan parents also log their spend
+- 2026-07-02  fix(cost): per-turn council cost persistence + token logging for zero-cost models
+- 2026-07-02  feat(ralph): goal.md spec parser + pure completion predicate for goal mode
+- 2026-07-02  feat(ralph): goal mode prompt template
+- 2026-07-02  feat(ralph): goal-seeking loop with evaluator/judge/self-declare completion
+- 2026-07-02  feat(ralph): --goal mode CLI wiring (harness-agnostic via existing adapters)
+- 2026-07-02  feat(ralph): goal mode in dashboard service, UI badge, and skill docs
+- 2026-07-02  fix(ralph): commit goal-mode skill docs + goalFile in duplicateLoop
+- 2026-07-02  fix(ralph): harden goal-loop prompt substitution, state fail-fast, availability guard, and goal live-state stream
+- 2026-07-02  feat(core): commitment ledger store (append-only JSONL, last-wins)
+- 2026-07-02  feat(agents): commitment_add/update/list tools available to all agent sessions
+- 2026-07-02  feat(dashboard): commitments REST API
+- 2026-07-02  feat(client): commitments page (you-owe / waiting-on ledger)
+- 2026-07-02  feat(tasks): daily commitment-scan journal task
+- 2026-07-02  feat(tasks): daily commitment-chase task (draft-only nudges)
+- 2026-07-02  refactor(agents): retire track_commitment in favor of the commitment ledger tools
+- 2026-07-02  harden(commitments): table-cell sanitization, patch validation, ledger compaction
+- 2026-07-02  feat(prompts): listPromptRuns enumerates persisted run history
+- 2026-07-02  feat(prompts): run history routes with path-guarded file serving
+- 2026-07-02  feat(client): prompt runs drawer on the prompt library page
+- 2026-07-02  harden(prompts): run-file size cap, run enumeration cap, race-safe stats
+- 2026-07-02  feat(memory): pure temporal helpers (recency boost, supersession filter)
+- 2026-07-02  feat(memory): temporal columns on entities with lazy one-time migration
+- 2026-07-02  feat(memory): explicit entity supersession, hidden from default graph search
+- 2026-07-02  feat(memory): recency-weighted entity ranking (configurable half-life)
+- 2026-07-02  feat(memory): supersede route + dimmed superseded entities in graph UI
+- 2026-07-02  fix(memory): review fixes for temporal validity
+- 2026-07-02  fix(memory): updateEntity no longer deletes the entity it just edited
+- 2026-07-02  fix(longrun): point judge test seam at the module judge-hook actually uses
+- 2026-07-02  fix(ask): remove orphaned Ask-lane test and dead smoke-harness wiring
+- 2026-07-02  fix(test): align task-eligibility with removed in-memory idempotency window
+- 2026-07-02  fix(self-evolution): make age-based insight pruning deterministic via injected clock
+- 2026-07-02  fix(test): give ChatSessionManager tests isolated temp roots (kill shared-fs leak)
+- 2026-07-02  docs: record 2026-07-02 six-pick implementation + pre-existing fixes in CLAUDE.md
+- 2026-07-03  feat(skills): add exsecai-operate - operate the app by API/file without exploring
+- 2026-07-03  Merge feat/councils-rebuild: councils rebuild + commitments/memory/prompts/ralph-goal/cost/services + exsecai-operate skill
+- 2026-07-03  chore(gitignore): ignore runtime logs, calendar cache, session dumps, downloads; untrack cached runtime artifacts
+- 2026-07-04  feat(learn): course+board store with schema version tags
+- 2026-07-04  feat(learn): card validation, placement, edges, agent context table
+- 2026-07-04  feat(learn): workspace REST routes for courses/boards/cards/edges
+- 2026-07-04  feat(learn): generate endpoint with injected agent card generator
+- 2026-07-04  feat(learn): modular client card registry with 11 v1 types
+- 2026-07-04  feat(learn): dagre auto-arrange (pure, edge-preserving)
+- 2026-07-04  feat(learn): client api module + react-query hooks
+- 2026-07-04  feat(learn): react-flow LearnCanvas + registry-driven card/reader renderers
+- 2026-07-04  feat(learn): ReaderView continuous-scroll study surface + readingOrder
+- 2026-07-04  feat(learn): Learn surface tab with Canvas|Reader switch + collapsible CourseRail
+- 2026-07-04  feat(learn): summon composer, floating/dockable tutor, annotation layer, print
+- 2026-07-04  fix(learn): resolve setState-in-effect + react-refresh lint (lazy init, derive-in-render, file disable)
+- 2026-07-04  fix(learn): unlock next locked lesson on completion (AC8)
+- 2026-07-04  fix(learn): defects found in full 11-type browser smoke
+- 2026-07-04  refactor(learn): simplify feature code (no behavior change)
+- 2026-07-04  fix(learn): enforce sequential lesson unlock (code-review finding)
+- 2026-07-04  Merge feat/workspace-learn-canvas: Learn surface
+- 2026-07-04  fix(learn): render concept-map edges + explicit generation feedback + guard tutor
+- 2026-07-04  feat(learn): multi-course switcher (breadcrumb dropdown)
+- 2026-07-04  feat(learn): delete + rename for courses and lessons
+- 2026-07-04  feat(learn): server-side per-type card validation
+- 2026-07-04  feat(learn): per-card edit modal (11 types, Reader + Canvas)
+- 2026-07-04  feat(learn): reorder cards in the Reader
+- 2026-07-04  feat(learn): card search/filter (Reader + Canvas)
+- 2026-07-04  feat(learn): per-card personal notes
+- 2026-07-04  feat(learn): export lesson to Markdown
+- 2026-07-04  fix(learn): polish - canvas re-fit framing + rail auto-collapse on mobile
+- 2026-07-04  fix(learn): frame all cards after Auto-arrange (double-rAF)
+- 2026-07-04  feat(learn): expand/fullscreen infrastructure (stage 1/4)
+- 2026-07-04  feat(learn): interactive HTML/JS card, sandboxed (stage 2/4)
+- 2026-07-04  feat(learn): real video embedding (stage 3/4)
+- 2026-07-04  feat(learn): streaming card generation over SSE (stage 4/4)
+- 2026-07-05  test(space): ATDD red tests + plan for Workspace Space Canvas
+- 2026-07-05  feat(space): server + client-helper layer to green (Phases 1-5)
+- 2026-07-05  feat(space): canvas UI + wiring (Phase 6)
+- 2026-07-05  docs(dox): adopt agent0ai DOX AGENTS.md hierarchy (Option B)
+- 2026-07-05  docs(dox): adopt DOX AGENTS.md hierarchy
+- 2026-07-05  feat(space): real agent widget generation (Pi or Claude Code, any model)
+- 2026-07-05  fix(space): default to the newest space, not the oldest
+- 2026-07-05  feat(space): backend + model picker in the generate composer
+- 2026-07-05  feat(space): generation follows the workspace agent, not a per-space picker
+- 2026-07-05  Merge feat/workspace-space-canvas: Space Canvas (agent-authored widgets)
+- 2026-07-05  fix(space): drag over iframes, add-widget in view, + auto-arrange
+- 2026-07-05  fix(space): readSpace throws on corrupt file so a bad agent edit surfaces
+- 2026-07-05  feat(space): buildSpaceChatContext helper for Chat about this
+- 2026-07-05  feat(agent): AgentLane accepts an external composer seed
+- 2026-07-05  feat(space): Chat about this (card + space) with one-step Undo
+- 2026-07-05  fix(space): surface a corrupt-space load error instead of an infinite spinner
+- 2026-07-05  docs(space): DOX pass + plan for Chat about this + in-place iteration
+- 2026-07-05  docs(space): record live smoke result (9/9, real Claude agent edit)
+- 2026-07-05  feat(space): useDockState persisted dock geometry hook
+- 2026-07-05  refactor(workspace): share the agent socket via WorkspaceAgentProvider
+- 2026-07-05  feat(space): SpaceChatDock compact chat panel (reuses chat leaves + shared agent socket)
+- 2026-07-05  feat(space): dock chat integrated into the Space surface (open in place, phase refresh, focus ring); drop dead Agent-seed path
+- 2026-07-05  feat(space): dock layout split + resize, undock/float, collapse rail, motion, mobile bottom-sheet, a11y
+- 2026-07-05  chore(space): remove now-unused eslint-disable in dock seed effect
+- 2026-07-05  docs(space): chat dock plan + DOX + decision log
+- 2026-07-05  Merge feat/space-chat-about-and-iterate: Space Chat Dock + in-place card iteration
+- 2026-07-08  feat(youtube): YouTube page with paste actions + persistent playlist library
+- 2026-07-08  feat(youtube): summarize via the chat interface's chosen harness/model
+- 2026-07-08  feat(youtube): download videos to Downloads + surface downloads on the page
+- 2026-07-08  feat(youtube): elapsed-time on running jobs
+- 2026-07-08  feat(youtube): remove a video from an OWNED playlist (real YouTube-side, no hide)
+- 2026-07-08  feat(youtube): Phase 1 card redesign - primary action + overflow + download split
+- 2026-07-08  feat(youtube): Phase 2 jobs tray + shared job context
+- 2026-07-08  fix(youtube): raise owned-playlist lookup cap 200 -> 2000
+- 2026-07-08  refactor(youtube): read owned-removal account from committed config, not .env
+- 2026-07-08  feat(youtube): Watch now embeds an AI summary (same chat backend/model)
+- 2026-07-08  fix(youtube): Watch summary works on all backends - markdown not schema-JSON
+- 2026-07-09  feat(workspace): rewind/revert in agent chat (Pi + Claude); fix main-chat Claude rewind
+- 2026-07-09  refactor(workspace): harden rewind race + dedup agent-store; apply review/simplify
+- 2026-07-09  Merge feat/workspace-agent-rewind: workspace agent chat rewind (Pi + Claude) + main-chat Claude rewind fix
+- 2026-07-09  feat(core): resolveDataRoot with flag/env/default precedence
+- 2026-07-09  feat(context): full DataContext (all data dirs + codeRoot/dataRoot split)
+- 2026-07-09  docs: PROJECT_ROOT consumer audit (data vs code)
+- 2026-07-09  feat(dashboard): CODE_ROOT/DATA_ROOT split behind resolveServerRoots
+- 2026-07-09  feat(supervisor): resolve data root via env/flag; spawns propagate EXSECAI_DATA_DIR
+- 2026-07-09  feat(bootstrap): fresh data root fully self-seeding, never clobbers
+- 2026-07-09  chore: launchers + docs for EXSECAI_DATA_DIR; defer Task 6 literal sweep
+- 2026-07-09  feat: data-root migration script (dry-run default, copy-only)
+- 2026-07-09  fix(migrate): junction-safe copy (robocopy /XJ on Windows) avoids cpSync cycle crash
+- 2026-07-09  fix(data-root): route ralph/clawhub/log-error instance data through DATA_ROOT
+- 2026-07-10  fix(data-root): longrun resolves shipped CLI + tsx under CODE_ROOT
+- 2026-07-10  chore(deploy): disable dashboard Basic Auth + pin data root in launcher
+- 2026-07-10  docs(plans): proactive prompt-task suite + temporal KG (2026-07-10)
+- 2026-07-10  feat(agent): notify tool so scheduled prompt-tasks can push to the user
+- 2026-07-10  feat(content): proactive prompt-task suite (briefing, ambient, life-review, CoS persona)
+- 2026-07-10  feat(memory): edge temporal helpers (temporal KG Phase 1 foundation)
+- 2026-07-10  feat(content): memory salience re-affirmation + weekly reflection pass
+- 2026-07-10  feat(memory): temporal edge attrs + asOf traversal in MemoryGraph (temporal KG Inc 4-6)
+- 2026-07-10  test(memory): byte-identical graphSearch gate (temporal KG Inc 1)
+- 2026-07-10  feat(memory): _migrateRelationshipTable for temporal edge columns (temporal KG Inc 2)
+- 2026-07-10  feat(memory): stamp valid_from + preserve supersession on edge rebuilds (temporal KG Inc 3)
+- 2026-07-10  feat(memory): time-aware graphSearch via asOf (temporal KG Inc 7)
+- 2026-07-10  feat(memory): supersedeRelationship + MemoryGraph.supersedeEdge (temporal KG Inc 8)
+- 2026-07-10  feat(memory): asOf on memory_graph_query tool + graph routes + supersede route (temporal KG Inc 9)
+- 2026-07-10  docs(dox): temporal edge graph in scripts/core AGENTS contract (temporal KG Phase 1)
+- 2026-07-10  docs(claude): temporal KG Phase 1 development-decision note
+- 2026-07-10  refactor(memory): simplify graphSearch global-edge filter to isEdgeExpired
+- 2026-07-10  docs(plans): temporal KG Phase 1 edit-by-edit subplan (referenced by the feature commits)
+- 2026-07-11  feat(ralph): goal-mode upgrades - handoff, self-guardrails, dual-gate DONE, preflight+per-criterion judge, stall-adapt, read-only recon
+- 2026-07-11  fix(ralph): accept bracket-less done-evidence lines (live-smoke finding)
+- 2026-07-11  fix(ralph): keep the 3000-char carry-forward tail (handoff is unreliable)
+- 2026-07-11  fix(ralph): close the self-declare false-DONE hole with a read-only verifier
+- 2026-07-11  refactor(ralph): judge uses the configured agent+model, not hardcoded claude
+- 2026-07-11  docs(exsecai-ralph): add goal-mode/longrun recipe library + recipe-check step
+- 2026-07-11  chore(skills): normalize ExSecAI-* skill dir casing to lowercase exsecai-*
+- 2026-07-11  chore(skills): drop dead exsecai-ralph/SKILL.md.originaldeprecated
+- 2026-07-12  docs(exsecai-ralph): PRD-mode + 22 domain recipes, verified, with source corpus
+- 2026-07-12  docs(exsecai-ralph): 17 game-production recipes (G01-G17)
+- 2026-07-12  feat(dashboard): UI polish pass - type scale + visual craft cleanup
+- 2026-07-12  feat(agents): add 12 specialist personas + 20 fabric task recipes
+- 2026-07-12  chore: stop tracking .env (holds SESSION_SECRET; already gitignored)
+- 2026-07-12  docs: add design plans and mockups (data-root, learn-canvas, ui-revamp, councils)
+- 2026-07-12  feat(dashboard): Lesson View - faithful React port of the LMS lesson-view design
+- 2026-07-12  refactor(dashboard): simplify Lesson View (code-simplifier pass)
+- 2026-07-12  feat(lessons): Phase 0 server model - lesson-store + lesson-blocks + routes
+- 2026-07-12  feat(lessons): richer embed block (url and/or inline sandboxed html/css/js)
+- 2026-07-12  feat(lessons): Phase 1 client model - lesson types + api + hooks
+- 2026-07-12  refactor(lessons): Phase 1 - relocate agent dock to neutral home
+- 2026-07-12  feat(lessons): Phase 1 - Lessons surface, data-driven panel, retire port
+- 2026-07-12  docs(dox): Phase 1 - client AGENTS.md reflects the reusable agent dock + Lessons
+- 2026-07-12  fix(lessons): eslint - hoist section grouping out of render, memoize summaries
+- 2026-07-12  feat(lessons): Phase 2 - live agent editing + safety net + Undo
+- 2026-07-12  fix(lessons): audit findings - lesson error state + per-turn undo snapshot
+- 2026-07-12  feat(lessons): reuse the global chat as the Lessons agent (retire the dock)
+- 2026-07-12  docs: track the lesson-view integration plan (source of truth)
+- 2026-07-13  docs(exsecai-operate): add Lessons + workspace-agent operations
+- 2026-07-13  fix(lessons): align edit contract with the safety-net invariant
+- 2026-07-13  feat(lessons): two chats - rich workspace dock editor + general-chat icon
+- 2026-07-13  feat(agent-dock): expandable dock + openDock reveals (reviewer fix)
+- 2026-07-13  refactor(agent-dock): code-simplifier pass (behavior-preserving)
+- 2026-07-13  fix(lessons): usable empty state - no dead end + minimal create
+- 2026-07-13  feat(chat): prominent thinking indicator during long first-token waits
+- 2026-07-13  feat(lessons): Phase 3 authoring UI + AI block generation
+- 2026-07-13  test(chat): fix the pre-existing ChatMessageList TTS play-button test
+- 2026-07-13  feat(lessons): Phase 4 - interactive widget/embed blocks via the sandbox
+- 2026-07-13  refactor(lessons): extract shared ModalOverlay for the authoring dialogs
+- 2026-07-13  feat(lessons): Phase 5 - retire Space + old Learn (grep-gated deletion)
+- 2026-07-13  fix(lessons): lesson rename now refreshes the rail title in place
+- 2026-07-13  refactor(lessons): hoist duplicated block validation into assertBlocksValid
+- 2026-07-13  perf(lessons): parallel async reads for the rail/course list endpoints
+- 2026-07-13  feat(lessons): course switcher (reach courses other than the newest)
+- 2026-07-13  test(lessons): cover fail-fast on corrupt files in the async list paths
+- 2026-07-13  fix(lessons): ground the dock agent at the JSON lesson so free-form edits show
+- 2026-07-13  docs(exsecai-operate): document the lessons /generate SSE endpoint
+- 2026-07-13  docs(exsecai-operate): interactive lesson-authoring recipes + tested widget gallery
+- 2026-07-13  feat(settings): hide nav pages + fix pre-existing /settings crash
+- 2026-07-15  feat(chat): Fast mode - brief, focused answers app-wide + per-chat
+- 2026-07-15  refactor(chat): dedupe Fast-mode payload + extract tri-state helpers
+- 2026-07-15  Merge feat/lesson-view-port: Lesson View feature + chat Fast mode
+- 2026-07-15  fix(chat): show per-chat Fast toggle in the collapsed header overflow
+- 2026-07-15  Merge feat/lesson-view-port: collapsed-header Fast toggle fix
+- 2026-07-16  docs(skills): plan for skill/agent download feature
+- 2026-07-16  feat(skills/agents): download any skill/agent as a file across all roots
+- 2026-07-16  refactor(skills/agents): dedupe zip streaming + fix one-liner extraction
+- 2026-07-16  feat(skills/agents): move Delete into a '...' overflow menu
+- 2026-07-16  Merge feat/skill-agent-download: download any skill/agent as a file
+- 2026-07-16  docs(skills): plan for reversible skill/agent soft-delete (quarantine)
+- 2026-07-16  feat(skills/agents): reversible soft-delete (quarantine, not unlink)
+- 2026-07-16  feat(workspace/draw): Excalidraw drawing surface + lesson drawing block
+- 2026-07-16  feat(lesson): author drawing blocks (link picker + embed snapshot)
+- 2026-07-17  docs(draw): record completion log + agent usage note for Excalidraw feature
+- 2026-07-17  feat(workspace-agent): skill-gated soft-default drawings grounding
+- 2026-07-17  docs(exsecai-operate): regenerate capability map for drawings endpoints
+- 2026-07-17  feat(workspace/draw): frames-as-slides presenter on the Draw pane
+- 2026-07-17  Merge feat/workspace-excalidraw: Excalidraw drawing surface + presenter + soft-delete
+- 2026-07-17  fix(voice): Phase 0 STT/TTS reliability - dock TTS crash, STT tail loss, backpressure, crash loop
+- 2026-07-17  fix(voice): Phase 1 wave 1 - STT worker recovery, TTS respawn breaker, VAD robustness
+- 2026-07-17  fix(voice): Phase 1 wave 2 - STT model-switch, restart race, language, reconnect re-arm
+- 2026-07-17  test(voice): Phase 2 - STT soak + TTS storm acceptance harnesses
+- 2026-07-17  fix(voice): TTS speaks the whole answer - remove silent 64-segment truncation
+- 2026-07-17  docs(voice): design proposal - streaming pipeline + Hey Phoenix (for approval)
+- 2026-07-17  feat(voice): endpointing decision core (P-a increment 1, Smart Turn-ready)
+- 2026-07-17  fix(voice): Stop cancels the whole answer; confirm Play is not one-shot
+- 2026-07-17  fix(voice): streaming playback - denylist gating + gapless audio-clock scheduling
+- 2026-07-17  fix(voice): namespace TTS window events per surface (cross-surface kill)
+- 2026-07-17  test(voice): live-assist STT model-switch + language coverage (orphaned from wave 2)
+- 2026-07-17  docs(voice): Parakeet v3 STT adoption spec (for approval) + design-doc update
+- 2026-07-17  spike(voice): Parakeet v3 smoke script (validate onnx-asr on Windows before P1)
+- 2026-07-17  spike(voice): Parakeet smoke - warm-decode timing + RSS; VALIDATED on this machine
+- 2026-07-17  feat(voice): Parakeet v3 STT engine in the worker (P1, default engine)
+- 2026-07-17  feat(voice): client STT model picker (select Parakeet vs whisper)
+- 2026-07-17  feat(voice): Smart Turn v3 end-of-turn detector (P-a increment 2, step 3a)
+- 2026-07-18  feat(voice): Smart Turn endpointing wiring, default-OFF (P-a increment 2, step 3b)
+- 2026-07-18  fix(settings): Fast-mode toggle no longer reverted by the general Settings save
+- 2026-07-18  fix(voice): dictation mode no longer auto-sends (server-STT final ownership guard)
+- 2026-07-18  perf(voice): cap Parakeet ONNX threads - kills decode spikes, 2x faster steady
+- 2026-07-18  fix(voice): STT worker dep-missing message targets the real interpreter
+- 2026-07-18  feat(voice): Hey Phoenix state machine (pure) - P-c increment 1
+- 2026-07-18  fix(chat): Settings default model no longer shadowed by a stale chat override
+- 2026-07-18  feat(voice): Hey Phoenix wake-word detector (openWakeWord 3-stage) - P-c increment 2
+- 2026-07-18  feat(voice): Hey Phoenix write-confirmation contract (server) - P-c increment 3
+- 2026-07-18  feat(voice): Phoenix confirm parser + yes/no classifier (client) - P-c increment 4
+- 2026-07-18  feat(voice): Phoenix orchestrator (machine->IO controller) - P-c increment 5
+- 2026-07-18  feat(voice): Hey Phoenix client wiring + header mic toggle (dark) - P-c increment 6
+- 2026-07-18  docs(voice): mark Hey Phoenix P-c built (dark) + record P-c build decisions
+- 2026-07-18  refactor(voice): flatten Phoenix speak-effect ternary to if/else (simplifier)
+- 2026-07-18  docs(voice): plan for Hey Phoenix remaining steps (P-c smoke/tune, P-d, P-e)
+- 2026-07-18  feat(voice): Hey Phoenix wake telemetry + threshold tuning UI (Phase 1)
+- 2026-07-18  feat(voice): Hey Phoenix barge-in (P-e, default off)
+- 2026-07-18  docs(voice): mark Hey Phoenix Phase 1 + P-e barge-in built (dark)
+- 2026-07-18  fix(voice): Hey Phoenix works on iPhone - resample the mic rate (was dropped)
+- 2026-07-18  diag(voice): Hey Phoenix diagnostic beacon (device self-reports to a server log)
+- 2026-07-18  fix(voice): recover the mic from iOS 'interrupted' AudioContext state
+- 2026-07-19  docs(voice): spec + plan for Phoenix baseline robustness (fail-fast + cue)
+- 2026-07-19  fix(voice): Phoenix fails fast + cues (not speaks) on a bad agent reply
+- 2026-07-19  fix(voice): iOS audio-session stability for the spoken reply (option 1, parts a-c)
+- 2026-07-20  feat(services): auto-start marked services on dashboard boot
+- 2026-07-20  fix(chat): model picker selection now sticks + can switch (Pi backend)
+- 2026-07-20  feat(chat): audio-feedback chime when a reply finishes (server-wide toggle)
+- 2026-07-20  Merge feat/voice-reliability-phase0: voice reliability (Hey Phoenix, iOS audio, fail-fast) + chat finish chime
+- 2026-07-22  feat(chat): finish chime + TTS auto-play ride agent_end, not every turn
+- 2026-07-22  docs(dox): catch up the AGENTS.md rail + CLAUDE.md for the voice push
+- 2026-07-22  feat(dashboard): pinned Favorites quick-launch menu (Variation A)
+- 2026-07-22  feat(fast-mode): inline /shrink de-anchor + lead-with-the-move discipline
+- 2026-07-22  Merge feat/favorites-quick-menu: pinned Favorites quick-launch menu + fast-mode shrink discipline
+- 2026-07-23  spike(stt): unified streaming STT voice loop on transcribe.cpp (prebuilt)
+- 2026-07-23  docs(stt): ATDD spec + phased plan to replace STT engine with transcribe.cpp streaming
+- 2026-07-23  feat(stt): Phase 1 -- transcribe.cpp offline engine (selectable, no fallback)
+- 2026-07-23  feat(stt): Phase 2 -- streaming transcribe.cpp (live partials), default flipped
+- 2026-07-23  test(stt): live integration smoke -- real STTService streaming through real worker
+- 2026-07-23  feat(voice): Phase 1 -- server STT is transcribe.cpp-only + Voice config source of truth
+- 2026-07-23  feat(voice): Phase 2 -- collapse client to one engine, no pickers, one mic
+- 2026-07-23  feat(voice): Phase 3 -- STT worker owner-tracked stream preemption (Phoenix yields to PTT)
+- 2026-07-23  fix(voice): Phase 3 -- Phoenix DataCloneError (shared TTS ArrayBuffer double-transfer)
+- 2026-07-23  refactor(voice): Phase 2b -- delete dead client STT engines (ONNX + chrome-native + Smart Turn)
+- 2026-07-23  fix(voice): parakeet-unified streaming (70,2,2)->(70,7,7) -- final was ~30s late
+- 2026-07-23  test(voice): add Playwright fake-audio browser smoke (manual)
+- 2026-07-23  feat(voice): Phase A -- continuous mic auto-dictation (VAD endpointing for server-stt)
+- 2026-07-23  feat(voice): Phase B -- Phoenix visible conversation (listening indicator + user turn in chat)
+- 2026-07-23  test(voice): add /ws/chat live streaming smoke (manual)
+- 2026-07-23  docs(voice): record the transcribe.cpp STT overhaul in CLAUDE.md + DOX rails
+- 2026-07-23  fix(voice): deterministic TTS playback (Option B) -- AudioWorklet queue + no backpressure + fail-loud synth
+- 2026-07-23  docs(voice): record open voice-experience investigation (wake flakiness, 20s TTS start, no re-arm)
+- 2026-07-23  fix(voice): TTS determinism -- fp32 dtype + capped ONNX threads + single warm worker
+- 2026-07-23  Merge branch 'spike/unified-streaming-stt'
+- 2026-07-24  feat(spike): always-on "Hey Jarvis" voice loop + Direct mode + kokoro A/B + pi reply
+- 2026-07-24  feat(spike): conversational barge-in -- toggle + interrupt during thinking, mode-gated
+- 2026-07-24  feat(spike): Smart Turn endpointing + LAN/TLS hosting + FIX iOS wake (ORT 1.18 non-threaded)
+- 2026-07-24  refactor(spike): Smart Turn moves server-side -- one implementation, 33ms
+- 2026-07-24  fix(voice): app wake word works on iPhone/iPad -- pin ORT 1.18 non-threaded + diagnostics
+- 2026-07-24  docs(voice): spec the voice architecture cleanup (phases 1-6, PROPOSED)
+- 2026-07-24  feat(voice): server-side Smart Turn service (Phase 1a) -- own process, 85ms
+- 2026-07-24  feat(voice): check_turn protocol in the shared voice module (Phase 1b)
+- 2026-07-24  refactor(voice): chat + live-assist use the ONE shared voice module (Phase 1c)
+- 2026-07-24  feat(voice): CONFIG/voice.json becomes the single source of truth (Phase 2a)
+- 2026-07-24  fix(voice): live-assist crashed on connect -- missing attachRealtimeAV import
+- 2026-07-24  fix(voice): live-assist agent never replied -- restore transcript->agent hook
+- 2026-07-24  fix(voice): stt_stop no longer propagates a rejected finalize + STT lifecycle logs
+- 2026-07-24  fix(voice): serialize AV messages -- stop/start race was eating every transcript
+- 2026-07-24  docs(voice): record Phase 1 + 2a as done, and the Phase 1c post-mortem
+- 2026-07-24  fix(voice): align voice.json schema with the vocabulary the client already uses
+- 2026-07-24  feat(voice): client reads voice settings from the server, with one-time migration (Phase 2b)
+- 2026-07-24  feat(voice): STT + TTS settings become views over the server config (Phase 2c)
+- 2026-07-24  fix(voice): cleanup/flush bypassed the serialization queue (+ review & simplify pass)
+- 2026-07-24  docs(voice): session handoff -- state, load-bearing facts, next phases
+- 2026-07-24  feat(voice): one Voice settings panel replaces the STT and TTS modals (Phase 2c-ii)
+- 2026-07-24  feat(voice): client half of the end-of-turn protocol (Phase 3a)
+- 2026-07-24  feat(voice): the capture state machine, as pure logic (Phase 3b)
+- 2026-07-24  feat(voice): one capture hook replaces useSTT (Phase 3c)
+- 2026-07-24  docs(voice): record Phase 3 as done in the spec phase table
+- 2026-07-24  fix(voice): five defects a reviewer found in the new capture hook
+- 2026-07-24  fix(voice): trace the mic press, and stop the button spinning forever
+- 2026-07-24  test(voice): a real-browser mic harness, and trace who ends a session
+- 2026-07-24  fix(voice): a pending resume() can no longer hang the mic open, and log both awaits
+- 2026-07-24  refactor(voice): simplify the new capture code, no behaviour change
+- 2026-07-25  fix(voice): the three defects the verifier found -- silent mic, leaked contexts, lost send
+- 2026-07-25  test(voice): prove the server is not the source of the late second phrase
+- 2026-07-25  docs(voice): Phase 4 plan -- Phoenix as a mode, side-effect inventory first
+- 2026-07-25  feat(voice): wake mode in the capture reducer (Phase 4a, policy half)
+- 2026-07-25  feat(voice): wire the real wake detector into the capture hook (Phase 4a, IO half)
+- 2026-07-25  feat(voice): a transcript can only be claimed by the session that opened the turn (Phase 4b)
+- 2026-07-25  refactor(voice): wake settings move to the server config (Phase 4c)
+- 2026-07-25  refactor(voice): simplify Phase 4, no behaviour change
+- 2026-07-25  fix(voice): six defects a verifier found in Phase 4, one of them fatal
+- 2026-07-25  docs(voice): close three open questions in phases 5 and 6 by inspection
+- 2026-07-25  feat(voice): the wake agent runs on the visible chat socket (Phase 4d)
+- 2026-07-25  refactor(voice): delete the superseded Phoenix cluster (Phase 4e)
+- 2026-07-25  feat(voice): browser speech becomes a real TTS backend (Phase 5)
+- 2026-07-25  docs(voice): Phase 6 decisions, each with the evidence behind it
+- 2026-07-25  fix(voice): nine defects a reviewer found in Phase 4d
+- 2026-07-25  docs(voice): final handoff state -- all phases in, nothing heard by a human
+- 2026-07-25  refactor(voice): simplify the newest voice code, and remove a file I committed by accident
+- 2026-07-25  docs(voice): diagnose why continuous dictation delivers nothing
+- 2026-07-25  fix(voice): a session owns every turn it opened, not just the open one
+- 2026-07-25  fix(voice): two defects a reviewer found -- a reset that wiped somebody else's stream, and a mic wired to nothing
+- 2026-07-25  docs(voice): correct two comments the turn-ownership fix made wrong
+- 2026-07-26  fix(voice): a turn that produced no words still ends -- so the mic is handed back at once
+- 2026-07-26  feat(voice): per-device Interrupt and Quick re-arm settings, on both surfaces (Phase 1)
+- 2026-07-26  feat(voice): quick re-arm -- listen again ~2s after a reply, not ~5s (Phase 2)
+- 2026-07-26  feat(voice): the wake word can interrupt a reply (Phase 3)
+- 2026-07-26  docs(voice): record what was built, and kill the stale note that misled two sessions
+- 2026-07-26  refactor(voice): simplify the barge-in and quick re-arm code, no behaviour change
+- 2026-07-26  docs(voice): DOX + decisions log for the barge-in / quick re-arm work
+- 2026-07-26  feat(ui): the dashboard opens on one panel, not four stat cards
+- 2026-07-26  feat(voice): the wake word interrupts by default
+- 2026-07-26  refactor(ui,voice): review and simplify pass, no behaviour change
+- 2026-07-26  fix(voice): interrupting an answer now stops the work, not just the listening
+- 2026-07-26  docs: record what shipped today, and mark the reverted entry as superseded
+- 2026-07-26  docs: correct the record on the TTS reproduction, and log the live verification
+- 2026-07-27  fix(youtube): downloads land where /dl serves them, and reach every client
+- 2026-07-28  feat(files): drag files where you want them, and into chat
+- 2026-07-28  test(files): browser checks against the live dashboard and the Context tab
+- 2026-07-28  fix(mobile): stop the app scrolling sideways, and reach the content again
+- 2026-07-28  fix(mobile): make the app's own controls thumb-sized
+- 2026-07-28  docs(perf): record the connection-starvation diagnosis before fixing it
+- 2026-07-28  test(perf): gate first-load bytes, and keep the investigation reproducible
+- 2026-07-28  perf(stream): one multiplexed SSE connection instead of six
+- 2026-07-28  perf(first-load): compress responses, and get 4.7MB of Excalidraw off the entry
+- 2026-07-28  docs(perf): record the verified outcomes, and the traps found on the way
+- 2026-07-28  docs(perf): confirm the numbers against real data after the restart
+- 2026-07-28  docs(mobile): record the mobile audit lessons
+- 2026-07-28  Merge feat/file-drop-and-chat-bridge: drag-drop files, mobile layout, and the page-load fix
+- 2026-07-29  fix(move): point the ralph skill recipe at the E: drive
+- 2026-07-29  feat(voice): expose end-of-turn settings, and make the threshold real
+- 2026-07-30  feat(councils): model cascade, truth fixes, AI authoring, optional workspace
+- 2026-07-30  Merge feat/councils-model-cascade-and-workspace: council model cascade, truth fixes, AI authoring, optional workspace attachment
+- 2026-07-30  docs: record the move completion, voice endpointing and councils passes
+- 2026-07-30  spec(captures): continuous recording design, acceptance criteria, red tests, throughput spike
+- 2026-07-30  feat(captures): green store, sweeper and transcribe modules; fix a dedup rule that duplicated text
+- 2026-07-30  feat(captures): organizer + digest, CAPTURES data dir, DOX pass
+- 2026-07-30  feat(captures): REST surface, capture settings section, mounted with its sweeps
+- 2026-07-30  feat(captures): background transcription worker, verified against the real model
+- 2026-07-30  fix(captures): five review defects, incl. one that silently defeated the ceiling fix
+- 2026-07-30  feat(captures): transcription queue, real ffmpeg seams, end-to-end proven
+- 2026-07-30  feat(captures): client API, types and upload queue; fix a headerless-segment bug
+- 2026-07-30  feat(captures): worker pool and scheduler; fix three ways a tick destroyed audio
+- 2026-07-30  feat(captures): long-press to record, and the browser recorder behind it
+- 2026-07-30  docs(captures): handoff -- state, invariants, hard-won facts, outstanding experiments
+- 2026-07-30  feat(captures): the Captures page, the organizer wired up, and a tool leak
+- 2026-07-30  feat(captures): Phoenix markers, resume, and what two review passes found
+- 2026-07-30  spec(captures): the remaining work -- seekable playback, the join sheet, and what needs a human
+- 2026-07-30  fix(captures): the recording was fine -- nothing ever transcribed it
+- 2026-07-30  fix(captures): a spoiled transcript must be visible, and redoable
+- 2026-07-30  fix(voice): the first hands-free turn was talking to a worker that did not exist
+- 2026-07-30  feat(captures): Transcribe now, because five minutes is a long time to stare at nothing
+- 2026-07-31  spec(captures): the audio being lost today, then the offline drain
+- 2026-07-31  fix(captures): an hour's recording kept five minutes of transcript
+- 2026-07-31  fix(captures): a restart is a stall, not proof the device is gone
+- 2026-07-31  fix(captures): three ways a segment began with no container header
+- 2026-07-31  feat(captures): deliver the backlog instead of discarding it
+- 2026-07-31  refactor(captures): one statement of each rule, and count what resume threw away
+- 2026-07-31  fix(captures): five defects an end-to-end architecture review found
+- 2026-07-31  docs(captures): the decision record a future session needs first
+- 2026-07-31  Merge feat/captures-continuous-recording: stop losing audio, then deliver the backlog
+- 2026-07-31  docs(captures): the handoff points at master now, with the backout ref
+- 2026-07-31  fix(captures): a missing byte count is not a count of zero
+- 2026-07-31  feat(captures): the recorder's audio chain, tunable per device
+- 2026-07-31  feat(captures): the recorder controls, on the Settings page and per device
+- 2026-07-31  docs(captures): the heal, the corrected probe cost, and the per-device chain
+- 2026-07-31  fix(captures): a suspended audio context would have recorded silence
+- 2026-07-31  docs(captures): the suspended-context lesson, and a claim of mine walked back
+- 2026-07-31  Merge feat/captures-heal-and-recorder-tuning: recover the lost 80 minutes, and let the recorder be tuned
+- 2026-07-31  test(captures): browser-verify the recorder, and find the stale test first
+- 2026-07-31  docs(captures): only the counts I read off one run
+- 2026-07-31  refactor: remove the commitment ledger, page and tools
+- 2026-07-31  fix(councils): the model picker could not be used with a mouse
+- 2026-07-31  docs(dox): update the AGENTS.md rail for this session, and fix a tool name I got wrong
+- 2026-07-31  docs(plan): page-agent adoption, spec and phased plan
+- 2026-07-31  feat(page-agent): Phase 0 -- the dehydrator, and what our pages actually cost
+- 2026-07-31  feat(page-agent): Phase 1 -- golden UI snapshot gate and a stable-render predicate
+- 2026-07-31  feat(page-agent): Phase 2 -- route-graph BFS and responsive reachability audits
+- 2026-07-31  feat(page-agent): Phase 3 -- control-wiring and dead-config audits
+- 2026-08-01  docs(page-agent): record Phases 0-3 as shipped, and correct a claim they disproved
+- 2026-08-01  feat(page-agent): Phase 4 -- the screen as chat context, and what it costs
+- 2026-08-01  feat(page-agent): the page-context block reports what controls are SET TO
+- 2026-08-02  fix(page-agent): name controls the way a screen reader does
+- 2026-08-02  fix(page-agent): stop the page-context block leaking a revealed bot token
+- 2026-08-02  feat(page-agent): admit greyed-out controls, which the walker was dropping
+- 2026-08-02  feat(chat): settings_set, a validated action surface for the chat agent
+- 2026-08-02  refactor(chat): make settings_set agent-agnostic by moving it onto HTTP
+- 2026-08-02  perf(chat): default the factory stages off, and speak when a run finishes
+- 2026-08-02  chore(perf): keep the turn probe, delete the two unguarded voice harnesses
+- 2026-08-02  fix(chat): the factory-defaults flip was dead code, and my test could not fail
+- 2026-08-03  docs(stream): the visibility pause is no longer free, and say what it now defers
+- 2026-08-03  fix(chat): settings_set was missing the Pi model key, so it steered a wrong write
+- 2026-08-03  fix(chat): a bare changed:false is a SUCCESS, not a 500
+- 2026-08-03  feat(chat): queue a model change made mid-turn instead of refusing it
+- 2026-08-03  feat(terminal): speak into the shell, and give it no return to press
+- 2026-08-03  merge: terminal dictation (feat/terminal-dictation)
+- 2026-08-03  fix(chat): reset-to-default was refused before it could clear the pin
+- 2026-08-03  fix(chat): a queued reset was indistinguishable from no queue
+- 2026-08-03  merge: chat model reset-to-default (fix/chat-model-reset)
+- 2026-08-03  feat(location): share where you are, and be able to answer what is there
+- 2026-08-03  merge: location sharing (feat/location-sharing)
+- 2026-08-03  feat(youtube): file notes by theme, and save the summary rather than discard it
+- 2026-08-03  merge: YouTube notes filed by theme (feat/youtube-kb-themes)
+- 2026-08-03  chore(memory): the migration that consolidated MEMORY/knowledge
+- 2026-08-03  merge: knowledge base consolidation (chore/knowledge-consolidation)
+- 2026-08-03  docs(plan): owner-company-scaffold design
+- 2026-08-03  docs: record the owner-company-scaffold build
+- 2026-08-03  docs: record the owner-company-scaffold second pass
+- 2026-08-03  docs(plan): owner-company e2e and integration test design
+- 2026-08-03  docs: record the owner-company e2e tier
+- 2026-08-03  docs: record the live tier run and the defect it found
+- 2026-08-03  docs: record the three live-experience improvements
+- 2026-08-04  fix(claude-backend): mimeType, tool restriction, statelessness; enforce council seat tier on claude seats
+- 2026-08-04  feat(live-assist): vision-stage config cascade (phase 1)
+- 2026-08-04  fix(claude-backend): close two holes a code review found in phase 0
+- 2026-08-04  refactor: simplifier pass over phases 0-1 (no behaviour change)
+- 2026-08-04  feat(live-assist): vision reader, two harnesses, one interface (phase 2)
+- 2026-08-04  fix(vision-reader): a timeout must kill the work, not just free the caller
+- 2026-08-04  refactor: simplifier pass over phase 2 (no behaviour change)
+- 2026-08-04  feat(live-assist): screen-frame ingest on the existing socket (phase 3)
+- 2026-08-04  feat(live-assist): the screen reaches the turn, or the turn refuses (phase 4)
+- 2026-08-04  fix(live-assist): a chunk keeps the frames from when it was SPOKEN
+- 2026-08-04  refactor: simplifier pass over phases 3-4 (no behaviour change)
+- 2026-08-04  feat(live-assist): pure frame-capture logic -- sizing and change detection (phase 5.1)
+- 2026-08-04  feat(live-assist): capture hook and sharer's page (phase 5.2-5.4)
+- 2026-08-04  feat(live-assist): the persona now knows it may be looking at a screen (phase 6)
+- 2026-08-04  fix(live-assist): mode must gate SENDING, and start() must not race
+- 2026-08-04  refactor: simplifier pass over phase 5, plus the gap it found
+- 2026-08-04  test(live-assist): probe for a local vision model on llama.cpp
+- 2026-08-04  feat(live-assist): configurable vision timeout, bounded by the chunk budget
+- 2026-08-04  docs: record phases 5-6, the vision model decision, and what is NOT done
+- 2026-08-04  docs: Ornith 9B vision works and is configured; the probe that said otherwise was wrong
+- 2026-08-04  test(live-assist): end-to-end direct-mode smoke, and what it found
+- 2026-08-04  feat(live-assist): timeouts sized for LOCAL models, not hosted ones
+- 2026-08-04  docs(plan): fixes for the two direct-mode defects, and a correction
+- 2026-08-04  fix(live-assist): tolerant card parsing and screen-turn ordering
+- 2026-08-04  docs(plan): screen share everywhere chat exists - options, and a defect found
+- 2026-08-04  docs(plan): revise screen-share-everywhere for the owner's three answers
+- 2026-08-04  docs: one MASTER screen-share document, and five marked superseded
+- 2026-08-04  docs: handoff prompt for implementing phases A-D in a fresh session
+- 2026-08-04  feat(screen-share): Phase A -- screenshot attach on every chat surface, one shared vision guard
+- 2026-08-04  feat(screen-share): Phases B and C -- a vision stage on every surface, and a live share
+- 2026-08-04  feat(screen-share): Phase D -- proactive interjections, with silence as the normal outcome
+- 2026-08-04  fix(screen-share): four defects found by review, plus the simplifier pass
+- 2026-08-04  fix(screen-share): a blank capture is retried, then refused -- never attached
+- 2026-08-04  fix(screen-share): correct the blank threshold -- 6 would have refused real screens
+- 2026-08-04  fix(screen-share): six defects from the fable review of the interjection path
+- 2026-08-04  docs(plan): mobile vision spec -- and a live cert defect found while writing it
+- 2026-08-04  docs(dox): DOX pass for the screen-share feature across four owning contracts
+- 2026-08-04  docs(dox): finish the core contract's screen_vision bullet
+- 2026-08-04  feat(server): bind HTTP to loopback when HTTPS is actually serving the network
+- 2026-08-04  docs(claude): record the loopback HTTP bind, its no-lockout guard, and two instrument traps
+- 2026-08-04  feat(terminal): stamp workspaceId on terminal session records (create-only) + IDE plan doc
+- 2026-08-04  feat(files): workspace-scoped editor stack + monaco tsx fix + vendor-xterm chunk
+- 2026-08-04  feat(ide): /ide page -- VSCode-style workspace IDE (Mock A)
+- 2026-08-04  fix(ide): harden drop-to-terminal quoting + kill adopted tabs over REST
+- 2026-08-04  docs(dox): IDE page contracts + browser smoke + decision record
+- 2026-08-04  feat(ide): terminal beside the editor + panes collapse to a live thin rail
+- 2026-08-04  feat(ide): terminal groups -- one shared split tree, split right and down
+- 2026-08-04  feat(ide): editor groups -- split the editor, one buffer seen twice
+- 2026-08-04  fix(ide): explorer collapse button, full-bleed layout, and a toolbar that overlapped itself
+- 2026-08-05  chore(cleanup): remove dead journal/longrun modules (phase 1 of removal)
+- 2026-08-05  feat(supervisor)!: recurring tasks re-arm themselves; journal mode removed
+- 2026-08-05  feat(client)!: remove the Long-Running page and the Journal surface
+- 2026-08-05  feat(server)!: remove the longrun engine, API and skill junction
+- 2026-08-05  docs: record the longrun/journal removal; drop the LONGRUN data dir
+- 2026-08-05  chore: unlink the longrun skill from this project
+- 2026-08-05  docs(skill): fix a wrong completion rule in exsecai-ralph, split it by mode
+- 2026-08-05  docs: correct a stale claim in the longrun-removal entry
+- 2026-08-05  feat(ralph): goal-mode harness template + document the evaluator contract
+- 2026-08-05  docs(ralph): goal.md drops unknown headings silently; add the plan-first convention
+- 2026-08-05  fix(ralph)!: long judge/self-declare goals died at iteration 5
+- 2026-08-05  fix(ralph): ClaudeAdapter ignored toolMode, so the read-only verifier could write
+- 2026-08-05  feat(ralph): default max-iterations 10 -> 50; drop the dead longrun engine from recipes
+- 2026-08-05  feat(ralph): per-iteration timeout 30 -> 60 min, and document what a timeout costs
+- 2026-08-06  docs(owner-workflows): design - five archetypes, one scheduler, two views
+- 2026-08-06  docs(owner-workflows): fix two design defects, adopt the established vocabulary
+- 2026-08-06  docs(owner-workflows): increment 1 implementation plan - walking skeleton
+- 2026-08-06  fix(workflows)!: a failed gate could never produce work, and an evaluator outage read as a verdict
+- 2026-08-06  test(workflows): prove the gate repair on a real haiku agent; simplify quoteBlock
+- 2026-08-06  docs(dox): record the gate-retry repair and its two binding contracts
+- 2026-08-06  docs(owner-workflows): record two plan defects found while executing it
+- 2026-08-06  feat(workflows): wire branch persona/context/timeout, add exit-code gates
+- 2026-08-06  docs(dox): record the persona/context wiring and the exit-code gate
+- 2026-08-06  fix(workflows): make the per-branch prompt template safe, then wire --prompt
+- 2026-08-06  docs(dox): record the branch-prompt safety gate and the 71-template measurement
+- 2026-08-06  docs(owner-workflows): record the honest end-state of increment 1
+- 2026-08-06  fix(workflows): make gate.verify authorable and stop the editor destroying gates
+- 2026-08-06  docs(owner-workflows): budget and concurrency are wired; model epochs still dead
+- 2026-08-06  feat(workflows): reach Goal/Evolve/GAN from a branch; stop steering.md lying
+- 2026-08-06  feat(workflows): let a brief declare its parallelism; default stays serial
+- 2026-08-06  fix(workflows)!: runWorkflow dropped projectRoot, so every gate died on ENOENT
+- 2026-08-06  feat(workflows): phases record WHY they stopped, not only that they did
+- 2026-08-06  docs(dox): record parts 4 -- modes, parallelism, and the projectRoot landmine
+- 2026-08-06  docs(owner-workflows): hardening plan for the seven live defects
+- 2026-08-06  fix(workflows): Ctrl+S silently discarded the parallel-phases toggle
+- 2026-08-06  test(workflows): browser-verify the UI shipped today, in real Chrome
+- 2026-08-06  fix(ralph)!: a restart wiped the blocked-story counters, disarming STUCK
+- 2026-08-06  refactor(ralph)!: loop memory becomes self-contained; count idle iterations
+- 2026-08-06  docs(dox): record the loop-memory inversion and the three stacked causes
+- 2026-08-06  docs(owner-workflows): groups A and B landed; C not started
+- 2026-08-06  docs(handoff): save the 2026-08-06 workflow/ralph handoff to disk
+- 2026-08-06  memory: owner-workflows build record and lessons
+- 2026-08-06  docs(owner-workflows): handoff for a fresh session
+- 2026-08-06  fix(claude): a chat whose session transcript is gone stops answering forever
+- 2026-08-06  docs(owner-workflows): C2 and C3 landed and were verified; C1 is the only chore left
+- 2026-08-06  fix(workflow): a branch that has already run kept its original config forever
+- 2026-08-06  feat(workflow): generator emits a mechanical output gate for every phase
+- 2026-08-06  docs(exsecai-workflow): destale the skill + add small-model guidance and templates
+- 2026-08-06  fix(workspace): seed workflow templates into a fresh data root
+- 2026-08-06  docs(owner-workflows): session 2 - the handoff was wrong about the machine
+- 2026-08-06  feat(ralph): bound PRD-mode cross-iteration memory; unify the handoff extractors
+- 2026-08-07  docs(dox): record the 2026-08-07 workflow durability + PRD memory session
+- 2026-08-07  docs(owner-workflows): the approved general-purpose fan-out plan
+- 2026-08-07  memory(owner-workflows): session 3 - three guards, and the approved plan
+- 2026-08-07  docs(owner-workflows): step 0 ran, and it refuted section 6's power model
+- 2026-08-07  docs(owner-workflows): the plan is finished, and three of its claims were wrong
+- 2026-08-07  fix(location): attach the position in the socket, so spoken turns carry it too
+- 2026-08-07  docs(dox): the spoken-turn location gap, and the two docs that asserted otherwise
+- 2026-08-07  memory(owner-workflows): session 5 addendum - the skill works, its description does not
+- 2026-08-08  feat(voice): the Phoenix switch is per device, and a failing mic no longer disarms the phone
+- 2026-08-08  fix(ide): give the full-bleed route a definite height, so a long file stops growing the page
+- 2026-08-09  docs(chat): design for one chat shell across ChatPanel, AgentLane and AgentDock
+- 2026-08-09  test(chat): characterization suite for AgentDock, plus the shared surface harness
+- 2026-08-09  test(chat): real-Chrome structural baseline for the three chat surfaces
+- 2026-08-09  test(chat): characterization suite for AgentLane, incl. the TTS source-tag guard
+- 2026-08-09  test(chat): characterization suite for ChatPanel -- Phase 0 complete
+- 2026-08-09  refactor(chat): extract useChatScroll -- three copies to one, zero pixels moved
+- 2026-08-09  refactor(chat): extract useChatTts -- 315 lines of duplication removed
+- 2026-08-09  test(chat): cover the chat-trigger path that the TTS extraction silently deleted
+- 2026-08-09  refactor(chat): extract useChatComposer -- Phase 1 complete
+- 2026-08-09  feat(chat): capability-gated ChatSurfaceHeader, and fix a gate that could not see it
+- 2026-08-09  feat(chat): AgentLane adopts the shared header -- two chrome rows become one
+- 2026-08-09  feat(chat): AgentDock adopts the shared header -- Phase 2 chrome merge complete
+- 2026-08-09  feat(chat): voice mute on both surfaces, history panel for the workspace agent
+- 2026-08-09  feat(workspace-agent): chat CRUD -- rename, pin, archive, delete
+- 2026-08-09  feat(workspace-agent): fast mode -- Phase 3 complete
+- 2026-08-09  fix(workspace-agent): two defects a browser probe found that the suites could not
+- 2026-08-09  feat(agent-dock): a real microphone, and factory recorded as cancelled
+- 2026-08-09  docs(dox): the chat-surface consolidation, and delete the header it orphaned
+- 2026-08-09  memory(chat-surfaces): the consolidation, and the four times my own gate lied
+- 2026-08-12  fix(server): the app vanished from every other device, and it was not the cert
+- 2026-08-12  memory(network): the eight days the app was invisible, and the probe that lies
+- 2026-08-12  fix(files): the caret went to the end of the document, and it was never a poll
+- 2026-08-12  test(files): live check of the caret fix against the running dashboard
+- 2026-08-12  fix(editors): a poll may not discard your edits, and may not silently win either
+- 2026-08-13  refactor(markdown): one renderer, and two surfaces stop rendering unstyled
+- 2026-08-13  refactor(markdown): one editor, and a third of the app stops having no preview
+- 2026-08-13  fix(files): a save may not overwrite what an agent wrote while you were editing
+- 2026-08-13  refactor(markdown): remove Split -- it was scope nobody asked for
+- 2026-08-13  feat(markdown): the safety gate for prose editing, before any prose editing
+- 2026-08-13  feat(markdown): prose mode -- type into the rendered document
+- 2026-08-13  feat(markdown): task checkboxes, and frontmatter that stops pretending to be a heading
+- 2026-08-13  fix(markdown): three defects review found in prose mode, one of them data loss
+- 2026-08-16  docs: move the decision log out of CLAUDE.md (258.8k -> 22.7k chars)
+- 2026-08-16  fix(ui): 14 design tokens that were referenced everywhere and defined nowhere
+- 2026-08-16  feat(ui): a motion system, real gestures, and a design pass over the whole app
+- 2026-08-16  feat(ui): retire the browser's confirm() box, and guard the rules that were broken
+- 2026-08-16  feat(ui): focus traps on every modal, anchored menus, and the type/viewport scale
+- 2026-08-16  docs: the style contract, and the apple-design record
+- 2026-08-16  test(ui): the browser gate the design work shipped without
+- 2026-08-16  test(ui): drive the gestures with real pointer events -- 20/20
+- 2026-08-16  fix(ui): the header was sized by the viewport but lives in a smaller box
+- 2026-08-16  docs: the header crowding record, and four instrument failures in one session
+- 2026-08-17  fix(voice): the microphone was held after Phoenix was switched off
+- 2026-08-17  fix(whatsapp): the channel could not be paired, by two separate faults
+- 2026-08-18  fix(voice): one bad audio frame silenced every turn after it, invisibly
+- 2026-08-18  feat(voice): trace both sides of a turn into one file -- and it found the bug
+- 2026-08-18  feat(voice): one listener, named -- so two cannot happen
+- 2026-08-18  fix(agents): four readers of one agent file, four different rules
+- 2026-08-18  feat(agents): agent files can pin a harness and a model; stop defaulting to admin-assistant
+- 2026-08-18  docs(decisions): record the agent-file audit and the two commits it produced
+- 2026-08-18  chore(tasks): drop the mis-stamped Agent: admin-assistant from 35 prompts
+- 2026-08-18  feat(self-evolution): wire pruneInsights, gated off by default
+- 2026-08-18  feat(experts): resolver + server endpoints for the Expert Page (P1, P2)
+- 2026-08-19  fix(experts): extends could read any .md on disk; the path rule is now an allow-list
+- 2026-08-19  feat(experts): the Expert Page, three panels (P3)
+- 2026-08-19  fix(agents): the agent editor silently discarded every save
+- 2026-08-19  feat(experts): Context and Learned panels (P4), and a read gate that admits real filenames
+- 2026-08-19  feat(experts): Talk and the Mission Control link (P5)
+- 2026-08-19  docs(dox): P7 closeout, and a correction to my own claim about the parser bug
+- 2026-08-19  feat(experts): P6 -- write the attribution the Learned panel reads, and the Domain playbook
+- 2026-08-19  feat(voice): endword -- nothing sends until you say so
+- 2026-08-19  fix(voice): endword did nothing on Live Assist, the surface it exists for
+- 2026-08-19  docs(dox): endword closeout, and the client contract that had already gone stale
+- 2026-08-19  feat(ambient): a full-screen instrument surface, opened from the chat header
+- 2026-08-19  feat(ambient): the band is a real oscilloscope while the mic is open
+- 2026-08-19  fix(ambient): the band was a one-pixel line, and three other divergences from butler
+- 2026-08-19  fix(ambient): an armed wake word was invisible to the surface
+- 2026-08-19  refactor(ambient): the surface is the wake agent's face, and it can finally draw it
+- 2026-08-20  docs(plan): operating ExSecAI by voice, and the six measurements that shape it
+- 2026-08-20  docs(plan): T0 red baseline -- the skill did not make the agent safe, the model did
+- 2026-08-20  fix(schedule): nextRun was invented whenever a task was overdue
+- 2026-08-20  fix(memory): opening a workspace rebound the assistant's whole memory to it
+- 2026-08-20  fix(council): the "expand with AI" buttons have always been a 404
+- 2026-08-20  fix(operate): the map told agents that STARTING a council is a DELETE
+- 2026-08-20  fix(api): a filter that was ignored, and a schedule flag that was inverted
+- 2026-08-20  fix(downloads): a GET that deleted your file
+- 2026-08-20  fix(parse): an empty frontmatter field swallowed the line beneath it
+- 2026-08-20  feat(operate): the skill can be spoken to, and the map can no longer rot
+- 2026-08-20  fix(parse): the field WRITERS had the same bug, and theirs deleted your data
+- 2026-08-20  docs(plan): handoff -- what is left after the voice-operate work
+- 2026-08-20  fix(voice): the safety tag nobody read, and the room heard
+- 2026-08-20  fix(schedule): eight tasks whose schedules were English the parser could not read
+- 2026-08-20  docs: record both decisions, and fix the test command that hid four cancelled tests
+- 2026-08-20  feat(operate): the four holes T6 found, and one the handoff got backwards
+- 2026-08-20  feat(self): a task that runs the drift gate, with its own limitation written on it
+- 2026-08-20  feat(operate): six more sections, and three things they proved wrong
+- 2026-08-20  docs: record the second half, and correct my own restart claim
+- 2026-08-20  fix(ambient): the band was a straight line for the whole of every reply
+- 2026-08-20  feat(ambient): a microphone control on the surface that exists for hands-free use
+- 2026-08-20  feat(voice): the end phrases and the ceiling were live settings with no controls
+- 2026-08-20  feat(ambient): a seventh state, and the first wave on this surface that is real
+- 2026-08-20  fix(voice): arming the wake word opened a microphone on the room
+- 2026-08-20  fix(voice): two wake settings lived in localStorage, so one machine held four copies
+- 2026-08-20  feat(captures): pick the transcription engine, and make the pool honour the pick
+- 2026-08-20  feat(tts): the speech switch now frees the machine, not just the speakers
+- 2026-08-21  feat(dl): a pdf sat in DOWNLOADS for weeks, invisible and unservable
+- 2026-08-21  docs(dl): update the four DOX sites the portal made false
+- 2026-08-21  fix(dl): the widened listing showed yti's bookkeeping as your files
+- 2026-08-21  docs(dl): record the sidecar regression and how it was found
+- 2026-08-23  fix(voice): the endpoint loop asked 831 times and listened to none of the answers
+- 2026-08-23  docs(voice): the design and the record for the endpoint-latency fix
+- 2026-08-24  fix(chat): a turn that DIED is not a turn that said nothing
+- 2026-08-24  docs(voice): the 503 investigation, and the fix I had to revert
+- 2026-08-24  fix(voice): endword asked the question before the answer could exist
+- 2026-08-24  fix(dashboard): free 3001/3002 before binding, and stop kill-ports killing browsers
+- 2026-08-24  fix(models): the list opened below the fold, and fixed cannot be scrolled to
+- 2026-08-24  fix(agents): one card, one destination -- the .md editor is a menu item now
+- 2026-08-24  fix(supervisor): use updateFieldInContent for task status updates
+- 2026-08-24  feat(agents): add visible delete button with dual-mode confirmation
+- 2026-08-24  fix(agents): remove duplicate delete menu item, keep modal-based trash icon only
+- 2026-08-24  fix(agents): permanent delete now works on active agents, errors surface to the user
+- 2026-08-24  fix(agents): stop delete dialog clicks from bubbling into card navigation
+- 2026-08-25  feat(voice): head-anchored agent addressing, routed delivery, aggregate reply gate
+- 2026-08-25  feat(voice): pre-rendered spoken cues, per-agent earcons, roster id validation
+- 2026-08-25  feat(voice): roster editor, agent socket host, routed delivery reachable
+- 2026-08-25  fix(voice): six defects found by an end-to-end run, plus the cue phrase editor
+- 2026-08-26  feat(voice): chat window agent switcher, and the spoken cues finally have a caller
+- 2026-08-26  fix(ui): bound dropdown menus to the viewport; add the phase 6 voice smoke
+- 2026-08-26  fix(voice): the settings panel could not be scrolled at all
+- 2026-08-26  fix(ui): the chat menu closed on its own scroll, so it could not be scrolled
+- 2026-08-26  fix(voice): spoken cues were silent on iOS -- play them through the shared context
+- 2026-08-26  feat(voice): "agent chat" -- a reserved address for the main chat
+- 2026-08-26  docs(voice): handoff for the one-slot action table and fallback-to-current-agent
+- 2026-08-26  feat(voice): type every roster row with an action; add the unaddressed policy
+- 2026-08-26  feat(voice): an unaddressed turn falls back to the chat on screen
+- 2026-08-26  feat(voice): "switch to" and "dictate" -- two actions that send nothing
+- 2026-08-26  feat(voice): the action table gets its controls, and a browser gate
+- 2026-08-26  test(voice): drive the action table end to end, and record the build
+- 2026-08-26  fix(voice): the action table's draft row ran off a phone screen
+- 2026-08-26  fix(voice): a bare "switch to X" never switched -- one guard, asked twice
+- 2026-08-26  test(voice): drive the whole feature by SOUND -- seven spoken journeys
+- 2026-08-26  fix(voice): three cue stages shipped silent -- decide what an unwritten stage means
+- 2026-08-26  feat(voice): a way back to the main chat, and one click for a dictate row
+- 2026-08-27  feat(voice): dictate at the caret, and stop the cue naming the wrong row
+- 2026-08-27  fix(voice): a turn whose words reached the screen is no longer discarded
+- 2026-08-27  feat(voice): make the VAD say WHY a turn heard nothing
+- 2026-08-27  docs(voice): the VAD was set to nearly deaf, by someone reaching for the opposite
+- 2026-08-27  feat(voice): the server can reach the Windows clipboard, and press Ctrl+V
+- 2026-08-27  docs: handoff -- system-paste is half built, and the one-click fix the owner needs
+- 2026-08-27  feat(voice): dictation reaches the Windows clipboard, and the control to allow it
+- 2026-08-27  docs: handoff for a full-cycle voice test by mouth
+- 2026-08-27  fix(voice): the remote disarm reaches a hidden capturing tab, and a composer seed survives the view switch
+- 2026-08-27  feat(voice): the ceiling preserves instead of delivering, and a drifted final gives its end phrase back
+- 2026-08-27  docs: the by-mouth voice test -- two room leaks, four defects, five cases left
+- 2026-08-27  docs(voice): the switch that "only worked once" -- two naming schemes, not a routing bug
+- 2026-08-27  fix(voice): a speech session that never reports finishing no longer deafens the mic
+- 2026-08-27  feat(voice): the live STT compute device is a setting, and it defaults to CPU
+- 2026-08-27  docs: DOX pass for the STT compute device setting (f1f780be)
+- 2026-08-27  fix(voice): quiet before the answer has begun is not the answer ending
+- 2026-08-27  docs(voice): the DOX pass and record for the speech watchdog, and the verification
+- 2026-08-28  feat(voice): terminals obey the spoken word -- type, run, stop, read and switch by voice
+- 2026-08-28  test(voice): two live-server smokes for terminal control -- REST 11/11, real Chrome 10/10
+- 2026-08-28  feat(voice): 'show terminal' -- the terminal window follows the spoken word
+- 2026-08-28  docs(voice): DOX pass for terminalShow -- the terminal six, and the record
+- 2026-08-28  fix(voice): a microphone the browser drops no longer sits silently armed
+- 2026-08-28  feat(voice): 'hey Jarvis, stop' -- one word quiets everything
+- 2026-08-28  fix(tts): the auto-played reply owns the stop button
+- 2026-08-28  fix(voice): the hands-free agent gets its own end of turn, and its own ceiling
+- 2026-08-28  fix(voice): the end-phrase editor follows whichever surface chose the mode
+- 2026-08-28  test(voice): drive wake.endpoint by browser and by sound -- and fix the journey it broke
+- 2026-08-31  feat(supervisor): a scheduled task remembers what it did last time
+- 2026-08-31  fix(supervisor): the process actually exits when the task is done
+- 2026-08-31  docs(supervisor): subagent teardown is disposeAgentSession, not dispose
+- 2026-08-31  feat(whatsapp): read the archive, send with guards -- and stop the phone going quiet
+- 2026-08-31  docs(decisions): record the cross-run task state and process-exit work
+- 2026-08-31  feat(dashboard): a one-click way to see what a prompt or task has produced
+- 2026-08-31  feat(dashboard): open a task's or prompt's output folder in Explorer
+- 2026-08-31  feat(dashboard): Explorer on every surface that has files
+- 2026-09-03  docs(automations): research, spike and design for a code-based automation engine
+- 2026-09-03  docs(automations): correct the fan-in measurement, wrong by 15x
+- 2026-09-03  docs(automations): specify the lint suite and the modularity seams
+- 2026-09-03  docs(automations): hardening pass after three research reviews
+- 2026-09-03  docs(automations): fold the hardening findings back into every design doc
+- 2026-09-03  docs: leave a resume pointer for the automation engine work
+- 2026-09-03  fix(memory): revive the dead FTS arms, make the profile reachable, stop the index bloat
+- 2026-09-03  fix(triggers,memory): stop silently losing email events and phantom-deleting memory files
+- 2026-09-03  docs(memory): record how to run and observe the chunk-schema migration
+- 2026-09-07  feat(automation): add local OpenWorkflow spike
+- 2026-09-07  test(automation): prove SQLite crash recovery
+- 2026-09-07  feat(automation): add bounded durable iteration
+- 2026-09-07  feat(automation): export inspected workflow runs
+- 2026-09-07  feat(automation): add read-only run inspector web UI with ATDD scenarios
+- 2026-09-07  feat(automation): add code and graph review workspace
+- 2026-09-07  feat(automation): add constrained draft authoring
+- 2026-09-08  feat(automation): persist local draft lifecycle
+- 2026-09-08  feat(automation): hydrate workspace from local draft service
+- 2026-09-08  Automation1: clean-slate automation engine, Phases 0-7, redesign, real-run bridge
+- 2026-09-08  spike(automation): replicate a real n8n workflow in plain TypeScript
+- 2026-09-08  feat(automation): graph schema derived from the real workflow corpus
+- 2026-09-08  feat(automation): self-contained HTML graph viewer
+- 2026-09-08  feat(automation): prove graph <-> TypeScript round trip on all 17 workflows
+- 2026-09-08  test(automation): measure code -> graph -> code, which is not lossless
+- 2026-09-08  probe(automation): build the owner's canonical workflow shape end to end
+- 2026-09-08  docs(automation): measure real n8n node usage, close the node vocabulary
+- 2026-09-08  feat(automation): typed triggers, credentials, and the wait node kind
+- 2026-09-08  feat(automation): executor, integration registry, viewer corrections
+- 2026-09-08  feat(automation): close the three recorded gaps
+- 2026-09-08  test(automation): run the untested core, and report what it showed
+- 2026-09-08  feat(automation): sequential by default, and a registry reseeded from real usage
+- 2026-09-08  fix(workspace-agent): tell a reconnecting client that a turn is still running
+- 2026-09-08  docs(automation): integration plan, and the DOX pass across both rails
+- 2026-09-08  feat(settings): give the worktree-thread cap a control and a validator
+- 2026-09-08  feat(automation): drop the sandbox, make parallel the default
+- 2026-09-08  feat(workspaces): live "an agent is working in here" badge
+- 2026-09-08  docs: make today's decisions authoritative so a fresh session cannot be misled
+- 2026-09-08  merge: bring master into automation1-live-runs
+- 2026-09-08  docs: track the rail documents that only existed on one machine
+- 2026-09-08  fix(data-root): stop reading the repo's stale data through process.cwd()
+- 2026-09-08  chore(data-root): untrack the repo's copy of the user's data
+- 2026-09-08  chore: track the design artifacts, ignore the machine-generated ones
+- 2026-09-08  fix(migrate): the migrator had drifted from the seeder, and lost three dirs
+- 2026-09-08  docs(decisions): record the data-root consolidation and its two near-misses
+- 2026-09-08  docs(decisions): record the transposition, path rewrite and task pause
+- 2026-09-08  chore(data-root): move the repo's data directories out to quarantine
+- 2026-09-08  docs(data-root): note that the data dirs reseed themselves empty
+- 2026-09-08  docs: drop CLAUDE-SUPERDESIGN.md, and flag that push-user is now broken
+- 2026-09-08  docs: correct the two path claims the data-root move made false
+- 2026-09-08  docs(rail): the automation TODO said BLOCKED, and it is not
+- 2026-09-08  docs(automation): fix two rail claims that stage 0's resolution invalidated
+- 2026-09-08  docs(automation): fold the workflow engine and the automation graph into one engine
+- 2026-09-08  feat(automation): compile the host's real workflows into the graph schema
+- 2026-09-08  feat(automation): subgraph execution, control plane, and a durable run record
+- 2026-09-09  feat(automation): split skipped from blocked, and a rejection from a failure
+- 2026-09-09  feat(automation): wire the durable run record into the executor
+- 2026-09-09  feat(automation): a workflow branch as a step body, driving a Ralph loop
+- 2026-09-09  refactor(automation): move the engine into scripts/automation, delete what dies
+- 2026-09-09  test(automation): the equivalence gate, host-side, proved to catch divergence
+- 2026-09-09  test(automation): gated twins -- the retry equivalence is measured, not reasoned
+- 2026-09-09  test(automation): five more twins -- the control plane, parallelPhases, and the two non-verdict gate paths
+- 2026-09-09  feat(automation): a gate as a step body, and the retry that was writing nothing
+- 2026-09-09  feat(automation): a drop-in graph runner for the host's workflows
+- 2026-09-09  feat(automation): engine "graph" is reachable -- the server loads it under tsx
+- 2026-09-09  feat(automation): two brakes that were wired to nothing -- steering HALT and the budget
+- 2026-09-09  fix(automation): a stopped graph workflow was permanently dead
+- 2026-09-09  fix(automation): a finished phase showed as permanently judging, and never said why it ended
+- 2026-09-09  feat(automation): the controller modelled the executor, not the operator
+- 2026-09-09  fix(automation): load the graph engine on demand, not at server boot
+- 2026-09-09  fix(automation): the ralph body never passed the PRD, and 191 green tests said nothing
+- 2026-09-09  test(automation): a live GATED run -- the last untested body meets a real judge
+- 2026-09-09  fix(automation): four divergences a gap audit found, all invisible to 191 tests
+- 2026-09-09  feat(automation): stage 7 -- a Task whose body is a graph
+- 2026-09-09  test(automation): boot reconcile -- the crash no clean stop could produce
+- 2026-09-09  feat(workflows): the graph engine gets a control an operator can reach
+- 2026-09-09  refactor(test): review round -- dedupe the new tests, and fix a guard that never fired
+- 2026-09-09  refactor(workflows): stage 6 job one -- move the shared code out of the engine that gets deleted
+- 2026-09-09  docs(workflows): audit stage 6 criterion 2 -- small twin debt, four live defects
+- 2026-09-09  fix(automation): the four control-plane defects the criterion-2 audit found
+- 2026-09-09  test(automation): four live runs across four workflow shapes, on real agents
+- 2026-09-09  feat(automation): the first automation that does what the engine was built for
+- 2026-09-09  feat(automation): a declared automation becomes reachable, keyed on a real event
+- 2026-09-09  fix(workflows): the gate judge ran on a different model on the graph engine
+- 2026-09-09  fix(workflows): the graph engine could not resume any real workflow
+- 2026-09-10  feat(workflows): the graph engine is the only engine
+- 2026-09-10  test(workflows): freeze the legacy engine's behaviour before deleting it
+- 2026-09-10  feat(automation): preview run -- reads real, writes captured
+- 2026-09-10  feat(automation): the APPROVE station -- a plan an automation cannot lie about
+- 2026-09-10  feat(automation): eight examples decomposed from the owner's real tasks
+- 2026-09-10  feat(automation): an agent step -- pi or claude-code, read-only or full
+- 2026-09-10  fix(automation): the agent step never actually finished a claude-code turn
+- 2026-09-10  feat(automation): an agent step, proved live on pi and claude-code
+- 2026-09-10  feat(automation): the file capability -- and one containment rule, not three
+- 2026-09-10  fix: two teardowns nobody called -- the supervisor never exited, threads leaked sessions
+- 2026-09-10  refactor(workflows): stage 6 -- the legacy engine is gone, one engine now
+- 2026-09-11  fix(workflows): Save was 410-ing on every live workflow -- the editor named a dead engine
+- 2026-09-11  feat(automation): an automation can be a directory -- graph.json the canvas owns, bodies.ts you own
+- 2026-09-11  feat(automations): a face for the engine -- one read-only canvas over both data formats
+- 2026-09-11  feat(automations): the canvas can change an automation -- configuration, never structure
+- 2026-09-11  feat(automations): caps.llm -- one model turn, and a plan that stops promising no network
+- 2026-09-11  test(automations): prove caps.llm against a real provider -- and fix the instrument first
+- 2026-09-11  feat(automations): the four blocked templates now judge -- and one of them degrades instead of dying
+- 2026-09-11  fix(automations): preview showed one line of a model answer -- the thing --llm exists to show
+- 2026-09-11  docs: two TODO lines went stale the same day they were written
+- 2026-09-11  fix(workflows): every workflow shipped a brake wired to nothing
+- 2026-09-11  fix(workflows): the no-budget line states a fact instead of nagging
+- 2026-09-11  feat(workflows): gate spend reaches both ledgers -- from pi's own session file
+- 2026-09-11  feat(automations): desk-check -- three five-hourly tasks merged into one, with a cursor
+- 2026-09-11  docs: rewrite the DO NEXT block as a resume point for the next session
+- 2026-09-11  fix(voice): a close that could not see drift, and a mic nobody was watching
+- 2026-09-16  fix(models): the picker was frozen at boot, twelve seconds before the hub came up
+- 2026-09-16  feat(automations): priority-inbox -- the first automation on his own root, and the first that writes
+- 2026-09-16  fix(automations): three defects a verifier and a simplifier found in priority-inbox
+- 2026-09-16  docs: correct the resume point -- arming needs no restart, and name the cheapest first fire
+- 2026-09-16  feat(subagents): chat subagents become watchable, and the ledger stops lying
+- 2026-09-16  feat(agents): an index of the app, and a prompt 55% smaller
+- 2026-09-16  feat(agents): a pre-commit gate on coverage, not on counts
+- 2026-09-17  fix(memory-index): the watcher watched 119,408 entries to track 836, and compaction could never run
+- 2026-09-17  docs(memory-index): what the live compaction pass taught, and the self-architecture doc it made stale
+- 2026-09-18  fix(chat-header): the menu vanished at exactly the width the row started overflowing
+- 2026-09-19  fix(automations): the canvas showed his automation and could change nothing about it
+- 2026-09-19  spike(board): two vision boards, and the feature this repo already built twice
+- 2026-09-20  feat(ralph): a story can pick its own model and harness, or the PRD can for all
+- 2026-09-20  docs(ralph-skill): teach the skill per-story models, and stop two banners lying
+- 2026-09-20  fix(ralph): a trailing ## section could steal a story's own directives
+- 2026-09-20  feat(ralph): --dry-run now checks every story's model, and the docs stop lying
+- 2026-09-20  docs(memory): record the per-story model work and what its green suite missed
+- 2026-09-24  chore: checkpoint working tree before global pi upgrade
+- 2026-09-24  fix(pi-ext): openai-fixed works on pi 0.87 and still on the pinned 0.65
+- 2026-09-24  docs(decisions): record the llama-swap check of openai-fixed on pi 0.87
+- 2026-09-24  fix(ralph): PRD llm-judge verifies the workspace and its FAIL reopens the story
+- 2026-09-24  docs(ralph): spec the directive-checkbox trap and the per-iteration prompt budget
+- 2026-09-24  feat(ralph): reject checkbox directives at start-up and bound the per-iteration prompt
+- 2026-09-24  feat(ralph): loop roles on the PRD model, and guardrails lessons any model can keep short
+- 2026-09-24  fix(ralph): judge reasons are its CRITERION/VERDICT lines, not the output head
+- 2026-09-26  feat(automations): n8n-style node view with parsed bodies and recorded run data
+- 2026-09-26  fix(automation): llm default timeout 90s -> 10 min (owner ruling: local models are slow)
+- 2026-09-26  docs(automations): priority-inbox fired live once; both write paths proved
+- 2026-09-26  feat(automations): configSchema -- settings that describe themselves (D)
+- 2026-09-26  feat(automations): edit a node's code in the node view; a save must typecheck and load (E1)
+- 2026-09-26  feat(automations): add, connect and remove nodes on the canvas (E2)
+- 2026-09-26  feat(automations): "Run up to here", saved node positions, draft nodes openable
+- 2026-09-26  fix(automations): solid preview popover; "has a body" reads the live outline
+- 2026-09-26  refactor(automations): simplify duplicated spawn options, input class and check-problem type
+- 2026-09-26  fix(automations): verifier findings -- drafts save against their own base, writes re-stat, preview start race
+- 2026-09-27  feat(ralph): --devin keeps every iteration's full story on disk, navigable
+- 2026-09-27  feat(ralph): memory on by default, --classic opts out; fixes from a 9B run
+- 2026-09-27  docs(ralph): goal mode verified on Ornith 1.5 9B; CLI prd/goal runs do not register with the dashboard
+- 2026-09-27  feat(ralph): start.bat / stop.bat for command-line PRD and goal loops
+- 2026-09-27  feat(ralph): export-portable.sh builds a standalone engine+skill bundle; installed on a second laptop
+- 2026-09-27  feat(ralph): --detach starts a PRD/goal loop as a WMI-parented background process
+- 2026-09-27  fix(ralph): hide trace.jsonl and the pi runner from git at every CLI start
+- 2026-09-27  docs(chat): Project > Chat panel plan and mockups A-D
+- 2026-09-27  feat(workspace-agent): one live runtime per chat, not per workspace
+- 2026-09-27  feat(terminal): checkpoint scrollback so terminals come back after a restart
+- 2026-09-27  feat(workspace-agent): cap parallel chats, evict idle runtimes
+- 2026-09-27  feat(chat): chat-activity stream topic
+- 2026-09-27  docs(terminal): record the checkpoint contract in the server DOX
+- 2026-09-27  feat(workspace-agent): chat-bound socket (&chat=<id>) and create_chat
+- 2026-09-27  feat(chat): bank every chat turn's cost in the shared ledger
+- 2026-09-27  feat(chat): GET /api/chat-projects for the chat panel's left pane
+- 2026-09-27  feat(chat): navigator, rails and pane-state hook for the three-pane panel
+- 2026-09-27  docs: record parallel agent chats (Phases 1, 4, 5, Task 2.1); drop stale one-session prose
+- 2026-09-27  feat(workspace-agent): agent_history carries the running turn's streamText
+- 2026-09-27  feat(chat-projects): workspace chat CRUD over REST; rows carry preview and parent
+- 2026-09-27  feat(chat): project list + activity hooks, chat-bound workspace socket
+- 2026-09-27  feat(chat): the chat panel becomes three panes with open-chat tabs
+- 2026-09-27  docs(chat): record the three-pane panel, mount-only-active rule and bound socket
+- 2026-09-27  fix(chat): composer wraps in a narrow panel; project names keep their width
+- 2026-09-27  fix(workspace-agent): six turn-lifecycle defects from the per-chat review
+- 2026-09-27  fix(chat): the chat panel on a phone -- sheets, not rails; readable chat names
+- 2026-09-27  refactor(chat): simplify the chat-panel work without changing behaviour
+- 2026-09-27  fix(chat): seven review findings -- keyboard, phone layout writes, Escape, drafts
+- 2026-09-27  feat(chat): navigator detail levels and folder focus, saved per panel mode
+- 2026-09-27  fix(chat): window controls on the tab strip; fullscreen yields to navigation
+- 2026-09-27  fix(chat): compact screens get one layout, and the panel closes on navigation
+- 2026-09-28  fix(chat): a just-sent message is rewindable without a reload
+- 2026-09-28  fix(workspace-agent): a chat stays busy for the whole run, not one step
+- 2026-09-28  docs(plans): agent activity in the chat -- spec and plan (approved scope C+D)
+- 2026-09-28  feat(activity): harness translators, activity recorder, contract suite, save setting
+- 2026-09-28  feat(activity): live, saved and re-seeded agent activity on both chat surfaces
+- 2026-09-28  test(activity): end-to-end journeys pass; plan closed with measured results
+- 2026-09-28  docs(plans): every part of the app callable from the chat -- spec and plan A-E (implement A+B)
+- 2026-09-28  feat(activity): capability card envelopes become record.cards, kept at every save level
+- 2026-09-28  feat(capabilities): app features callable from the chat -- registry (A) and live cards (B)
+- 2026-09-28  fix(capabilities): tell the model a canceled or expired confirm card is dead
+- 2026-09-28  fix(tasks): session events read the session file, not trace.jsonl
+- 2026-09-28  fix(capabilities): recording progress counts whole seconds, unit in the label
+- 2026-09-28  fix(capabilities): client-action cards say what they open; live-assist progress counts cards
+- 2026-09-28  docs(capabilities): journey results J1-J7, decision entry, corrected v1 gaps
+- 2026-09-28  fix(tasks): a task run declares its Pi session file; one finder reads it
+- 2026-09-28  feat(automation): node type field, all-ancestor scope, template resolver, JSON answers
+- 2026-09-28  feat(automation): typed node registry, loader integration, set/if/filter/for-each
+- 2026-09-28  feat(automation): google/file/notify/new-only and decide/write nodes, agent prompt references
+- 2026-09-28  feat(automation): inbox-triage, W1 built only from typed nodes
+- 2026-09-28  feat(automation): one folder per automation and plan-hash arming
+- 2026-09-28  feat(automation): close inbox-triage catalog gaps; refuse secret reads
+- 2026-09-28  feat(automations-ui): catalog-driven palette, typed settings forms, reference picker
+- 2026-09-28  feat(automations-ui): When, Plan, Runs and Files panels; new automation; run for real
+- 2026-09-28  feat(automations): node catalog + canvas server routes; RRULE times are local
+- 2026-09-28  feat(automation): table/compose/publish nodes, shared code library, canvas acceptance fixes
+- 2026-09-28  feat(automation): the seven workflows as typed-only templates
+- 2026-09-28  fix(automations-ui): stable node positions, draft-aware inspector, preview popover
+- 2026-09-28  feat(automations): agent co-builder -- describe an automation, get a reviewable draft
+- 2026-09-28  fix(automation-plan): downloads shown as downloads; build record for the visual builder
+- 2026-09-28  fix(automations-ui): Save keeps node positions; add form as overlay; Describe-it closes
+- 2026-09-29  fix(dashboard): paused heartbeat no longer shows a negative next run; roomier New-file box
+- 2026-09-29  fix(automations): journey fixes P1-P3 -- one draft one Save, templates, placeholders, draft review
+- 2026-09-29  feat(automations): rendered prompts in preview; one-pane layout on narrow screens
+- 2026-09-29  feat(automations): n8n-style wave 1 -- live run view, node details, resolve/references API
+- 2026-09-29  feat(automations-ui): n8n-style wave 2 -- "resolves to" under settings, reference lines
+- 2026-09-29  feat(automations): n8n-style wave 3 -- working nodes, run tools, pinned preview output
+- 2026-09-29  fix(automations): browser-pass fixes -- Stop settles the run, trigger delete removes nothing
+- 2026-09-29  fix(automations-ui): Save never pushed off the toolbar; fresh preview form; no Node warnings
+- 2026-09-29  fix(automations-ui): toolbar Add node wires itself; canvas keeps its room at 1024-1440px
+- 2026-09-29  feat(automations-ui): inspector is a drawer at every width; list collapses below 1600
+- 2026-09-29  docs(plan): n8n parity round 1 -- retry, HTTP node, rich notes (spec + task checklist)
+- 2026-09-29  feat(automations-ui): rich sticky notes -- markdown, colour, width (n8n parity T3)
+- 2026-09-29  feat(automation): per-node retry on failure, refused where a repeat is unsafe (n8n parity T1)
+- 2026-09-29  feat(automations-ui): retry controls on the canvas (n8n parity T1-UI)
+- 2026-09-29  feat(automation): HTTP Request node with per-host permissions (n8n parity T2)
+- 2026-09-29  docs: close n8n parity round 1 -- DOX pass, decisions record, checklist ticked
+- 2026-09-29  docs(plan): memory robustness -- chat-start deadlines, memory worker, single writer
+- 2026-09-29  fix(chat): a chat start can never hang on memory (memory robustness A)
+- 2026-09-29  docs(plan): memory host is a child process -- B0 spike results and instruments
+- 2026-09-29  docs(plan): C names the memory host process
+- 2026-09-29  feat(memory): reader/writer modes, writer lease, one mutation queue with conflict retry (memory robustness C1)
+- 2026-09-29  feat(memory): the memory index runs in its own child process (memory robustness B)
+- 2026-09-29  feat(memory): one index writer per data root (memory robustness C2)
+- 2026-09-30  docs: automations moved to n8n on Oracle -- resume point
+- 2026-09-30  fix(memory): the memory store lives beside MEMORY/, not inside it
+- 2026-10-01  fix(test): supervisor exit test looks for the memory store where it now lives
+- 2026-10-01  feat(chat): main chats run in parallel; deleting a chat is robust
+- 2026-10-01  feat(voice): Hey Jarvis resilience -- the beep now means the server is listening
+- 2026-10-01  docs(voice): Hey Jarvis resilience is built and live; record the restart
+- 2026-10-01  fix(workspace-chat): the Changes panel never blocks the server; stall watchdog names blockers
+- 2026-10-01  fix(workspace-chat): Telegram works from workspace chats; notify fails loudly
+- 2026-10-01  feat(chat): open chat tabs follow you across browsers; Active group in the navigator
+- 2026-10-01  feat(chat): tab strip and navigator follow each other
+- 2026-10-01  feat(files): one file system -- one type rule, one content contract, one viewer
+- 2026-10-01  feat(chat): Ctrl+K reaches every chat; one chat matcher; chat age is the last message
+- 2026-10-02  fix(whatsapp): sync recent history -- syncFullHistory:false alone discarded all of it
+- 2026-10-02  feat(whatsapp): self-chat mode and voice notes
+- 2026-10-02  docs(whatsapp): name the owner-whatsapp skill as a caller of the one send door
+- 2026-10-02  feat(telegram): opt-in ask with Approve/Deny buttons; chat Skill Extract made real and on
+- 2026-10-02  fix(automation): gmail-drafts-list is a read; add it to the preview allowlist
+- 2026-10-02  fix(automation): home the 15 google-all commands added 2026-10-02
+- 2026-10-02  fix(whatsapp): label voice notes as auto-transcribed
+- 2026-10-02  fix(agents): default bash timeout and a tool watchdog that cannot be pushed out
+- 2026-10-02  docs(plan): WhatsApp attachments spec and plan, both directions
+- 2026-10-02  docs(plan): drop reference to deleted probe
+- 2026-10-02  feat(whatsapp): attachments in both directions
+- 2026-10-02  docs(decisions): email commitments n8n workflows live
+- 2026-10-02  docs(dox): WhatsApp attachments in the routes, supervisor and files contracts
+- 2026-10-02  docs(plans): record email-commitments phase 2 leftovers (Telegram reject, auto-close)
+- 2026-10-02  docs(decisions): awaited-reply now reads open commitments; active
+- 2026-10-02  docs(dox): NOT_NODES home for google-all writes; root n8n todo notes today's activations
+- 2026-10-04  fix(chat): solid panel surface in every mode, desktop and mobile
+- 2026-10-04  fix(chat): agent view messages shrink to their column
+- 2026-10-04  docs(dox): chat panel is solid everywhere; message column needs min-w-0
+- 2026-10-06  feat(chat): delete confirms in place; bulk select-and-delete in the navigator
+- 2026-10-07  feat(voice): read replies aloud while they are written (Butler TTS practices)
+- 2026-10-07  feat(chat): the reply being written renders as markdown with a typing caret
+- 2026-10-07  fix(tts): watchdog stops charging server stalls to the worker; retry waits for the replacement
+- 2026-10-07  feat(chat): Speak replies and Auto-read replies switches in the header kebab
+- 2026-10-07  feat(health): stalls in native code name their caller; GC and slow requests reach the health log
+- 2026-10-07  perf(stream): one shared hub source per topic; TASKS watchers skip _output
+- 2026-10-07  perf(ledger): one read model over events.jsonl instead of a full re-read per poll
+- 2026-10-07  perf(ledger): memoize events() answers per query until a row arrives
+- 2026-10-07  perf(tasks): shared task catalog and async scans; activities walk is async
+- 2026-10-07  perf(ralph): list loops without blocking; grouped topic stops watching .git and logs
+- 2026-10-07  perf(chat): sidebar rows read workspace chats async, one stat per unchanged chat
+- 2026-10-07  perf(councils): list councils without blocking; topic ignores the run log and events
+- 2026-10-08  feat(chat, live-assist): show_ui -- the agent can show tables, charts and figures (OpenUI)
+- 2026-10-08  docs(agents): OPENUI_TELEMETRY_DISABLED is now set at the Windows user level
+- 2026-10-08  docs(genui): telemetry is off by default on this machine; drop the per-install wording
+- 2026-10-08  feat(voice, server): server cuts live speech; six stall sources off the main thread
+- 2026-10-08  feat(voice): live speech never waits for cue renders; lazy agent cues; mic re-acquire
+- 2026-10-08  fix(voice): no more turn limbo -- the wake word works in every state; liveness ends a turn
+- 2026-10-09  test, perf: both suites green; ratchet against new sync I/O on the server
+- 2026-10-09  fix(voice): keep kokoro and STT off the E-cores; speak Claude notes at each tool
+- 2026-10-09  feat(tts): trim kokoro's baked edge silence on the live stream path
+- 2026-10-09  fix(voice): a dictation no longer pastes twice into the dashboard
+- 2026-10-09  perf(voice): wake-word inference in a Web Worker; the VAD stays realtime
+- 2026-10-09  feat(chat): a terminal per project from the navigator's + menu
+- 2026-10-09  fix(chat): opening a navigator terminal row no longer starts a stray shell
+- 2026-10-09  fix(chat): navigator menus flip above when low; pane strip keeps the name
+- 2026-10-09  feat(chat): live terminals are open -- listed in the Active group
+- 2026-10-11  docs(plans): window-only Tauri desktop shell for the dashboard (option B)
+- 2026-10-11  docs(plans): desktop shell gets a guarded Start dashboard button (owner decision)
+- 2026-10-11  feat(desktop): ExSecAI desktop app -- a window-only Tauri shell
+- 2026-10-12  feat(chat): "Discard this chat and start new" in the New-chat menu
+- 2026-10-12  fix(subagents): chat subagents failed every tool -- unbound ledger writers
+- 2026-10-12  feat(places): nearby_places asks Google Maps via Chrome first, OSM as fallback
+- 2026-10-14  feat(terminals): many terminals per project, server-owned and persistent, with live status
+- 2026-10-14  docs(terminals): DOX pass for project terminals; repair terminal voice smoke
+- 2026-10-14  feat(workspace): file explorer, Changes, editor and Ctrl+P on the Terminal surface too
+- 2026-10-14  feat(workspace): page-level showTerminal(id) for the tree and history pane
+- 2026-10-14  feat(terminals): Open terminal here, and drop a tree path into a shell
+- 2026-10-14  feat(terminals): close, rename and color terminals from both left panes
+- 2026-10-14  refactor(terminals): one definition of terminal actions; DOX pass for explorer + rows
+- 2026-10-14  feat(terminals): one-click layout presets -- view 1, 2 or 4 terminals at once
+- 2026-10-15  feat(chat): one top tab per terminal, across projects -- jump between terminals like chats
+- 2026-10-15  fix(workspace-agent): bind every socket to one chat -- prompts no longer land in another agent
+- 2026-10-15  fix(chat): a General-chat prompt reaches exactly the chat on screen
+- 2026-10-15  feat(voice): roster aliases and derived "switch to" phrases
+- 2026-10-15  feat(dashboard): an out-of-date tab says so -- the `build` stream topic
+- 2026-10-16  feat(quick): shortcuts without a cap -- groups, reorder, 10 keys, pages, links, Ctrl+K
+- 2026-10-16  fix(chat, voice): five defects found by a verify pass over the 10-15 commits
+- 2026-10-16  feat(voice): desk dictation -- hold a key anywhere in Windows, release, pasted
+- 2026-10-16  feat(terminals): shells survive dashboard restarts -- terminal host + proper restore
+- 2026-10-16  Merge branch 'master' into feat/desk-dictation
+- 2026-10-16  feat(whatsapp): allow_unknown -- a deliberate send to a plain number with no contact row
+- 2026-10-16  docs(models): the hub roster falls back to its last-known-good cache
+- 2026-10-16  chore: remove Serena -- .mcp.json, .serena/ memories, and its mentions in the DOX rail
+- 2026-10-16  docs(memory): catch-all MEMORY/TODO.md in the data root, manager todo format
+- 2026-10-16  fix(chat): the manager owns the Pi session's event stream -- a rewind no longer leaves the chat deaf
+- 2026-10-16  feat(desk): terminal shortcuts -- a chord anywhere in Windows opens a terminal in a project
+- 2026-10-17  feat(whatsapp): leave exsecai-ralph-icm gate replies to its runner
+- 2026-10-17  feat(palette): saved prompts in Ctrl+K, variables asked inside the palette
+- 2026-10-17  fix(chat): a missing model fails loudly; workspace chats read the data root's default
+- 2026-10-17  refactor(models): one model cascade for every pi surface
+- 2026-10-17  fix(subagents): one model rule and explicit working folders
+- 2026-10-18  fix(models): overrides are cascade tiers; pi retries are not failures
+- 2026-10-18  fix(pi): overflow recovery and Stop are not failures; parent model reaches subagents
+- 2026-10-18  feat(prompts): Run goes to the current chat, General, or a new chat
+- 2026-10-18  feat(themes): 24 new dark themes; picker swatches show each theme's real palette
+- 2026-10-18  Merge branch 'feat/dark-themes': 24 new dark themes
+- 2026-10-18  fix(chat): the General tab names its chat -- no server-chosen landing, no session_reset
+- 2026-10-18  feat(nav): running agents are lit in the Active group -- a card, live rows first
+- 2026-10-18  feat(chat): the agent can start a fresh chat, rewind or fork its own conversation
+- 2026-10-18  fix(chat_control): review fixes, simplifications and UX
+- 2026-10-18  docs(chat_control): DOX pass -- movedFrom note in hooks, shared postDashboard helper in supervisor
+- 2026-10-18  feat(automations): Tidy prototype -- ELK layout with direction, wrap and spacing
+- 2026-10-18  chore: commit the working tree as of 2026-10-18 (owner's request)
+- 2026-10-18  feat(workflows): the /workflows editor gets the shared Tidy; phases are boxes
+- 2026-10-18  fix(chat_control): tell the model to CALL the tool, then reply
+- 2026-10-18  fix(chat): Stop really stops, on every harness, on both chat surfaces
+- 2026-10-18  feat(chat): Stop phase 2 -- claude stops by stdin interrupt, kill is the fallback
+- 2026-10-18  docs(chat): DOX pass for Stop -- socket abort contract; never re-throw a failed escalation
+- 2026-10-19  fix(chat): a prompt sent from one device shows on every device on that chat
+- 2026-10-19  fix(chat): a rewind that ends after a chat switch no longer strands the tab
+- 2026-10-19  docs(chat): DOX pass for the rewind desync fix -- refusal self-heal and rewind reply scope
+- 2026-10-19  feat(voice): every microphone silences every speaking surface; desk dictation pushes its status
+- 2026-10-19  feat(header): Rec gets its own key beside Phoenix in one cassette-deck housing
+- 2026-10-19  docs: captures 60-minute offline spec; design system master document and approved mock
+- 2026-10-19  feat(header): P0 of the design system -- the phone header stops overlapping
+- 2026-10-19  feat(design): P1 -- semantic colour utilities, pointer variants, type steps, named layers
+- 2026-10-19  fix(design): typecheck design-tokens.test.ts under the node tsconfig
+- 2026-10-19  feat(design): P2 -- Icon, Button, IconButton, Field, ListRow primitives and the /design gallery
+- 2026-10-19  fix(themes): every theme's text ramp reaches 4.5:1 on the page and the pane
+- 2026-10-19  feat(design): P3 touch type steps -- 14px body, nothing at 10px, on a touch screen
+- 2026-10-19  test(design): touch-target-gate.mjs -- page-wide phone instrument for the P3 migration
+- 2026-10-19  feat(design): P3 /agents -- one action per card, the rest in a 44px overflow
+- 2026-10-19  fix(shell): the last row of every page clears the chat button on a phone (Rule A2)
+- 2026-10-19  feat(design): P3 /tasks -- rows open the task, actions in one overflow, 44px on touch
+- 2026-10-19  feat(design): P3 /prompts -- title, star, Run and one overflow per card, 44px on touch
+- 2026-10-19  docs(design): DOX pass for the P3 /agents, /tasks and /prompts migrations
+- 2026-10-19  refactor(design): one OverflowMenu for every '...' menu; FavoriteStar on IconButton
+- 2026-10-19  feat(design): P3 /settings -- every control named, 44px on touch, 16px inputs
+- 2026-10-19  feat(design): P3 shared controls -- ModelPicker, ClaudeCodeModelInput, MemorySyncSection at 44px on touch
+- 2026-10-19  feat(design): P3 /schedule -- toolbar, modals, list rows and popover fit a phone
+- 2026-10-19  fix(design): full-suite fallout -- touch type block moves to the end of index.css; Settings test timeout
+- 2026-10-19  docs(design): P3 status -- five pages done on the live dist, the rest measured
+- 2026-10-19  feat(design): P3 /skills -- the name is the action, the rest in an overflow, 44px on touch
+- 2026-10-19  feat(design): P3 Home -- service rows with one action and an overflow, nothing hover-only
+- 2026-10-19  fix(design): MarkdownEditor toolbar 44px hit areas on touch; agent editor drops #1a1a1a
+- 2026-10-19  feat(design): P3 /workspaces and /projects -- nothing hover-only, one action list per page
+- 2026-10-19  feat(design): P3 /youtube, /files, /memory, /analytics -- 44px on touch, nothing hover-only
+- 2026-10-19  docs(design): P3 second round -- all 13 measured routes at zero; hover-only rule generalised to right-click
+- 2026-10-19  feat(design): schedule picker and RRule editor at 44px and 16px on touch, grammar pinned
+- 2026-10-19  fix(design): file actions reachable on touch -- one action list for right-click and the row '...'
+- 2026-10-19  docs(design): P3 closed -- 15 routes at zero on the live dist with every --max at 0
+- 2026-10-20  feat(design): P4 -- npm run gate:phone, both phone gates with every limit at 0
+- 2026-10-20  feat(design): P4 style ratchet -- legacy style forms may fall, never rise
+- 2026-10-20  fix(design): the pre-commit style ratchet judges only the files being committed
+- 2026-10-20  feat(design): P5 expert page and Captures -- 44px on touch, every colour a semantic utility
+- 2026-10-20  feat(design): P5 task detail and New Task -- 44px on touch, one header row, nothing hover-only
+- 2026-10-20  fix(task-detail): the quick-insert hints name Ctrl/Cmd+I, the key the page listens for
+- 2026-10-20  feat(design): P5 Live Assist and Voice Diagnostics -- 44px on touch, invisible pills and dialogs fixed
+- 2026-10-20  refactor(design): one MENU_ROW -- exported from OverflowMenu, four copies removed
+- 2026-10-20  feat(design): P5 Ralph loops and Councils -- 44px on touch, one loop action set, files on touch
+- 2026-10-20  feat(design): P5 workspace detail -- header reachable on a phone, menus open, area-owned controls 44px
+- 2026-10-20  feat(design): P5 the shared chat UI on touch -- message actions always reachable, 16px composer
+- 2026-10-20  feat(design): P5 shared leftovers -- Button pressed, Runs-on buttons, terminals, file rail, capture picker
+- 2026-10-20  feat(design): P5 workflows and automations editors -- node toolbars on touch, 44px canvas controls
+- 2026-10-20  feat(design): P5 closed -- gate:phone covers 23 routes and the chat panel, passes on the live dist
+- 2026-10-20  docs: DOX pass and handoff -- offline recording and the design-system backlog
+- 2026-10-20  docs(captures): offline HTTP contract; D2 answered -- 75-minute window, fixed
+- 2026-10-20  feat(captures): TEMPORARY Phase 0 diagnostic readout at /captures?diag=1
+- 2026-10-20  feat(design): --scrim token per theme mode; all 47 dialog backdrops use bg-scrim
+- 2026-10-20  feat(captures): server -- silent is not dead (stalled, 75-min window), device-clock placement, late roll, supersede
+- 2026-10-20  feat(design): shared touch fixes -- IconButton aria-pressed, ui/TouchCheckbox, 44px editor checkboxes, terminal close, VoiceInput size
+- 2026-10-20  feat(design): chat navigator and surface header off legacy styles (211 of 213)
+- 2026-10-20  feat(design): council area off legacy styles (158 -> 3)
+- 2026-10-20  feat(design): memory graph area off legacy styles
+- 2026-10-20  feat(design): automation panels off legacy styles (359 -> 3)
+- 2026-10-20  feat(design): automation canvas off legacy styles (210 -> 6)
+- 2026-10-20  feat(design): last native checkboxes to TouchCheckbox; touch-compact-sm retired
+- 2026-10-20  feat(design): voice settings panel passes on a phone; gate:phone now opens it
+- 2026-10-20  feat(design): files area, app shell, palettes off legacy styles (416 -> 3)
+- 2026-10-20  fix(design): /ide on a phone -- chat button no longer covers the last file row and the terminal count
+- 2026-10-20  feat(design): logs, prompt editor, model picker, analytics, agent activity, ambient off legacy styles (291 -> 35)
+- 2026-10-20  feat(design): --on-err ink, z-raised/z-popover layers, portaled New-automation dialog, themed canvas controls
+- 2026-10-20  docs: 2026-10-20 decision record and handoff state -- offline server live, design round 2
+- 2026-10-20  feat(chat_control): workspace agent chats can new-chat, rewind and fork themselves
+- 2026-10-20  feat(location): heartbeat saves the phone's latest position for scheduled prompts
+- 2026-10-20  feat(chat-nav): group the Active section by project, running projects first
+- 2026-10-20  fix(chat-nav): navigator rows keep desktop density on touch (owner ruling)
+- 2026-10-20  fix(chat): a prompt runs in the chat it names, not the chat the tab shows on arrival
+- 2026-10-20  fix(chat-nav): project and Active headers keep desktop density on touch (owner, option A)
+- 2026-10-20  fix(chat): unread dots light again -- a chat is read only while a person watches it
+- 2026-10-21  feat(scheduler): Gate field wakes a task only when a script finds something new
+- 2026-10-21  feat(voice): EarPods middle button drives dictation on the desk and in the browser
+- 2026-10-21  Merge branch 'master' into feat/headset-button
+- 2026-10-21  feat(desk): desk chat -- hold Ctrl+Numpad * anywhere to talk to an agent
+- 2026-10-21  Merge branch 'feature/desk-chat-v2': desk chat (Ctrl+Numpad * talks to an agent)
+- 2026-10-21  feat(chat-nav): a "+" on each Active project starts a chat or terminal there
+- 2026-10-21  docs(plans): General Manager agent + harness/model choice in chat_control
+- 2026-10-21  feat(core): one source for the Active group's recent window (A1)
+- 2026-10-21  feat(chat): single harness list, chat-kind adapters, harness/model in chat_control (B1-B3)
+- 2026-10-21  feat(fleet): fleet view, /api/fleet routes, fleet capability; per-chat Pi model (A2-A4)
+- 2026-10-21  feat(gm): General Manager role, fleet update notes, Ask manager button (A5-A6)
+- 2026-10-21  fix(gm): one active GM, fork keeps role, no note-before-owner race, quiet default retune
+- 2026-10-21  refactor(gm): one needs-you rule, shared id/title/path helpers
+- 2026-10-21  feat(voice): settings panel is seven task groups behind a rail, with search
+- 2026-10-21  fix(voice): default end-of-turn cap 6000 -> 8000, so a fresh config reads as Balanced
+- 2026-10-21  fix(chat): "More options" keeps its own slot, so a long chat title cannot hide it
+- 2026-10-21  fix(markdown): a link-only list item or paragraph is a 44px tap row on touch
+- 2026-10-22  feat(voice): sherpa-onnx typed wake phrases beside openWakeWord (default sherpa, "hey jarvis")
+- 2026-10-22  docs(voice): sherpa wake engine record names its commit and the restart
+- 2026-10-22  fix(files): explorer tree rows keep chat-navigator density on touch
+- 2026-10-22  fix(phone): header fits at 375 while recording; IDE project tabs 44px on touch
+- 2026-10-23  feat(chat): header New offers "Discard previous" with an Undo window
+- 2026-10-23  feat(voice): exsecai-wake-train skill -- train and score wake phrases on Kaggle
+- 2026-10-25  feat(chat): every background run reports into the General Manager chat
+- 2026-10-25  fix(voice): only the chat on screen speaks; the General Manager cues off screen
+- 2026-10-25  feat(voice): wake-train --fast scoring mode; all seven trained heads scored
+- 2026-10-25  docs(voice): wake-train skill carries the engine A/B harness; DOX notes the Claude junction
+- 2026-10-25  fix(chat): "+" new chat in General opens a fresh chat on the picked harness
+- 2026-10-25  feat(voice): rebindable wake words -- any installed wake word is general, bound or off
+- 2026-10-25  fix(net): the app is IPv4 only -- bind and dial 127.0.0.1, never "localhost"
+- 2026-10-25  docs(voice): record the live wake-word starter set and its backup
+- 2026-10-25  feat(voice): a bound wake word shows its chat the moment it fires
+- 2026-10-25  fix(desk): hold the microphone only while capturing -- a held RDP mic never recovers
+- 2026-10-25  docs(core): desk prerollMs default 0 decides whether the mic is held open
+- 2026-10-25  fix(voice): confirm only irreversible or outward-facing actions on voice turns
+- 2026-10-25  docs(voice): hey owner installed as trained and bound to Owner - ALL
+- 2026-10-25  fix(agent-chat): every socket on a workspace-agent chat shows each prompt and goes busy
+- 2026-10-25  docs(decisions): agent-chat echo fix rebuilt and gated
+- 2026-10-25  fix(home): Upcoming Schedule countdowns stay visible on a phone
+- 2026-10-25  fix(chat): a failed save no longer leaves the chat "running" forever
+- 2026-10-26  feat(triggers): email triggers ask the google-all local store before Gmail
+- 2026-10-26  docs(triggers): store-gated email trigger verified live on professor@example.org
+- 2026-10-27  docs(design): calm redesign brief, app map and Claude Design output
+- 2026-10-27  feat(ui): calm palette, flat surfaces, chat panel without the floating button
+- 2026-10-27  feat(ui): calm shell -- sidebar, status island, phone tab bar, /more
+- 2026-10-27  feat(ui): Home becomes the calm bench; sentence-case overlays
+- 2026-10-27  feat(ui): calm Memory, Captures, Live Assist, YouTube, Voice diagnostics
+- 2026-10-27  feat(ui): calm Workspaces, mission control, IDE, Files, terminals
+- 2026-10-27  feat(ui): flow StatusWord -- the build area's one status vocabulary
+- 2026-10-27  feat(ui): calm chat surfaces
+- 2026-10-27  feat(ui): calm Tasks, New task, Task detail, Projects, Schedule
+- 2026-10-27  feat(ui): calm Settings -- section nav, search, phone list
+- 2026-10-27  feat(ui): calm Automations, Workflows, Ralph loops, Councils
+- 2026-10-27  feat(ui): calm Agents, Expert, Skills (+ Marketplace), Prompts, Analytics
+- 2026-10-27  fix(ui): phone chat stops above the tab bar; neutral pressed toggles; gates
+- 2026-10-27  docs: DOX pass and decision record for the calm redesign
+- 2026-10-27  docs(plans): handoff for the critical UI/UX test of the calm redesign
+- 2026-10-27  docs(plans): calm redesign UI/UX test findings -- P0 5, P1 44, P2 111, P3 102
+- 2026-10-27  fix(client): memory and task editors never save a stale or empty copy
+- 2026-10-27  fix(client): anchor the 'logs' ignore rule so src/components/logs is not gitignored
+- 2026-10-27  fix(ui): tasks list, detail and new task -- calm test findings
+- 2026-10-27  fix(ui): Home tells the truth when the server is down or slow
+- 2026-10-27  fix(ui): shared primitives -- sheets fit the screen, menus stay on it, opaque chrome
+- 2026-10-27  fix(ui): chat surfaces -- calm test findings
+- 2026-10-27  fix(ui): Ralph loops and Workflows -- calm test findings
+- 2026-10-27  fix(ui): agents, skills, prompts, analytics -- calm test findings
+- 2026-10-27  fix(ui): projects and schedule -- calm test findings
+- 2026-10-27  fix(ui): workspaces, review, IDE, files, terminals -- calm test findings
+- 2026-10-27  fix(threads): a merge never commits tool-private files; a thread ends on agent_end
+- 2026-10-27  fix(registry): ClawHub skills with a shared slug preview and install by owner
+- 2026-10-27  fix(analytics): daily costs read the event time; chat turns are not task runs
+- 2026-10-27  fix(memory-graph): sampled betweenness; memory errors answer 503 with a reason
+- 2026-10-27  perf(ralph): one loop listing in flight, one file operation per path
+- 2026-10-27  feat(threads): GET /api/threads lists threads across workspaces by status
+- 2026-10-27  fix(threads): a merge never commits tool-private files; a thread ends on agent_end
+- 2026-10-27  fix(registry): ClawHub skills with a shared slug preview and install by owner
+- 2026-10-27  fix(analytics): daily costs read the event time; chat turns are not task runs
+- 2026-10-27  fix(memory-graph): sampled betweenness; memory errors answer 503 with a reason
+- 2026-10-27  perf(ralph): one loop listing in flight, one file operation per path
+- 2026-10-27  feat(threads): GET /api/threads lists threads across workspaces by status
+- 2026-10-27  fix(ui): automations graph and councils -- calm test findings
+- 2026-10-27  fix(ui): app shell -- calm test findings, data router
+- 2026-10-27  fix(ui): settings and voice -- calm test findings
+- 2026-10-27  fix(ui): memory, captures, live assist, youtube -- calm test findings
+- 2026-10-27  fix(server): live-assist card content, search scores, agent-role tag, comment side, weekday labels
+- 2026-10-27  fix(server): live-assist card content, search scores, agent-role tag, comment side, weekday labels
+- 2026-10-27  fix(ui): wave-2 follow-ups -- infrastructure, wiring, layout, chat
+- 2026-10-27  fix(workspace-agent): untitled agent chats report a preview, one title rule
+- 2026-10-27  fix(workspace-agent): untitled agent chats report a preview, one title rule
+- 2026-10-27  fix(ui): review comments carry their side; agent chat previews; label drift test
+- 2026-10-27  fix(ui): phone gate -- week strip days 44px, no phantom device buttons
+- 2026-10-27  docs: DOX pass for the calm fix run; calm house rules become binding
+- 2026-10-27  docs: DOX pass for the server and data-loss fixes from the calm test
+- 2026-10-27  docs(plans): hand-off for the calm redesign fix run
+- 2026-10-27  docs(design): owner review -- round-1 sidebar/chat mocks, decisions D8-D13, revision plan
+- 2026-10-27  docs: TODO -- owner reviewed the calm branch; revision round planned before the merge
+- 2026-10-27  docs(plans): hand-off for the sidebar + chat revision, mock round 2
+- 2026-10-27  docs(design): mock round 2 -- icon-grid sidebar, Settings > Sidebar, new rail and divider
+- 2026-10-27  feat(settings): sidebar_layout key with a shape validator
+- 2026-10-27  feat(settings): sidebar_layout key with a shape validator
+- 2026-10-27  feat(sidebar): layout model and hook for the icon-grid sidebar
+- 2026-10-27  feat(settings): Settings > Sidebar -- menu, grid and hidden pages, applied with Undo
+- 2026-10-27  feat(sidebar): icon-grid sidebar, Pages/Workspaces panes and divider, 48px rail with flyouts
+- 2026-10-27  feat(chat): desktop chat pill and the approved chat-window set (D10, D11)
+- 2026-10-27  docs: DOX pass for the sidebar and chat revision build
+- 2026-10-27  Merge branch 'calm-redesign': the calm redesign, its fix run, and the sidebar + chat revision
+- 2026-10-27  docs: TODO -- calm merged, dist rebuilt, server restart pending
+- 2026-10-27  docs: TODO -- live dashboard restarted onto the calm merge
+- 2026-10-27  docs: TODO -- calm worktree removed after the merge
+- 2026-10-27  docs(plan): replies speak only where you asked, with a per-device switch (approved C + A)
+- 2026-10-27  feat(voice): per-device speech.autoplay on the device registry; desk speaks its own turns
+- 2026-10-27  feat(voice): a reply speaks only on the tab that asked, with a per-device switch
+- 2026-10-27  feat(ui): location state is an icon, not a sentence
+- 2026-10-27  feat(ui): the microphone is an icon, with no words and no bubbles
+- 2026-10-28  fix(markdown): bare links stay visible; caret and selection follow the theme
+- 2026-10-28  fix(markdown): keep a URL that is a link's own text; drop a dead selector
+- 2026-10-28  feat(markdown): formatting toolbar, ==highlight== and GitHub callouts in the prose editor
+- 2026-10-28  memory: move project lessons out of the global CLAUDE.md
+- 2026-10-28  feat(home): Home is "Today" -- the owner's day; agent sections move to /bench
+- 2026-10-28  feat(chat): rewind in place with undo; Branch is its own button
+- 2026-10-28  fix(chat): open chats grouped by project on a phone; one-tap All chats; long desktop titles truncate
+- 2026-10-28  feat(chat): panel up to 2/3 with snap points; Chats beside a docked chat
+- 2026-10-28  feat(chat): Open chats grouped by project on desktop; Running elsewhere
+- 2026-10-28  fix(chat): panel edge resizable by a finger on an iPad
+- 2026-10-28  docs(decisions): iPad panel edge -- dist rebuilt, phone gate result
+- 2026-10-29  feat(chat): voice reaches the chat you use, misfire guard + Undo, full-text chat search
+- 2026-10-29  feat(voice): header chip says where an unaddressed spoken turn will go
+- 2026-10-29  feat(chat): one harness rule -- convert an empty chat, continue a used one
+- 2026-10-29  feat(chat): identity line, resolved default model, palette new-chat actions
+- 2026-10-29  feat(chat): one prompt queue per chat with a Queued chip; header identity stacked
+- 2026-10-29  docs: decision record and TODO for the chat UX work (B, C, A, E, F, I, K, L)
+- 2026-10-29  feat(prompts): Copy on every prompt row; success only after the clipboard took it
+- 2026-10-29  docs(decisions): Copy-on-row -- phone gate result, dist rebuilt from clean worktree
+- 2026-10-29  feat(phone): More remembers its page; page tabs always close the chat
+- 2026-10-29  docs: phone tab bar record -- gate, WebKit journey, dist rebuilt
+- 2026-10-29  feat(chat-nav): Active group as a quiet rail; the chat on screen is a raised key
+- 2026-10-29  docs(decisions): Active group quiet rail -- gate result, dist installed
+- 2026-10-29  fix(shell): app header spans the docked chat panel
+- 2026-10-29  docs(decisions): header spans the docked chat panel -- gate result, dist installed
+- 2026-10-29  feat(chat): a new chat suggests three of your saved prompts
+- 2026-10-29  docs(decisions): saved-prompt suggestions -- gate result, dist installed
+- 2026-10-29  feat(chat): a random Bible verse under a new chat's prompt suggestions
+- 2026-10-29  fix(chat): square hit layer on the Another-verse button and the prompt chips
+- 2026-10-29  docs(decisions): Bible verse in new chats -- gates, the touch fix, install by copy
+- 2026-10-29  fix(chat): TTS stop is one tap and no longer flickers back to Read aloud
+- 2026-10-29  docs(decisions): TTS stop one tap -- gate result, dist installed
+- 2026-10-29  feat(chat): live dictation words show inside the chat input
+- 2026-10-29  docs(decisions): live dictation preview -- gate result, dist installed
+- 2026-10-29  chore: ignore client dist.prev-* rollback copies
+- 2026-10-29  feat(voice): live dictation words for Jarvis and desk dictation
+- 2026-10-29  docs(decisions): live preview everywhere -- gate result, dist installed
+- 2026-10-29  refactor(desk): one stopPreview for the three ways a live preview ends early
+- 2026-10-29  fix(voice): a spoken preview sits where its final lands; visible tabs update at once
+- 2026-10-29  docs(decisions): verifier fixes -- gate result, dist installed
+- 2026-10-30  feat(voice): pocket TTS (Rust) as the default server speech engine; kokoro kept
+- 2026-10-30  chore: commit pending owner work -- local-sites folder sync, smart-crawler, markdown commands, design briefs
+- 2026-10-30  fix(voice): pocket starts offline -- installer caches every weight; one Play/Stop key in the chat header
+- 2026-10-30  fix(voice): hand each pocket server its weight cache (HF_HUB_CACHE), not HOME
+- 2026-10-30  fix(voice): pocket speaks whole sentences; kokoro keeps its short-first cut
+- 2026-10-30  feat(chat): split view -- two chats side by side in full screen
+- 2026-10-30  canvas slice 1: bezier edges with arrowheads, item count on every fired edge
+- 2026-10-30  canvas slice 2: flows open left to right; one bottom-left control rail
+- 2026-10-30  canvas slice 3: n8n node tile -- square, label below, run ring, "+" box on a stem
+- 2026-10-30  canvas slice 4: edge hover "+" and trash, insert a node between
+- 2026-10-30  canvas slice 5: node creator panel and Tab
+- 2026-10-30  canvas slice 6: node view is a full-window modal, Table for one record, click only selects
+- 2026-10-30  canvas slice 7: undo/redo over the draft and moves, node "..." menu
+- 2026-10-30  canvas slice 8: one backdrop (dots + minimap) for both canvases
+- 2026-10-30  canvas fix round 1: Tab leaves the canvas, Ctrl+Z only on the canvas, Tidy clears moves, focus traps
+- 2026-10-30  canvas fix round 2: saved-layout direction, placement along the flow, insert room, 16px labels, dead rail code
+- 2026-10-30  icm canvas phase 3: read-only ICM flows and runs on the flow canvas
+- 2026-10-30  icm canvas phase 4: edit ICM flows from /flows through icm.py edit and write-section
+- 2026-10-30  icm canvas finish: drag-to-reorder, Add step via the node creator, re-lay after edits, invalid-flow banner, directive lines
+- 2026-10-30  icm canvas review fixes: editor keeps its opening sha, per-file write chain, stdin error, --name=value argv, tree kill on timeout, narrower reads, shared flag for library pieces, one 409/422 mapping, docs
+- 2026-10-30  docs(flow canvas): binding vision, decisions C1-C10 and user stories; components/flow AGENTS.md
+- 2026-10-30  icm customize: run view writes PROJECT.md only, kit writes need shared: true, Refresh checklist
+- 2026-10-30  docs(flow canvas): approved customize plan moves into the repo; VISION links it
+- 2026-10-30  memory(flow canvas): session timeline, owner decisions, lessons from managing the workers
+- 2026-10-30  chat split: the General header names its own pane, not the focused chat in the other one
+- 2026-10-30  feat(cli): exsecai command over the capability registry
+- 2026-10-30  test(layers): enforce the layer rule as a pre-commit ratchet
+- 2026-10-30  feat(cli): command standard -- --help prints usage on stdout, exits 0, touches nothing
+- 2026-10-30  refactor(supervisor): lift runTask's factory pre-steps and prompt; one wording with chat
+- 2026-10-30  fix(supervisor): keep decompose bookkeeping inside its try, as before the split
+- 2026-10-30  chat split: any chat in either pane, General included; a pick lands in the focused pane
+- 2026-10-30  feat(icm): routes for new-flow, copy-step and promote-section; US-9..US-11 in VISION
+- 2026-10-30  feat(flows): create and duplicate flows, reuse steps from other flows, canvas context menu (US-9..US-11)
+- 2026-10-30  fix(flows): select a new flow by its list entry; simplifier pass; verifier doc fixes
+- 2026-10-30  feat(flows): rename and delete a flow; the client keeps no copy of a skill rule (US-12)
+- 2026-11-01  feat(chat): both General split panes type; show_ui links and FileCard
+- 2026-11-01  docs(decisions): 2026-11-01 gate results and dist rebuild
+- 2026-11-02  feat(tasks): run a task or prompt inside a project (Workspace:/Access:)
+- 2026-11-02  docs(dox): root AGENTS.md names the Workspace:/Access: task fields
+- 2026-11-03  feat(gm): Hey Chief wake word + General Manager as router (P1-P5)
+- 2026-11-03  fix(gm): review fixes, simplifier pass, and a dead Ask manager button found by the walk
+- 2026-11-03  feat(gm): General Manager pinned on top and reachable from anywhere
+- 2026-11-03  fix(gm): a new chat started from the GM stays a GM
+- 2026-11-03  feat(gm): heartbeat spec + phase 1 -- a SILENT run leaves nothing in the GM chat
+- 2026-11-03  docs(gm): memories and DOX for Hey Chief live + heartbeat; wake-train kaggle six fix
+- 2026-11-03  fix(scheduler): one due rule; schedules validated on save; prompt save patches
+- 2026-11-04  docs(gm): spec + plan + handoff for GM hands (workspaces, terminals, everything)
+- 2026-11-04  feat(gm): workspace + terminal tools, terminal agent path, app map at boot
+- 2026-11-04  docs(gm): phase-5 audit of app features without a capability tool
+- 2026-11-04  fix(chat): read a chat's agent role at every session start, not from the capped seed
+- 2026-11-04  fix(chat): honour agent_role_max_chars for chat roles; write the Claude role file per launch
+- 2026-11-04  feat(fast): Fast mode is a short "user is in a hurry" rule; GM role rules from review
+- 2026-11-04  docs(dox): Fast mode contract in core/AGENTS.md; heartbeat prepare rule in the TODO rail
+- 2026-11-06  feat(whatsapp): delete/edit/react/delete-for-me routes on sent messages
+- 2026-11-06  docs(channels): mark WhatsApp --last targeting bugs fixed
+- 2026-11-06  feat(chat-nav): findability -- project colour bands, attention ladder, jump strip, quiet fold, fixed order; unread survives restart; auto-titles
+- 2026-11-06  docs(dox): chat-nav findability TODO -- committed, dist rebuilt, restart pending
+- 2026-11-06  feat(chat-nav): a terminal running a command reads like a running chat
+- 2026-11-07  feat(voice): pick an agent's chat by voice with "chat N"
+- 2026-11-07  fix(voice): chat N numbers newest first, any badge number, switch sticks
+- 2026-11-07  refactor(voice): simplify chat-number parse and near-miss refusal
+- 2026-11-07  fix(voice): homophones after "chat" no longer pick a wrong chat
+- 2026-11-08  npm test needs named files; add test:changed and test:all
+- 2026-11-08  fix(memory): chat auto-titler no longer kills the dashboard's memory host
+- 2026-11-08  fix(chat): header New offers "discard previous" in a line under the chat, not a toast
+- 2026-11-08  docs: record the 11-08 dist rebuild and what still needs a restart
+- 2026-11-08  fix(chat): the discard line stays for a General Manager's New
+- 2026-11-09  feat(gm): General Manager chats get their own navigator group; role routes every job
+- 2026-11-09  feat(gm): the General Manager is called "Chief" on screen
+- 2026-11-09  feat(chat): a terminal can be a pane in the split view, beside a chat
+- 2026-11-09  fix(chat): a notice about a chat is shown in the chat, never as a toast
+- 2026-11-09  Browser cleanup: remove the machine-wide chrome-headless-shell kill sweep
+- 2026-11-09  feat(chat): a chat address in a message is a link to that chat
+- 2026-11-09  feat(wake-train): band_limit job option and phrase_eval --lowpass for narrowband (RDP) capture
+- 2026-11-09  feat(local-sites): portal v2 -- newest first, search/sort/filter, hide, unregister, trash, thumbnails
+- 2026-11-09  docs(smart-crawler): go to the headed bridge first for Reddit, X and logged-in pages
+- 2026-11-09  chore(skills): bump owner-workflows to 6b8ea41 (isolation=worktree)
+- 2026-11-09  docs: cloud hub and lifeboat feasibility (11-06), DeepSeek harness and superagent plan (11-04)
+- 2026-11-09  feat(chat): fewer taps to switch chats -- header swipe, hold Chat, Alt+[ / Alt+]
+- 2026-11-09  fix(chat): in split view, a press on the pinned General side makes it the pick target
+- 2026-11-09  refactor(chat): simplify this session's chat code (code-simplifier pass)
+- 2026-11-09  feat(chat): two terminals side by side in the split view
+- 2026-11-09  feat(chat): Chief and General are separate destinations; General chats numbered
+- 2026-11-13  fix(memory): graphSearch no longer waits on the first graph rebuild; load whole graph
+- 2026-11-13  perf(memory): incremental graph rebuild writes only rows that changed
+- 2026-11-13  docs: slim root AGENTS.md/CLAUDE.md to owner-claudemd-v2 layout
+- 2026-11-13  fix(voice): EXSECAI_PYTHON names the Python interpreter; Smart Turn uses the resolver
+- 2026-11-13  docs(voice): record the EXSECAI_PYTHON fix and its go-live steps
+- 2026-11-13  feat(terminals): exact agent session ids from hooks; auto-resume after the host dies
+- 2026-11-14  fix(stt): name huggingface_hub when it is the missing import; list it in requirements
+- 2026-11-17  docs(agents): agents-as-individuals interview, roster research, owner decisions
+- 2026-11-17  docs(agents): close the agents-as-individuals interview (success measure, roles, rooms, skills)
+- 2026-11-17  docs(plans): agents-as-individuals build plan (34 steps, 9 phases)
+- 2026-11-17  docs(agents): Phase 0 build decisions (wake-ups, run output, memory writes, search scope, deadlines)
+- 2026-11-17  docs(agents): agent.md pack format, example fixture pack, doc-rail test
+- 2026-11-17  feat(agents): agent pack validator, agent-check CLI, one path module (step 6a)
+- 2026-11-17  feat(agents): harness and model per chat; many chats per agent; six drafted packs (step 6b)
+- 2026-11-17  feat(agents): agents are pack folders only; harness per chat; readers and writers switched (step 6c-1, 6c-2)
+- 2026-11-17  feat(agents): UI edits raw agent.md, shows findings; Expert page without dead bindings (step 6c-3)
+- 2026-11-17  feat(agents): migrate-agent-packs cutover script (step 6d)
+- 2026-11-17  chore(agents): archive the flat role files in the repo copy of AGENTS/ (step 6d)
+- 2026-11-17  docs(agents): agent packs are live; drop stale flat-role and agent-harness prose (step 6e)
+- 2026-11-17  docs(agents): record the step 6 cutover and plan progress
+- 2026-11-17  feat(agents): agent and project MEMORY.md reach every prompt (plan steps 7-8)
+- 2026-11-17  feat(agents): memory_write scopes self and project (plan step 9)
+- 2026-11-17  feat(agents): agent memory in the search index, scoped and private by absence (plan step 10)
+- 2026-11-17  feat(agents): Planning owner pack (plan step 11)
+- 2026-11-17  feat(agents): workspace owners, ownerError, generated owners block in routing.md (plan steps 13-14)
+- 2026-11-17  feat(agents): wake-ups -- generated arming tasks, run records, budget, deadline gate (plan steps 15-17)
+- 2026-11-17  fix(supervisor): every agent task failed with "agentMeta is not defined"
+- 2026-11-17  feat(agents): many chats per agent, stored in the pack; AGENTS group in the side panel (plan steps 19-20)
+- 2026-11-18  feat(agents): ASK: lines reach the agent's chat; "remember" instruction; Settings form (plan steps 18, 21, 22)
+- 2026-11-18  chore(agents): Designer and Researcher headings match the roster names
+- 2026-11-18  feat(agents): roster rollout -- Work, Household (private), Finance, Writer, Builder; life-goals.md retired (plan steps 27-29)
+- 2026-11-18  fix(agents): scheduled wake-ups never catch up
+- 2026-11-18  feat(agents): ratings, scorecard, memory keeper, watchdog and weekly-review system agents (plan steps 23, 24, 34)
+- 2026-11-18  feat(agents): rooms -- shared conversations for agent packs, @mention replies, deliberate mode (plan steps 30-32)
+- 2026-11-18  feat(agents): skill proposals approved by the owner; one role-block renderer everywhere (plan step 33)
+- 2026-11-18  docs(agents): record the completed plan (steps 1-34)
+- 2026-11-18  test(agents): Live Assist agent text goes through the shared role renderer
+- 2026-11-18  fix(gate): --chat-tab on phones opens the Chats sheet and taps the open-chat row
+- 2026-11-18  docs(agents): record the live verification of rooms, Chief one-liners, Live Assist and Ralph
+- 2026-11-18  fix(tests): classify google-all's new commands; keep the voice delivery fork blind to the chat view
+- 2026-11-18  docs(agents): record the test fixes, browser walk and data-root follow-ups
+- 2026-11-18  feat(agents): workspace page shows and changes the owner agent
+- 2026-11-18  docs(agents): record the owner's answers, Money's report and the on-screen owner check
+- 2026-11-18  docs(agents): record the second round of owner answers; no agent question pending
+- 2026-11-18  docs(agents): owner declares the plan complete; two items left open on purpose
+- 2026-11-18  fix(agents): refuse a dated entry whose text already starts with a date
+- 2026-11-18  fix(rooms): render a room's outcome as markdown, not raw text
+- 2026-11-18  feat(agents): pause and play an agent's wake-ups, per agent and all at once
+- 2026-11-18  fix(agents): four fragile spots found in verification
+- 2026-11-18  docs(agents): record the independent verification, fixes and the pause switch
+- 2026-11-18  fix(agents): run reports go through an on-disk outbox; broken packs keep their wake tasks
+- 2026-11-18  docs(agents): record the resolution of the four open verification items
+- 2026-11-18  feat(chat-nav): side panel scope tabs (Chats, Agents, Rooms, Workspaces) with filters
+- 2026-11-18  feat(chat-nav): ... menus for agents, rooms and workspaces, and the Edit persona drawer
+- 2026-11-18  feat(agents): Agents page as cards with kind and state filters
+- 2026-11-18  feat(nav): the menu actions that needed server work (phase 4)
+- 2026-11-18  feat(agents): room restore, one Needs-you rule, wake tasks never born runnable
+- 2026-11-18  docs(agents): keep the verification handoff prompt as a record
+- 2026-11-18  docs(interviews): learning-platform interview and its outcome (learnlab built)
+- 2026-11-19  feat(chat-nav): wake-ups button on agent bands, Edit/Set up wake-ups menu item
+- 2026-11-19  feat(voice): drive terminals by voice like chats
+- 2026-11-21  fix(captures): run workers on EXSECAI_PYTHON so a recording cannot crash boot
+- 2026-11-21  fix(memory): a dashboard freeze no longer fails a healthy memory call
+- 2026-11-21  fix(workspace-agent): a memory outage no longer loses the turn
+- 2026-11-22  test(workspace-agent): cap test waits for the queued turn to start
+- 2026-11-22  docs: close pass for memory deadlines, rooms and agent routes
+- 2026-11-25  docs(plans): context-window research and recommendations (2026-11-17)
+- 2026-11-25  docs(smart-crawler): Bing relevance gate, patchright min gap, headed bot-check notes
+- 2026-11-25  chore(skills): bump owner-workflows to b5d5508
+- 2026-11-25  perf(static): cache hashed assets for a year and serve build-time brotli/gzip
+- 2026-11-25  perf(client): load pdfjs-dist only when a PDF is attached
+- 2026-11-25  perf(client): drop the second onnxruntime-web copy from the entry chunk
+- 2026-11-25  perf(client): load xterm only when a terminal renders
+- 2026-11-25  perf(captures): list captures without blocking the event loop
+- 2026-11-25  perf(voice): serve the speech path's voice config from memory
+- 2026-11-25  perf(chat): read advanced settings once per owner turn, off the event loop
+- 2026-11-25  perf(triggers): reload triggers with an async scan, serialized
+- 2026-11-25  perf(chat): keep the prompt catalog in memory, refreshed on task changes
+- 2026-11-25  perf(chat): New chat reads the chat list async, and the socket keeps frame order
+- 2026-11-25  test(workspace-agent): wait, bounded, for the turn drained after a merge
+- 2026-11-25  docs: close pass for the speed work
+- 2026-11-25  perf(static): pre-compress the voice runtime and models at build time
+- 2026-11-25  docs: voice files pre-compressed; why the socket-connect read stays sync
+- 2026-11-25  test(terminal-host): load the installed opencode plugin as ESM
+- 2026-11-25  fix(automation): retry a refused run-record rename instead of killing the run
+- 2026-11-25  perf(memory-graph): pivot betweenness over flat typed arrays, 3-4x faster
+- 2026-11-25  test(browser): run the browser e2e suite through playwright-cli
+- 2026-11-25  docs: record the old test failures and how each was fixed
+- 2026-11-25  test(fleet): wait for the claimed run report to go after a boot drain
+- 2026-11-25  docs(plans): Oracle workbench for the move -- plan, interview, CPU spike
+- 2026-11-25  test(workspace-agent): wait, bounded, for drained turns in the turn-lifecycle tests
+- 2026-11-25  test(static): bind the test server to 127.0.0.1 and wait for it; retry cleanup
+- 2026-11-25  docs(memory): flaky-test fixes and the open full-suite load crashes
+- 2026-11-25  fix(workflow): retry a refused rename when saving workflow-state.json
+- 2026-11-25  fix(gitignore): anchor TERMINALS/ to the repo root
+- 2026-11-25  docs(memory): close pass -- workflow rename retry and TERMINALS/ anchor live, test-tier and eslint threads
+- 2026-11-25  fix(client): clear the react-hooks lint errors in the council and SSE hooks
+- 2026-11-25  docs(memory): drop the client eslint thread, fixed in f1f22a58
+- 2026-11-25  docs(memory): close pass -- client lint fix live, dist rebuilt at f1f22a58
+- 2026-11-25  fix(process-registry): stopping a task stops its whole process tree on Linux/macOS
+- 2026-11-25  feat(deploy): ExSecAI on the Oracle box -- Dockerfile, compose service, deploy script
+- 2026-11-25  docs(plans): ExSecAI moves to the Oracle box -- Linux spike findings, revised plan
+- 2026-11-25  fix(deploy): cache the box image's slow layers; add huggingface_hub for the STT model
+- 2026-11-25  fix(memory): embeddings survive a worker restart on Linux; box image caches the model
+- 2026-11-26  fix(kill-tree): one helper stops a process tree on Linux/macOS, SIGTERM first
+- 2026-11-26  test(linux): Windows-shaped tests pass or skip on Linux
+- 2026-11-26  fix(deploy): gate and linux-test.sh reuse the model cache; helper symlink fix
+- 2026-11-26  feat(terminal): bash shell integration on Linux; the terminal host survives a crash
+- 2026-11-26  test(terminal): terminal tests type the platform's shell, not PowerShell
+- 2026-11-26  docs(plans): step A done -- Linux fixes deployed to the box
+- 2026-11-26  docs(plans): step D hand-off rehearsal done -- measurements and runbook
+- 2026-11-26  docs: close pass -- Oracle move steps A and D, Linux verification notes, handoff
+- 2026-11-26  feat(deploy): one-command data hand-off to the Oracle box
+- 2026-11-26  fix(deploy): workspace hand-off carries documents and code only
+- 2026-11-26  docs(plans): skills copied to the Oracle box; open skill gaps
+- 2026-11-26  feat(deploy): box image carries Chromium libs; crawler uses bundled Chromium headless
+- 2026-11-26  docs(plans): smart-crawler runs on the Oracle box
+- 2026-11-26  feat(deploy): google-all on the Oracle box (tokens, mount, store path)
+- 2026-11-26  feat(deploy): box image carries pango for pdf-master (weasyprint)
+- 2026-11-26  docs(plans): agentnet hub moved to the Oracle box
+- 2026-11-26  docs: close pass -- hand-off done, agentnet hub on the box, desktop primary again
+- 2026-11-26  docs(plans): agentnet forwarder on the desktop; phone node is down
+- 2026-11-26  docs(plans): phone agentnet node re-pointed to the box hub over adb
+- 2026-11-26  feat(deploy): hand-off carries no RALPH projects or WORKFLOWS runs by default; laptop hands work
+- 2026-11-26  docs(plans): box agents reach the laptop and the iPhone through agentnet
+- 2026-11-29  fix(terminal-host): closing a shell no longer freezes the host on Windows
+- 2026-11-29  fix(terminals): a stuck terminal host no longer stops the dashboard
+- 2026-11-29  fix(terminals): review round -- stuck-host gaps and a pid-reuse risk
+- 2026-11-29  feat(voice): auto language -- recognise and reply in en/pt/es/fr/de/it/nl; voice "switch to" opens a chat-less workspace
+- 2026-12-02  fix(storage): flush saves to disk before the rename -- a power loss zeroed .chat-activity.json and the dashboard would not start
+- 2026-12-02  docs(storage): saves go through the fsync helper; record the live recovery of .chat-activity.json
+- 2026-12-06  Add agent pack with scheduled checklist runs
+- 2026-12-06  chore: agent wake schedule
+- 2026-12-07  feat(chief): Chief on the Agents tab, asks from its wake-ups, an Open Chief header button
+- 2026-12-07  docs(plans): workspace map for every agent -- registry descriptions and links, a small per-session block, a fuller app_index card
+- 2026-12-07  feat(workspaces): every agent gets a workspace map -- descriptions and links on the registry, a [Workspaces] block, a full app_index card
+- 2026-12-07  test(workspaces): the workspace-owner CLI keeps a workspace's description and links
+- 2026-12-07  docs(workspaces): record the workspace map, index workspace-map.js and the app_index card, track the dropped-message bug
+- 2026-12-08  chore(release): Apache-2.0 licence, third-party notices, models fetched at install with pinned SHA-256
+- 2026-12-08  docs(release): public README, SECURITY and CONTRIBUTING for the open-source release
+- 2026-12-08  build(deps): Baileys 7.1.1 -- libsignal 7 (MIT) replaces the GPL-3.0 libsignal-node
+- 2026-12-08  chore(release): regenerate third-party notices after Baileys 7.1.1; resync the client lockfile
+- 2026-12-08  feat(security): loopback by default, refuse open binds without a password, auth on HTTP and WebSocket, same-origin and Host checks
+- 2026-12-08  docs(data-root): same-box callers send the local token, not Basic credentials
+- 2026-12-08  fix(run_dashboard): no default data root; stop with exit 2 when EXSECAI_DATA_DIR is unset
+- 2026-12-08  build(deps): npm audit fix without major upgrades (root and client lockfiles)
+- 2026-12-08  docs(readme): banner and screenshots from a demo instance with invented data
+- 2026-12-08  chore(gitattributes): CSV files are CRLF on every checkout (RFC 4180, as csv.js writes)
+- 2026-12-08  fix(client): allow the automation schema folder in Vite fs.allow
+- 2026-12-09  docs(decisions): record the open-source release setup, monetization options and the update path
+- 2026-12-09  docs(readme): phone screenshots from the demo instance
+- 2026-12-09  docs(readme): five phone shots fit one row

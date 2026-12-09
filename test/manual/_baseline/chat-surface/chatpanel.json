@@ -1,0 +1,30 @@
+{
+  "buttons": [
+    "Add",
+    "Attach a screenshot -- pick a window or screen",
+    "Attach a text description of the controls on this screen to ",
+    "Attach files -- saved and referenced by path",
+    "Chat",
+    "Check system status",
+    "Close panel",
+    "Collapse sidebar",
+    "Create a task",
+    "Fast mode OFF - click to enable app-wide brief, focused answ",
+    "Hey Phoenix is OFF - click to enable the hands-free voice ag",
+    "Hold to record, release to send",
+    "Location OFF - click to share your position with the agent",
+    "More options",
+    "New session",
+    "Quick favorites",
+    "Send (Enter)",
+    "Show chat history",
+    "Summarize today",
+    "Switch to dark mode",
+    "Terminal",
+    "Voice settings",
+    "Watch my screen -- frames are held on this machine and ride "
+  ],
+  "tabs": [],
+  "textareas": 1,
+  "hasComposer": true
+}

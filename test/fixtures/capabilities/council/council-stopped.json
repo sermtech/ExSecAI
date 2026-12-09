@@ -1,0 +1,26 @@
+{
+  "council": {
+    "id": "council_fixture_stopped",
+    "name": "Stopped Fixture Council",
+    "question": "Should we ship the stopped fixture?",
+    "brief": null,
+    "panel": [
+      { "id": "seat-0-abcde", "label": "Optimist", "persona": "You are Optimist.", "instructions": "", "backend": "pi", "model": null, "tools": "none", "context": "none", "skills": [], "canEnd": true, "temperature": 0.7 }
+    ],
+    "backend": null,
+    "model": null,
+    "workflow": "quick",
+    "rounds": 3,
+    "defaultMode": "transcript",
+    "status": "stopped",
+    "currentRound": 1,
+    "createdAt": "2026-09-05T00:00:00.000Z",
+    "verdict": null,
+    "schedule": null,
+    "cost": null,
+    "costLogged": null
+  },
+  "messages": [
+    { "id": "msg-1-ddddd", "speaker": "seat-0-abcde", "label": "Optimist", "round": 1, "content": "Just getting started.", "ts": "2026-09-05T00:01:00.000Z" }
+  ]
+}

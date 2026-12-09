@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "board-call-for-items",
+  "label": "Board: call for agenda items",
+  "uses": [],
+  "nodes": [
+    { "id": "wake", "kind": "trigger", "label": "First Tuesday of the month, 9:00 AM (set in the When tab)" },
+    {
+      "id": "settings",
+      "kind": "step",
+      "type": "set",
+      "label": "Settings you edit",
+      "config": {
+        "fields": {
+          "draftTo": "board@example.org",
+          "boardName": "Board members"
+        }
+      }
+    },
+    {
+      "id": "draft-to-set",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse a missing recipient",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ settings.draftTo }}", "op": "isNotEmpty" },
+          { "left": "{{ settings.draftTo }}", "op": "contains", "right": "@" }
+        ],
+        "message": "draftTo in the settings node is not an email address ({{ settings.draftTo }}). The call for items is only ever staged as a draft to that address."
+      }
+    },
+    {
+      "id": "email",
+      "kind": "step",
+      "type": "compose",
+      "label": "The call-for-items text",
+      "config": { "template": "templates/call-for-items.md" }
+    },
+    {
+      "id": "draft",
+      "kind": "step",
+      "type": "google",
+      "label": "Stage the call as a draft, never send",
+      "config": {
+        "command": "gmail-draft",
+        "args": {
+          "to": "{{ settings.draftTo }}",
+          "subject": "Agenda items for the {{ today | date \"MMMM yyyy\" }} board meeting",
+          "body": "{{ email }}"
+        }
+      }
+    },
+    {
+      "id": "tell",
+      "kind": "step",
+      "type": "notify",
+      "label": "Tell me once",
+      "config": {
+        "text": "[exsecai] board call for items: a draft to {{ settings.draftTo }} is staged (draft {{ draft.data.draftId }}). Review and send it yourself; nothing was sent."
+      }
+    }
+  ],
+  "edges": [
+    { "from": "wake", "to": "settings" },
+    { "from": "settings", "to": "draft-to-set" },
+    { "from": "draft-to-set", "to": "email" },
+    { "from": "email", "to": "draft" },
+    { "from": "draft", "to": "tell" }
+  ]
+}

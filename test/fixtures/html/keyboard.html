@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Keyboard Test Page</title></head>
+<body>
+  <h1>Keyboard Page</h1>
+  <input id="text-input" type="text" value="hello" autofocus />
+  <input id="next-input" type="text" />
+  <div id="key-log"></div>
+  <script>
+    document.addEventListener('keydown', function(e) {
+      var log = document.getElementById('key-log');
+      log.textContent += 'keydown:' + e.key + ' ';
+    });
+    document.addEventListener('keyup', function(e) {
+      var log = document.getElementById('key-log');
+      log.textContent += 'keyup:' + e.key + ' ';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+[
+ {
+  "nav": {
+   "responseEnd": 3,
+   "domInteractive": 17,
+   "domContentLoaded": 234,
+   "loadEvent": 235
+  },
+  "paints": {
+   "first-paint": 276,
+   "first-contentful-paint": 408
+  },
+  "counts": {
+   "resources": 30,
+   "js": 7,
+   "css": 1,
+   "api": 19
+  },
+  "transferKB": {
+   "js": 2497,
+   "css": 158,
+   "api": 1479,
+   "all": 4157
+  },
+  "decodedKB": {
+   "js": 2495,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 223,
+    "start": 304
+   },
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 222,
+    "start": 304
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 219,
+    "start": 310
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 219,
+    "start": 310
+   },
+   {
+    "url": "/api/favorites",
+    "kb": 2,
+    "ms": 218,
+    "start": 310
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 218,
+    "start": 310
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 209,
+    "start": 304
+   },
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 173,
+    "start": 558
+   },
+   {
+    "url": "/api/agents",
+    "kb": 24,
+    "ms": 170,
+    "start": 304
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 163,
+    "start": 302
+   },
+   {
+    "url": "/api/voice",
+    "kb": 1,
+    "ms": 163,
+    "start": 302
+   },
+   {
+    "url": "/api/settings",
+    "kb": 4,
+    "ms": 163,
+    "start": 303
+   }
+  ],
+  "biggest": [
+   {
+    "url": "index-CFdD-5J-.js",
+    "transferKB": 2152,
+    "ms": 17,
+    "start": 12
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 222,
+    "start": 304
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 163,
+    "start": 302
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 9,
+    "start": 12
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 13,
+    "start": 12
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 223,
+    "start": 304
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 209,
+    "start": 304
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 121,
+    "start": 301
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 31,
+    "start": 301
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 11,
+    "start": 12
+   },
+   {
+    "url": "vendor-query-DgScT39E.js",
+    "transferKB": 36,
+    "ms": 11,
+    "start": 12
+   },
+   {
+    "url": "vendor-router-B3YrQ74O.js",
+    "transferKB": 36,
+    "ms": 12,
+    "start": 12
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 165,
+    "d": 69
+   }
+  ],
+  "longTaskTotalMs": 69,
+  "profile": "baseline (EventSource live)",
+  "wallClockToLoadMs": 6246,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 2,
+   "domInteractive": 20,
+   "domContentLoaded": 193,
+   "loadEvent": 194
+  },
+  "paints": {
+   "first-paint": 238,
+   "first-contentful-paint": 271
+  },
+  "counts": {
+   "resources": 31,
+   "js": 7,
+   "css": 1,
+   "api": 20
+  },
+  "transferKB": {
+   "js": 2497,
+   "css": 158,
+   "api": 1479,
+   "all": 4157
+  },
+  "decodedKB": {
+   "js": 2495,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 213,
+    "start": 263
+   },
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 212,
+    "start": 262
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 211,
+    "start": 267
+   },
+   {
+    "url": "/api/favorites",
+    "kb": 2,
+    "ms": 210,
+    "start": 267
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 210,
+    "start": 267
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 210,
+    "start": 267
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 198,
+    "start": 262
+   },
+   {
+    "url": "/api/agents",
+    "kb": 24,
+    "ms": 157,
+    "start": 262
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 148,
+    "start": 260
+   },
+   {
+    "url": "/api/voice",
+    "kb": 1,
+    "ms": 148,
+    "start": 260
+   },
+   {
+    "url": "/api/terminal/sessions",
+    "kb": 0,
+    "ms": 147,
+    "start": 261
+   },
+   {
+    "url": "/api/settings",
+    "kb": 4,
+    "ms": 147,
+    "start": 262
+   }
+  ],
+  "biggest": [
+   {
+    "url": "index-CFdD-5J-.js",
+    "transferKB": 2152,
+    "ms": 18,
+    "start": 14
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 212,
+    "start": 262
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 148,
+    "start": 260
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 8,
+    "start": 14
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 10,
+    "start": 14
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 213,
+    "start": 263
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 198,
+    "start": 262
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 108,
+    "start": 259
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 27,
+    "start": 259
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 9,
+    "start": 14
+   },
+   {
+    "url": "vendor-query-DgScT39E.js",
+    "transferKB": 36,
+    "ms": 9,
+    "start": 14
+   },
+   {
+    "url": "vendor-router-B3YrQ74O.js",
+    "transferKB": 36,
+    "ms": 9,
+    "start": 14
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 124,
+    "d": 68
+   }
+  ],
+  "longTaskTotalMs": 68,
+  "profile": "no-eventsource",
+  "wallClockToLoadMs": 6206,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 173,
+   "domInteractive": 214,
+   "domContentLoaded": 13751,
+   "loadEvent": 13751
+  },
+  "paints": {
+   "first-paint": 3426,
+   "first-contentful-paint": 14097
+  },
+  "counts": {
+   "resources": 31,
+   "js": 7,
+   "css": 1,
+   "api": 20
+  },
+  "transferKB": {
+   "js": 2497,
+   "css": 158,
+   "api": 1479,
+   "all": 4157
+  },
+  "decodedKB": {
+   "js": 2495,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 7928,
+    "start": 14115
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 4858,
+    "start": 14088
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 4278,
+    "start": 14119
+   },
+   {
+    "url": "/api/schedule",
+    "kb": 5,
+    "ms": 2803,
+    "start": 14286
+   },
+   {
+    "url": "/api/events/activities?limit=10",
+    "kb": 2,
+    "ms": 2635,
+    "start": 14285
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 2606,
+    "start": 14112
+   },
+   {
+    "url": "/api/commands",
+    "kb": 2,
+    "ms": 2549,
+    "start": 14279
+   },
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 2528,
+    "start": 14283
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 2448,
+    "start": 14176
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 2266,
+    "start": 14172
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 2237,
+    "start": 14169
+   },
+   {
+    "url": "/api/ralph-loops",
+    "kb": 66,
+    "ms": 2104,
+    "start": 14081
+   }
+  ],
+  "biggest": [
+   {
+    "url": "index-CFdD-5J-.js",
+    "transferKB": 2152,
+    "ms": 13112,
+    "start": 189
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 7928,
+    "start": 14115
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 4858,
+    "start": 14088
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 3451,
+    "start": 189
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 3168,
+    "start": 191
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 4278,
+    "start": 14119
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 2606,
+    "start": 14112
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 2104,
+    "start": 14081
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 1933,
+    "start": 14080
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 1397,
+    "start": 191
+   },
+   {
+    "url": "vendor-query-DgScT39E.js",
+    "transferKB": 36,
+    "ms": 1211,
+    "start": 190
+   },
+   {
+    "url": "vendor-router-B3YrQ74O.js",
+    "transferKB": 36,
+    "ms": 1650,
+    "start": 191
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 13344,
+    "d": 408
+   },
+   {
+    "s": 13756,
+    "d": 156
+   },
+   {
+    "s": 13914,
+    "d": 143
+   },
+   {
+    "s": 14061,
+    "d": 136
+   },
+   {
+    "s": 14360,
+    "d": 61
+   },
+   {
+    "s": 15763,
+    "d": 118
+   }
+  ],
+  "longTaskTotalMs": 1022,
+  "profile": "throttled 4xCPU/Fast3G, no-eventsource",
+  "wallClockToLoadMs": 25770,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 179,
+   "domInteractive": 223,
+   "domContentLoaded": 13652,
+   "loadEvent": 13652
+  },
+  "paints": {
+   "first-paint": 3441,
+   "first-contentful-paint": 13972
+  },
+  "counts": {
+   "resources": 30,
+   "js": 7,
+   "css": 1,
+   "api": 19
+  },
+  "transferKB": {
+   "js": 2497,
+   "css": 158,
+   "api": 1479,
+   "all": 4157
+  },
+  "decodedKB": {
+   "js": 2495,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 8610,
+    "start": 13980
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 5310,
+    "start": 13952
+   },
+   {
+    "url": "/api/schedule",
+    "kb": 5,
+    "ms": 5248,
+    "start": 14203
+   },
+   {
+    "url": "/api/events/activities?limit=10",
+    "kb": 2,
+    "ms": 5013,
+    "start": 14201
+   },
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 4832,
+    "start": 14196
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 4677,
+    "start": 13987
+   },
+   {
+    "url": "/api/commands",
+    "kb": 2,
+    "ms": 4666,
+    "start": 14188
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 2643,
+    "start": 13976
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 2408,
+    "start": 14069
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 2221,
+    "start": 14068
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 2191,
+    "start": 14066
+   },
+   {
+    "url": "/api/ralph-loops",
+    "kb": 66,
+    "ms": 2092,
+    "start": 13944
+   }
+  ],
+  "biggest": [
+   {
+    "url": "index-CFdD-5J-.js",
+    "transferKB": 2152,
+    "ms": 13101,
+    "start": 200
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 8610,
+    "start": 13980
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 5310,
+    "start": 13952
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 3451,
+    "start": 200
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 3164,
+    "start": 201
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 4677,
+    "start": 13987
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 2643,
+    "start": 13976
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 2092,
+    "start": 13944
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 1928,
+    "start": 13942
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 1398,
+    "start": 201
+   },
+   {
+    "url": "vendor-query-DgScT39E.js",
+    "transferKB": 36,
+    "ms": 1206,
+    "start": 201
+   },
+   {
+    "url": "vendor-router-B3YrQ74O.js",
+    "transferKB": 36,
+    "ms": 1648,
+    "start": 201
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 13340,
+    "d": 313
+   },
+   {
+    "s": 13656,
+    "d": 147
+   },
+   {
+    "s": 13804,
+    "d": 121
+   },
+   {
+    "s": 13929,
+    "d": 161
+   }
+  ],
+  "longTaskTotalMs": 742,
+  "profile": "throttled 4xCPU/Fast3G, EventSource live",
+  "wallClockToLoadMs": 25671,
+  "pageErrors": []
+ }
+]

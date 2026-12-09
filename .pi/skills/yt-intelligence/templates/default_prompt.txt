@@ -1,0 +1,6 @@
+Summarize the following video transcript. Provide a comprehensive summary that covers:
+1. Main topics and key points discussed
+2. Important details, examples, or data mentioned
+3. Conclusions or takeaways
+
+Be thorough but concise. Preserve important terminology.

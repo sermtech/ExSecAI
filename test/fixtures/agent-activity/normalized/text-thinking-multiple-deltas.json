@@ -1,0 +1,23 @@
+{
+  "name": "text thinking arrives in several deltas and closes clean",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 1000
+  },
+  "events": [
+    { "type": "thinking_start" },
+    { "type": "thinking_delta", "delta": "Let me " },
+    { "type": "thinking_delta", "delta": "think " },
+    { "type": "thinking_delta", "delta": "about this." },
+    { "type": "thinking_end" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      { "kind": "thinking", "text": "Let me think about this." }
+    ]
+  }
+}

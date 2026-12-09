@@ -1,0 +1,89 @@
+{"key":"a|Captures","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Councils","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Dashboard","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a"}
+{"key":"a|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a"}
+{"key":"a|Files","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Live Assist","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Long-Running","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Memory","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|phase#-snapshot","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div > a"}
+{"key":"a|Projects","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a"}
+{"key":"a|Prompts","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Ralph Loops","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|Schedule","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Settings","selector":"aside > nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a"}
+{"key":"a|Tasks","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a"}
+{"key":"a|Workflows","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Workspaces","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|YouTube","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a"}
+{"key":"button|","selector":"main > div > div > div:nth-of-type(3) > div:nth-of-type(1) > button"}
+{"key":"button|","selector":"main > div > div > div:nth-of-type(4) > div:nth-of-type(1) > button"}
+{"key":"button|","selector":"main > div > div > div:nth-of-type(5) > div:nth-of-type(1) > button"}
+{"key":"button|Agent","selector":"main > div > div > div:nth-of-type(1) > div > button:nth-of-type(1)"}
+{"key":"button|Attach files -- saved and referenced by path","selector":"div > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Back to workspaces","selector":"div > main > div > div > div:nth-of-type(1) > button:nth-of-type(1)"}
+{"key":"button|Check system status","selector":"div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Chime on reply finish: on -- click to mute","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Claude Code backend (local subscription session)","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2)"}
+{"key":"button|Collapse sidebar","selector":"#root > div > aside > div:nth-of-type(2) > button"}
+{"key":"button|Context injection level","selector":"main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > button"}
+{"key":"button|Create a task","selector":"div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Draw","selector":"main > div > div > div:nth-of-type(1) > div > button:nth-of-type(4)"}
+{"key":"button|Fast mode OFF - click to enable app-wide brief, focused answers","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Find files (Ctrl/Cmd+P)","selector":"main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > button"}
+{"key":"button|Hey Phoenix is OFF - click to enable the hands-free voice agent","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Hide files panel","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button"}
+{"key":"button|Hold to record, release to send","selector":"div:nth-of-type(4) > div > div:nth-of-type(2) > div > div > button"}
+{"key":"button|Lessons","selector":"main > div > div > div:nth-of-type(1) > div > button:nth-of-type(3)"}
+{"key":"button|Model","selector":"main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button"}
+{"key":"button|More actions","selector":"main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(4) > button"}
+{"key":"button|New","selector":"div > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > button"}
+{"key":"button|New council","selector":"main > div > div > div:nth-of-type(5) > div:nth-of-type(3) > button"}
+{"key":"button|New file","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|New folder","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|New loop","selector":"main > div > div > div:nth-of-type(4) > div:nth-of-type(3) > button"}
+{"key":"button|Open chat","selector":"div > main > div > div > div:nth-of-type(1) > button:nth-of-type(5)"}
+{"key":"button|Pi backend (in-process)","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)"}
+{"key":"button|Quick favorites","selector":"#root > div > main > header > div:nth-of-type(1) > button:nth-of-type(2)"}
+{"key":"button|Refresh","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(5)"}
+{"key":"button|Run Now - trigger a supervisor run","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Run this instruction as an isolated worktree task instead of inline","selector":"div > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(1) > button"}
+{"key":"button|Scheduler active - click to pause","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Sort files","selector":"div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span > button"}
+{"key":"button|Summarize today","selector":"div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Switch to dark mode","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Terminal","selector":"main > div > div > div:nth-of-type(1) > div > button:nth-of-type(2)"}
+{"key":"button|Toggle automations","selector":"div > main > div > div > div:nth-of-type(1) > button:nth-of-type(2)"}
+{"key":"button|Toggle councils","selector":"div > main > div > div > div:nth-of-type(1) > button:nth-of-type(4)"}
+{"key":"button|Toggle hidden files","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(4)"}
+{"key":"button|Toggle Ralph loops","selector":"div > main > div > div > div:nth-of-type(1) > button:nth-of-type(3)"}
+{"key":"button|Toggle the Changes panel","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(4)"}
+{"key":"button|Toggle the Files rail (Ctrl+B)","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3)"}
+{"key":"button|Upload files","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Voice output off -- click to enable","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Voice settings","selector":"div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(2) > div > button"}
+{"key":"button|Voice settings","selector":"div:nth-of-type(2) > main:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"div|Captures","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Councils","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Dashboard","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a > div"}
+{"key":"div|docs","selector":"div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div"}
+{"key":"div|ExSecAIDashboardProjectsTasksRalph Loops","selector":"#root"}
+{"key":"div|Files","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Live Assist","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Long-Running","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Memory","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|package.json","selector":"div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div"}
+{"key":"div|Projects","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a > div"}
+{"key":"div|Prompts","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Ralph Loops","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|README.md","selector":"div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(3) > div"}
+{"key":"div|Schedule","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Settings","selector":"nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a > div"}
+{"key":"div|Tasks","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a > div"}
+{"key":"div|Workflows","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Workspaces","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|YouTube","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a > div"}
+{"key":"nav|DashboardProjectsTasksRalph LoopsWorkflo","selector":"#root > div > aside > nav"}
+{"key":"span|","selector":"div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span"}
+{"key":"span|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a > span"}
+{"key":"textarea|Message the agent... (paste images with Ctrl+V)","selector":"div > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(2) > textarea"}

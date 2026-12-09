@@ -1,0 +1,40 @@
+{
+  "enabled": true,
+  "default": {
+    "maxBullets": 5,
+    "includeMetrics": true,
+    "extractPatterns": ["## Summary", "## Findings", "## Results", "## Key Points"]
+  },
+  "byRole": {
+    "planner": {
+      "maxBullets": 8,
+      "extractPatterns": ["## Plan", "## Steps", "## Timeline", "## Milestones"]
+    },
+    "executor": {
+      "maxBullets": 5,
+      "extractPatterns": ["## Summary", "## Results", "## Deliverables"]
+    },
+    "reviewer": {
+      "maxBullets": 3,
+      "extractPatterns": ["## Evaluation", "## Decision", "## Recommendation"]
+    },
+    "synthesizer": {
+      "maxBullets": 10,
+      "extractPatterns": ["## Synthesis", "## Key Themes", "## Conclusions"]
+    }
+  },
+  "byTaskType": {
+    "research": {
+      "maxBullets": 7,
+      "extractPatterns": ["## Key Findings", "## Sources", "## Summary"]
+    },
+    "analysis": {
+      "maxBullets": 5,
+      "extractPatterns": ["## Analysis", "## Conclusion", "## Recommendations"]
+    },
+    "planning": {
+      "maxBullets": 8,
+      "extractPatterns": ["## Plan", "## Phases", "## Milestones"]
+    }
+  }
+}

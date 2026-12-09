@@ -1,0 +1,22 @@
+# uv-managed virtualenv (~300 MB, rebuild with `uv sync`)
+.venv/
+
+# Generated transcripts, summaries and downloaded media from real runs.
+# Third-party video content - not ours to version.
+output/
+
+# Tool state
+.ckb/
+.pytest_cache/
+yt_intelligence.egg-info/
+__pycache__/
+*.pyc
+
+# Editing backups
+*.bak
+
+# Saved transcripts/summaries of third-party videos (derived content, not source)
+MEMORY/
+
+# Local scratch output, not source.
+TMP/

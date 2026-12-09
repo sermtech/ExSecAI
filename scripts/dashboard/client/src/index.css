@@ -1,0 +1,2201 @@
+@import "tailwindcss";
+
+/* === Type scale (font-size only; no line-height pair, so these behave exactly
+   like the old text-[Npx] brackets and do NOT alter vertical rhythm). Committed
+   ramp that replaces ~1445 one-off arbitrary font sizes. Named text-xs/sm/lg
+   Tailwind defaults are intentionally left untouched. === */
+@theme {
+  --text-micro: 10px;
+  --text-mini: 11px;
+  --text-cap: 12px;
+  --text-body: 13px;
+  --text-note: 14px;
+  --text-lead: 16px;
+  /* Design system P1 (docs/design/DESIGN-SYSTEM.md section 4): the three new
+     steps carry their line height. The six above deliberately do not yet --
+     pairing them moves every existing use, which is P3, page by page. */
+  --text-title: 18px;
+  --text-title--line-height: 24px;
+  --text-heading: 22px;
+  --text-heading--line-height: 28px;
+  --text-display: 28px;
+  --text-display--line-height: 34px;
+}
+
+/* === Design system P1: semantic colour utilities (section 3, Rule T2).
+   Each is a bare alias of a runtime theme variable, so `text-fg-2` renders
+   exactly like `text-[var(--text-secondary)]` and still follows the theme.
+   `inline` makes the utility use the value rather than a var() of the alias.
+   NEW code uses these; the 7,625 existing `[var(--x)]` forms are migrated in
+   P3. `src/lib/design-tokens.test.ts` checks every alias reaches a declared
+   variable. === */
+@theme inline {
+  --color-bg: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-surface-2: var(--bg-tertiary);
+  --color-fg: var(--text-primary);
+  --color-fg-2: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-hover);
+  --color-accent: var(--accent-primary);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--status-success);
+  --color-warn: var(--status-warning);
+  --color-err: var(--status-error);
+  --color-on-err: var(--on-err);
+  --color-info: var(--status-info);
+  --color-scrim: var(--scrim);
+}
+
+/* === Design system P1: size for the INPUT, not the window (section 8, Rule
+   H2). `coarse:min-h-11` is what a finger needs on any width -- an iPad in
+   landscape and a touch laptop included -- while a narrow desktop window keeps
+   mouse density. The width-keyed `.touch-compact` helpers stay until P3. === */
+@custom-variant coarse (@media (pointer: coarse));
+@custom-variant fine (@media (pointer: fine));
+
+/* === Design system P1: named layers (section 6, Rule L1), replacing 13 raw
+   z-index values up to z-[10000]. Order is the contract; the test checks it. === */
+@utility z-sticky { z-index: 10; }
+/* In-page layers above sticky content and BELOW the shell chrome (header 40,
+   sidebar 50): `raised` is an overlay covering part of a page (a list drawer
+   and its scrim, a full-pane view, an in-canvas popover); `popover` is a
+   floating panel that must clear those (the add-node form). */
+@utility z-raised { z-index: 20; }
+@utility z-popover { z-index: 30; }
+@utility z-header { z-index: 40; }
+@utility z-dropdown { z-index: 50; }
+@utility z-overlay { z-index: 60; }
+@utility z-modal { z-index: 70; }
+@utility z-toast { z-index: 80; }
+@utility z-max { z-index: 90; }
+
+/* === Midnight (default). Calm redesign 2026-10-27: values from the approved
+   Claude Design prototype (docs/design/calm-redesign/prototype-design.css,
+   .th-midnight) -- opaque surfaces, visible hairlines, a softer green. === */
+[data-theme-preview="midnight"],
+:root {
+  --sidebar-width: 264px;
+  /* Shell chrome heights (calm redesign, 2026-10-27), read by Layout's header,
+     BottomNav and the chat panel so the three cannot disagree. Safe-area
+     insets are added where each is used. */
+  --header-height: calc(3.25rem + env(safe-area-inset-top));
+  --tabbar-height: 3.5rem;
+  --bg-primary: #0d0e10;
+  --bg-secondary: #141518;
+  --bg-tertiary: #1c1e22;
+  --bg-input: #111215;
+  --border-default: #24262b;
+  --border-hover: #3a3d44;
+  --border-focus: rgba(255, 255, 255, 0.25);
+  --text-primary: #ececee;
+  --text-secondary: #b8bbc2;
+  --text-tertiary: #b8bbc2;
+  --text-muted: #8c9099;
+  --status-success: #5fd394;
+  --status-warning: #eab35a;
+  --status-error: #f2786c;
+  --status-info: #7fb0f5;
+  --status-neutral: #6b7280;
+  --accent-primary: #3dcc75;
+  --accent-primary-hover: #34b866;
+  --accent-subtle: rgba(61, 204, 117, 0.13);
+  --chart-1: #3dcc75;
+  --chart-2: #3b82f6;
+  --chart-3: #a855f7;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+
+  /*
+   * FLOW CANVAS. Exactly three tokens, and no more: the approved n8n-style mock
+   * has its own palette, and all but these three map onto tokens that already
+   * exist (--accent-primary, --status-success/warning/error/info/neutral,
+   * --bg-secondary, --border-default). Mapping rather than importing is what
+   * makes the canvas inherit light mode and every theme for free.
+   *
+   *   --flow-gate      a DECISION -- a branch, a loop, a gate. Purple because it
+   *                    is neither a status nor the accent: it is a shape.
+   *   --flow-upstream  "nothing reached it because something before it failed",
+   *                    which --status-error would overstate as its own failure.
+   *   --flow-halted    stopped by policy (a budget, a steering directive) rather
+   *                    than by anything going wrong.
+   */
+  --flow-gate: #a855f7;
+  --flow-upstream: #a0565e;
+  --flow-halted: #e0a458;
+
+  /*
+   * AMBIENT MODE state accents. A temperature arc: cold while the microphone
+   * is open, a dim amber pivot while the agent works, vibrant green while it
+   * answers, and red kept far from all three.
+   *
+   * These six and the tables in lib/ambient/palette.ts are ONE DECISION
+   * WRITTEN TWICE -- a canvas cannot read a custom property -- and they must
+   * change in one commit. lib/ambient/palette.drift.test.ts fails if they
+   * diverge.
+   *
+   * One per line on purpose: style-contract.test.ts extracts declarations with
+   * a line-anchored regex, so the one-liner form used by --chart-* above would
+   * register only the first name here.
+   */
+  --ambient-idle: #5a74a0;
+  --ambient-armed: #3f8fc4;
+  --ambient-listening: #22d3ee;
+  --ambient-thinking: #f59e0b;
+  --ambient-answering: #22c55e;
+  --ambient-speaking: #a78bfa;
+  --ambient-error: #ef4444;
+  /* Resolved from the row below; declared here so it always has a value. */
+  --ambient-sa: #6b7280;
+
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.05);
+
+  /*
+   * LIVE: a running agent, in the navigator (2026-10-18). The Active group has
+   * no card (calm D11) and, since 2026-11-06, no rail either (findability). A running agent's row in it is
+   * washed (--live-wash; --live-wash-strong when it is also the chat on screen);
+   * every list's "running ..." line is --live-text. All derive from the theme's
+   * own --status-info, so a theme sets only what its blue cannot do by itself --
+   * src/lib/live-contrast.test.ts holds every theme to 4.5:1 for the text.
+   */
+  --live-text: color-mix(in srgb, var(--status-info) 80%, var(--text-primary));
+  --live-wash: color-mix(in srgb, var(--status-info) 10%, transparent);
+  --live-wash-strong: color-mix(in srgb, var(--status-info) 16%, transparent);
+
+  /*
+   * NAVIGATOR PROJECT BAND (findability, 2026-11-06,
+   * docs/plans/2026-11-06-chat-nav-findability.md): each project header is tinted
+   * with the workspace's own saved colour at this strength, over the pane; a project
+   * with none gets --status-neutral. One value for every theme: the name on it is
+   * --text-emphasis (Solarized's brighter base2, else --text-primary) and nothing
+   * muted is drawn on a band; src/lib/live-contrast.test.ts holds the name to 4.5:1
+   * and the band's icons to 3:1 on a band of every colour the create dialog offers,
+   * in all 32 themes.
+   */
+  --nav-band-mix: 14%;
+
+  /*
+   * MARKDOWN HIGHLIGHT AND CALLOUTS (2026-10-28): `==text==` and GitHub alerts,
+   * written by the prose editor's toolbar and drawn by both the editor and
+   * MarkdownView. Derived from each theme's status colors; live-contrast.test.ts
+   * holds every theme to 4.5:1 for the text on them.
+   */
+  --highlight-bg: color-mix(in srgb, var(--status-warning) 18%, transparent);
+  /* The ink highlighted text and callout titles use: body text, unless a theme's
+     body text is too dim to survive a wash (Solarized overrides it). */
+  --text-emphasis: var(--text-primary);
+  --callout-note: color-mix(in srgb, var(--status-info) 65%, var(--text-emphasis));
+  --callout-tip: color-mix(in srgb, var(--status-success) 65%, var(--text-emphasis));
+  --callout-important: color-mix(in srgb, var(--accent-primary) 65%, var(--text-emphasis));
+  --callout-warning: color-mix(in srgb, var(--status-warning) 65%, var(--text-emphasis));
+  --callout-caution: color-mix(in srgb, var(--status-error) 65%, var(--text-emphasis));
+  --callout-note-bg: color-mix(in srgb, var(--status-info) 8%, transparent);
+  --callout-tip-bg: color-mix(in srgb, var(--status-success) 8%, transparent);
+  --callout-important-bg: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+  --callout-warning-bg: color-mix(in srgb, var(--status-warning) 8%, transparent);
+  --callout-caution-bg: color-mix(in srgb, var(--status-error) 8%, transparent);
+
+  /* The one monospace stack. `.font-mono` below is the class form; this is the
+     custom-property form for the handful of places that set fontFamily inline. */
+  --font-mono-stack: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /*
+   * SURFACE FILLS. These replace ~537 hardcoded `bg-white/N` utilities that were
+   * spread over 98 files. A white alpha wash is invisible on the four LIGHT
+   * themes (paper #f8f8f8, frost #eceff4, dawn #fdf6ee, sky #f4f8fc), so every
+   * panel header, table header and row-hover on those themes rendered as
+   * nothing at all -- the hover states in particular gave no feedback.
+   *
+   * Only two names are new. The 4-5% band already had a theme-aware token
+   * (--nav-hover-bg / --nav-active-bg) and everything in that band now points
+   * at it rather than growing a third spelling of the same value.
+   *
+   *   --surface-wash    faintest fill: panel + table header bands (was white/[0.02])
+   *   --surface-strong  strongest fill: raised chips, pressed pills (was white/10)
+   */
+  --surface-wash: rgba(255, 255, 255, 0.02);
+  --surface-strong: rgba(255, 255, 255, 0.10);
+
+  /*
+   * SCRIM: the backdrop behind a dialog, sheet or drawer (`bg-scrim`, Rule T4).
+   * One value per theme MODE: every dark theme inherits this one and every
+   * light theme carries `.light` (below). A dark page and a dark panel differ
+   * by almost no luminance, so on dark the scrim's job is to push the page's
+   * bright text and fills far down, hence the heavier 70%. (Every theme's
+   * --bg-secondary / --bg-tertiary is opaque since 2026-10-27; a translucent
+   * surface token fails `live-contrast.test.ts`.)
+   */
+  --scrim: rgba(0, 0, 0, 0.7);
+
+  /*
+   * The foreground for anything sitting ON the accent fill. There were two
+   * conflicting rules for this in the codebase -- 65 primary buttons used
+   * `text-black` and 29 used `text-white` -- and the white ones fail contrast
+   * badly: white on the default accent (#22c55e) is about 2.2:1, well under the
+   * 4.5:1 floor. Near-black clears it on every one of the eight accents the
+   * themes define (green, cyan, amber, violet, muted blue, coral, azure), so
+   * one token settles it and any future accent only has to override here.
+   */
+  --on-accent: #0a0a0a;
+
+  /*
+   * The foreground for anything sitting ON the error fill (`text-on-err` on
+   * `bg-err`: a Confirm-delete button). Neither literal works everywhere:
+   * white on --status-error is under 4.5:1 in 27 of 32 themes (2.3:1 on
+   * Mocha), because a dark theme's red is pitched light; near-black fails on
+   * the four themes whose red is deep (Paper, Dawn, Sky, Solarized), which
+   * override this to white in their own block. live-contrast.test.ts holds
+   * every theme to 4.5:1.
+   */
+  --on-err: #0a0a0a;
+
+  /* Terminal colours (lib/api/terminal.ts TERMINAL_COLORS; the server validates
+     the names). One set for every theme: they mark a terminal, not the page. */
+  --term-color-red: #ef4444;
+  --term-color-orange: #f97316;
+  --term-color-yellow: #eab308;
+  --term-color-green: #22c55e;
+  --term-color-teal: #14b8a6;
+  --term-color-blue: #3b82f6;
+  --term-color-purple: #a855f7;
+  --term-color-pink: #ec4899;
+
+  /* Border radius convention:
+     rounded-md (6px) -- buttons, inputs, badges
+     rounded-lg (8px) -- cards, panels, modals
+     rounded-full      -- pills, avatars, status dots
+  */
+
+  color-scheme: dark;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ProjectTerminals (components/terminals/) styles with --pt-* only. This is
+   the app palette; the IDE's twin, .pt-theme-ide, is in ide-theme.css. */
+.pt-theme-app {
+  --pt-bg: var(--bg-primary);
+  --pt-strip: var(--bg-secondary);
+  --pt-text: var(--text-primary);
+  --pt-dim: var(--text-secondary);
+  --pt-faint: var(--text-muted);
+  --pt-border: var(--border-default);
+  --pt-accent: var(--accent-primary);
+  --pt-hover: var(--nav-hover-bg);
+  --pt-error: var(--status-error);
+  --pt-wash: var(--accent-subtle);
+}
+
+/* Shared light-mode flag: every light theme carries the `.light` class, which
+   drives the structural overrides further down (scrollbar, glass-sidebar,
+   dot-grid, log-viewer, prose). Palette colors live in the per-theme blocks. */
+:root.light {
+  color-scheme: light;
+  /* A running line on a pale ground: a light theme's blue is pitched for fills,
+     so it is darkened halfway to the body text (Sky needs it; live-contrast.test.ts). */
+  --live-text: color-mix(in srgb, var(--status-info) 50%, var(--text-primary));
+
+  /* The surface fills invert with the theme -- a white wash over a near-white
+     page is not a subtle surface, it is no surface. Declared once here rather
+     than four times because every light theme carries the `.light` class. */
+  --surface-wash: rgba(0, 0, 0, 0.025);
+  --surface-strong: rgba(0, 0, 0, 0.08);
+  /* A light page is dimmed only until the panel stands clear of it: 55% black
+     puts a near-white page under a third of the panel's luminance (about 3:1,
+     the non-text contrast floor) while the page stays readable as context. */
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  /*
+   * The warm end of the ambient ramp on a pale ground. The lightness that
+   * makes a hue vibrant on black is nearly invisible on white, so these drop
+   * to roughly half lightness rather than being a tint of the dark value.
+   * Declared once here because every light theme carries the `.light` class.
+   */
+  --ambient-armed: #1f6f9c;
+  --ambient-listening: #0e78aa;
+  --ambient-thinking: #b07408;
+  --ambient-answering: #15803d;
+  --ambient-speaking: #6d28d9;
+}
+
+/*
+ * The one accent the ambient surface takes, resolved from its state. This is
+ * the ONLY property on that surface carrying state, which is what makes the
+ * state readable across a room.
+ */
+[data-ambient-state='idle'] { --ambient-sa: var(--ambient-idle); }
+[data-ambient-state='armed'] { --ambient-sa: var(--ambient-armed); }
+[data-ambient-state='listening'] { --ambient-sa: var(--ambient-listening); }
+[data-ambient-state='thinking'] { --ambient-sa: var(--ambient-thinking); }
+[data-ambient-state='answering'] { --ambient-sa: var(--ambient-answering); }
+[data-ambient-state='speaking'] { --ambient-sa: var(--ambient-speaking); }
+[data-ambient-state='error'] { --ambient-sa: var(--ambient-error); }
+
+/*
+ * THE WORDS STAY AND GO QUIET. Once the surface is live the sentence under the
+ * headline and the answer fall back to a whisper, and they return in the three
+ * cases where somebody is actually looking for them: the pointer is over the
+ * surface, something has keyboard focus, or it is an error state and owes an
+ * explanation.
+ *
+ * `visibility` and `display` are NEVER touched, so a screen reader gets the
+ * same page either way. That is the whole reason this is opacity.
+ */
+.ambient-quiet,
+.ambient-quiet-soft {
+  transition: opacity 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-ambient-state]:not([data-ambient-state='error']) .ambient-quiet {
+  opacity: 0.16;
+}
+[data-ambient-state]:not([data-ambient-state='error']) .ambient-quiet-soft {
+  opacity: 0.4;
+}
+.ambient-surface:hover .ambient-quiet,
+.ambient-surface:focus-within .ambient-quiet,
+.ambient-surface:hover .ambient-quiet-soft,
+.ambient-surface:focus-within .ambient-quiet-soft {
+  opacity: 1;
+}
+[data-ambient-state='error'] .ambient-quiet {
+  opacity: 1;
+}
+
+/*
+ * The band is full-bleed; the copy column is not.
+ *
+ * `flex: none` IS THE BAND. Without it this is `flex: 0 1 auto` inside a
+ * centred flex column, so the moment the copy above and below it exceeds the
+ * viewport the band is the thing flex chooses to shrink -- all the way to
+ * zero. Measured at 1440x900: content 1057px into an 848px column, band
+ * computed height 0, and `fitCanvas`'s `Math.max(1, ...)` floor then produced
+ * a ONE PIXEL TALL canvas stretched across 1440px. That is what the "hairline
+ * wave" was; it was never a design, it was a collapsed box. An ink check
+ * cannot see it either, because a 1px line is lit pixels.
+ */
+.ambient-band {
+  position: relative;
+  flex: none;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  /* butler's SHIPPED value, not its mock's. The mock that was chosen grew the
+     band to 324px at 1440x900; web/index.html ships
+     clamp(150px, min(20vw,26dvh), 212px) and web/AGENTS.md records that the
+     shipped page's layout is settled and a wave proposal changes the wave, not
+     the page. Matching the shipped number keeps the vertical rhythm butler
+     actually uses. */
+  height: clamp(150px, min(20vw, 26dvh), 212px);
+}
+@media (max-height: 640px) {
+  .ambient-band { height: clamp(100px, 20dvh, 160px); }
+}
+@media (max-height: 460px) {
+  .ambient-band { height: 56px; }
+}
+
+/* === Theme palettes ===
+   Each block overrides the variables declared on :root (Midnight). Selected via
+   the data-theme attribute on <html>, set by useTheme.ts / lib/themes.ts.
+   Midnight needs no block -- it is the :root default.
+   Every block also matches [data-theme-preview="<id>"], so ThemePicker's
+   swatches render each theme's real colors from this one definition. */
+
+/* Paper (light, green) -- the original light theme */
+:root[data-theme="paper"],
+[data-theme-preview="paper"] {
+  --bg-primary: #eeede8;
+  --bg-secondary: #f9f9f7;
+  --bg-tertiary: #f1f0ec;
+  --bg-input: #ffffff;
+  --border-default: #dddcd5;
+  --border-hover: #c9c8c0;
+  --border-focus: rgba(0, 0, 0, 0.2);
+  --text-primary: #18191b;
+  --text-secondary: #3d4046;
+  --text-tertiary: #3d4046;
+  --text-muted: #5f636a; /* prototype .th-paper (calm redesign 2026-10-27); was #707070 */
+  --status-success: #17733f;
+  --status-warning: #8a5300;
+  --status-error: #b42318;
+  --on-err: #ffffff; /* deep red: white clears 4.5:1, the default ink does not */
+  --status-info: #1f5fbf;
+  --status-neutral: #6b7280;
+  --accent-primary: #116f37;
+  --accent-primary-hover: #0d5a2c;
+  --accent-subtle: rgba(17, 111, 55, 0.1);
+  --on-accent: #ffffff; /* deep green accent: white ink clears 4.5:1 */
+  --nav-hover-bg: rgba(0, 0, 0, 0.05);
+  --nav-active-bg: rgba(0, 0, 0, 0.05);
+  /* Darkened for contrast on a light background, same three roles. */
+  --flow-gate: #7e22ce;
+  --flow-upstream: #7f2c34;
+  --flow-halted: #a86a12;
+}
+
+/* Ocean (dark, cyan) */
+:root[data-theme="ocean"],
+[data-theme-preview="ocean"] {
+  --bg-primary: #0b1220;
+  --bg-secondary: #10192a;
+  --bg-tertiary: #18253b;
+  --bg-input: #0e1626;
+  --border-default: rgba(120, 180, 255, 0.08);
+  --border-hover: rgba(120, 180, 255, 0.18);
+  --border-focus: rgba(120, 180, 255, 0.35);
+  --text-primary: #e8f0fb;
+  --text-secondary: #93a4c0;
+  --text-tertiary: #7e90ad;
+  --text-muted: #7d8ea9; /* Rule M1, 2026-10-27 (CROSS-06): was #73849f, 4.05:1 */
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #fb7185;
+  --status-info: #60a5fa;
+  --status-neutral: #64748b;
+  --accent-primary: #22d3ee;
+  --accent-primary-hover: #06b6d4;
+  --accent-subtle: rgba(34, 211, 238, 0.12);
+  --chart-1: #22d3ee; --chart-2: #60a5fa; --chart-3: #a855f7; --chart-4: #fbbf24; --chart-5: #fb7185;
+  --nav-hover-bg: rgba(120, 180, 255, 0.06);
+  --nav-active-bg: rgba(120, 180, 255, 0.08);
+}
+
+/* Ember (dark, amber) */
+:root[data-theme="ember"],
+[data-theme-preview="ember"] {
+  --bg-primary: #14100c;
+  --bg-secondary: #1b150e;
+  --bg-tertiary: #261d13;
+  --bg-input: #181208;
+  --border-default: rgba(255, 200, 120, 0.08);
+  --border-hover: rgba(255, 200, 120, 0.18);
+  --border-focus: rgba(255, 200, 120, 0.35);
+  --text-primary: #f7eee2;
+  --text-secondary: #c2ad94;
+  --text-tertiary: #a8957f;
+  --text-muted: #968571; /* Rule M1, 2026-10-27 (CROSS-06): was #8f7e6a, 4.23:1 */
+  --status-success: #84cc16;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #38bdf8;
+  --status-neutral: #78716c;
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #d97706;
+  --accent-subtle: rgba(245, 158, 11, 0.13);
+  --chart-1: #f59e0b; --chart-2: #38bdf8; --chart-3: #84cc16; --chart-4: #f87171; --chart-5: #a78bfa;
+  --nav-hover-bg: rgba(255, 200, 120, 0.06);
+  --nav-active-bg: rgba(255, 200, 120, 0.08);
+}
+
+/* Royal (dark, violet) */
+:root[data-theme="royal"],
+[data-theme-preview="royal"] {
+  --bg-primary: #0e0a1a;
+  --bg-secondary: #161026;
+  --bg-tertiary: #201736;
+  --bg-input: #120c22;
+  --border-default: rgba(180, 140, 255, 0.09);
+  --border-hover: rgba(180, 140, 255, 0.2);
+  --border-focus: rgba(180, 140, 255, 0.38);
+  --text-primary: #efe9fb;
+  --text-secondary: #b1a3cf;
+  --text-tertiary: #9a8cba;
+  --text-muted: #8e7faa; /* Rule M1, 2026-10-27 (CROSS-06): was #8778a3, 4.24:1 */
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #fb7185;
+  --status-info: #818cf8;
+  --status-neutral: #6b7280;
+  --accent-primary: #ad5bfd; /* Rule M1, 2026-10-27 (CROSS-06): was #a855f7, 4.29:1 */
+  --accent-primary-hover: #993eeb; /* follows the accent (was #9333ea) */
+  --accent-subtle: rgba(168, 85, 247, 0.14);
+  --chart-1: #a855f7; --chart-2: #818cf8; --chart-3: #34d399; --chart-4: #fbbf24; --chart-5: #fb7185;
+  --nav-hover-bg: rgba(180, 140, 255, 0.06);
+  --nav-active-bg: rgba(180, 140, 255, 0.08);
+}
+
+/* Nord Frost (light, muted blue) */
+:root[data-theme="frost"],
+[data-theme-preview="frost"] {
+  --bg-primary: #eceff4;
+  --bg-secondary: #fafbfc;
+  --bg-tertiary: #e3e6eb;
+  --bg-input: #ffffff;
+  --border-default: rgba(46, 52, 64, 0.1);
+  --border-hover: rgba(46, 52, 64, 0.18);
+  --border-focus: rgba(94, 129, 172, 0.5);
+  --text-primary: #2e3440;
+  --text-secondary: #4c566a;
+  --text-tertiary: #5c667a;
+  --text-muted: #5f6675; /* Rule M1, 2026-10-27 (CROSS-06): was #646b7a, 4.28:1 */
+  --status-success: #556d3f; /* Rule M1, 2026-10-27 (CROSS-06): was #a3be8c, 1.63:1 */
+  --status-warning: #7e6120; /* Rule M1, 2026-10-27 (CROSS-06): was #ebcb8b, 1.25:1 */
+  --status-error: #a34852; /* Rule M1, 2026-10-27 (CROSS-06): was #bf616a, 3.27:1 */
+  --on-err: #ffffff; /* deep red: white clears 4.5:1, the default ink does not */
+  --status-info: #456791; /* Rule M1, 2026-10-27 (CROSS-06): was #5e81ac, 3.22:1 */
+  --status-neutral: #6b7280;
+  --accent-primary: #456791; /* Rule M1, 2026-10-27 (CROSS-06): was #5e81ac, 3.22:1 */
+  --accent-primary-hover: #3b5677; /* follows the accent (was #4c6f9a) */
+  --on-accent: #ffffff; /* deep blue accent: white ink clears 4.5:1 */
+  --accent-subtle: rgba(94, 129, 172, 0.12);
+  --nav-hover-bg: rgba(46, 52, 64, 0.05);
+  --nav-active-bg: rgba(46, 52, 64, 0.08);
+}
+
+/* Dawn (light, warm cream + coral) */
+:root[data-theme="dawn"],
+[data-theme-preview="dawn"] {
+  --bg-primary: #fdf6ee;
+  --bg-secondary: #fffbf6;
+  --bg-tertiary: #f6ede4;
+  --bg-input: #fffbf6;
+  --border-default: rgba(120, 70, 40, 0.1);
+  --border-hover: rgba(120, 70, 40, 0.18);
+  --border-focus: rgba(251, 113, 133, 0.45);
+  --text-primary: #3a2a23;
+  --text-secondary: #7a5f52;
+  --text-tertiary: #7f6559; /* Rule M1, 2026-10-27 (CROSS-06): was #846a5e, 4.32:1 */
+  --text-muted: #7d6657; /* Rule M1, 2026-10-27 (CROSS-06): was #836c5d, 4.25:1 */
+  --status-success: #057c35; /* Rule M1, 2026-10-27 (CROSS-06): was #16a34a, 2.85:1 */
+  --status-warning: #9b5b04; /* Rule M1, 2026-10-27 (CROSS-06): was #ea8c00, 2.20:1 */
+  --status-error: #d6023f; /* Rule M1, 2026-10-27 (CROSS-06): was #e11d48, 4.06:1 */
+  --on-err: #ffffff; /* deep red: white clears 4.5:1, the default ink does not */
+  --status-info: #05786e; /* Rule M1, 2026-10-27 (CROSS-06): was #0d9488, 3.24:1 */
+  --status-neutral: #78716c;
+  --accent-primary: #be3953; /* Rule M1, 2026-10-27 (CROSS-06): was #fb7185, 2.33:1 */
+  --accent-primary-hover: #b40a27; /* follows the accent (was #f43f5e) */
+  --on-accent: #ffffff; /* deep rose accent: white ink clears 4.5:1 */
+  --accent-subtle: rgba(251, 113, 133, 0.12);
+  --nav-hover-bg: rgba(120, 70, 40, 0.05);
+  --nav-active-bg: rgba(251, 113, 133, 0.1);
+}
+
+/* Sky (light, crisp white + azure) */
+:root[data-theme="sky"],
+[data-theme-preview="sky"] {
+  --bg-primary: #f4f8fc;
+  --bg-secondary: #fdfefe;
+  --bg-tertiary: #eaf0f7;
+  --bg-input: #ffffff;
+  --border-default: rgba(14, 80, 130, 0.1);
+  --border-hover: rgba(14, 80, 130, 0.18);
+  --border-focus: rgba(14, 165, 233, 0.45);
+  --text-primary: #0f2438;
+  --text-secondary: #4a6379;
+  --text-tertiary: #566e84; /* Rule M1, 2026-10-27 (CROSS-06): was #5a7389, 4.31:1 on surface-2 */
+  --text-muted: #566e83; /* Rule M1, 2026-10-27 (CROSS-06): was #5b7388, 4.30:1 on surface-2 */
+  --status-success: #047857; /* Rule M1, 2026-10-27 (CROSS-06): was #059669, 3.53:1 */
+  --status-warning: #92400e; /* Rule M1, 2026-10-27 (CROSS-06): was #d97706, 2.99:1 */
+  --status-error: #b91c1c; /* Rule M1, 2026-10-27 (CROSS-06): was #dc2626, 4.21:1 on surface-2 */
+  --on-err: #ffffff; /* deep red: white clears 4.5:1, the default ink does not */
+  --status-info: #0369a1; /* Rule M1, 2026-10-27 (CROSS-06): was #0ea5e9, 2.60:1 */
+  --status-neutral: #64748b;
+  --accent-primary: #0369a1; /* Rule M1, 2026-10-27 (CROSS-06): was #0ea5e9, 2.60:1 as text */
+  --accent-primary-hover: #075985;
+  --on-accent: #ffffff; /* deep azure accent: white ink clears 4.5:1 */
+  --accent-subtle: rgba(14, 165, 233, 0.12);
+  --nav-hover-bg: rgba(14, 80, 130, 0.05);
+  --nav-active-bg: rgba(14, 165, 233, 0.1);
+}
+
+/* === Added dark themes (2026-10-18) ===
+   Classics use each theme's official palette (source named per block); slots
+   the official palette lacks are blended from two of its own colors. */
+
+/* Catppuccin Mocha (classic) -- github.com/catppuccin/palette */
+:root[data-theme="mocha"],
+[data-theme-preview="mocha"] {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #292a3b;
+  --bg-tertiary: #3b3d4f;
+  --bg-input: #11111b;
+  --border-default: rgba(180, 190, 254, 0.08);
+  --border-hover: rgba(180, 190, 254, 0.18);
+  --border-focus: rgba(180, 190, 254, 0.35);
+  --text-primary: #cdd6f4;
+  --text-secondary: #bac2de;
+  --text-tertiary: #a6adc8;
+  --text-muted: #a4aac4; /* Rule M1, 2026-10-27 (CROSS-06): was #8d93ac, 3.51:1 */
+  --status-success: #a6e3a1;
+  --status-warning: #f9e2af;
+  --status-error: #f38ba8;
+  --status-info: #89b4fa;
+  --status-neutral: #6c7086;
+  --accent-primary: #cba6f7;
+  --accent-primary-hover: #ac8ed3;
+  --accent-subtle: rgba(203, 166, 247, 0.12);
+  --chart-1: #cba6f7;
+  --chart-2: #89b4fa;
+  --chart-3: #a6e3a1;
+  --chart-4: #fab387;
+  --chart-5: #f38ba8;
+  --nav-hover-bg: rgba(180, 190, 254, 0.05);
+  --nav-active-bg: rgba(180, 190, 254, 0.08);
+}
+
+/* Tokyo Night (classic) -- github.com/folke/tokyonight.nvim */
+:root[data-theme="tokyo-night"],
+[data-theme-preview="tokyo-night"] {
+  --bg-primary: #1a1b26;
+  --bg-secondary: #232637;
+  --bg-tertiary: #25293b;
+  --bg-input: #16161e;
+  --border-default: rgba(122, 162, 247, 0.08);
+  --border-hover: rgba(122, 162, 247, 0.18);
+  --border-focus: rgba(122, 162, 247, 0.35);
+  --text-primary: #c0caf5;
+  --text-secondary: #a9b1d6;
+  --text-tertiary: #8e96b7;
+  --text-muted: #8a91b1; /* Rule M1, 2026-10-27 (CROSS-06): was #878eae, 4.46:1 */
+  --status-success: #9ece6a;
+  --status-warning: #e0af68;
+  --status-error: #f7768e;
+  --status-info: #7dcfff;
+  --status-neutral: #565f89;
+  --accent-primary: #7aa2f7;
+  --accent-primary-hover: #698ad1;
+  --accent-subtle: rgba(122, 162, 247, 0.12);
+  --chart-1: #7aa2f7;
+  --chart-2: #bb9af7;
+  --chart-3: #9ece6a;
+  --chart-4: #ff9e64;
+  --chart-5: #f7768e;
+  --nav-hover-bg: rgba(122, 162, 247, 0.05);
+  --nav-active-bg: rgba(122, 162, 247, 0.08);
+}
+
+/* Rose Pine (classic) -- github.com/rose-pine/neovim */
+:root[data-theme="rose-pine"],
+[data-theme-preview="rose-pine"] {
+  --bg-primary: #191724;
+  --bg-secondary: #1d1b2a;
+  --bg-tertiary: #232035;
+  --bg-input: #191724;
+  --border-default: rgba(196, 167, 231, 0.08);
+  --border-hover: rgba(196, 167, 231, 0.18);
+  --border-focus: rgba(196, 167, 231, 0.35);
+  --text-primary: #e0def4;
+  --text-secondary: #908caa;
+  --text-tertiary: #908caa;
+  --text-muted: #8c8a9d;
+  --status-success: #9ccfd8;
+  --status-warning: #f6c177;
+  --status-error: #eb6f92;
+  --status-info: #c4a7e7;
+  --status-neutral: #6e6a86;
+  --accent-primary: #ebbcba;
+  --accent-primary-hover: #c59e9f;
+  --accent-subtle: rgba(235, 188, 186, 0.12);
+  --chart-1: #ebbcba;
+  --chart-2: #c4a7e7;
+  --chart-3: #9ccfd8;
+  --chart-4: #f6c177;
+  --chart-5: #eb6f92;
+  --nav-hover-bg: rgba(196, 167, 231, 0.05);
+  --nav-active-bg: rgba(196, 167, 231, 0.08);
+}
+
+/* Kanagawa Wave (classic) -- github.com/rebelot/kanagawa.nvim */
+:root[data-theme="kanagawa"],
+[data-theme-preview="kanagawa"] {
+  --bg-primary: #1f1f28;
+  --bg-secondary: #262631;
+  --bg-tertiary: #30303f;
+  --bg-input: #16161d;
+  --border-default: rgba(220, 215, 186, 0.08);
+  --border-hover: rgba(220, 215, 186, 0.18);
+  --border-focus: rgba(220, 215, 186, 0.35);
+  --text-primary: #dcd7ba;
+  --text-secondary: #c8c093;
+  --text-tertiary: #a3a08e;
+  --text-muted: #9e9b8d; /* Rule M1, 2026-10-27 (CROSS-06): was #928f81, 3.99:1 */
+  --status-success: #98bb6c;
+  --status-warning: #e6c384;
+  --status-error: #f07380; /* Rule M1, 2026-10-27 (CROSS-06): was #e46876, 4.04:1 */
+  --status-info: #7aa89f;
+  --status-neutral: #727169;
+  --accent-primary: #7e9cd8;
+  --accent-primary-hover: #6d86b8;
+  --accent-subtle: rgba(126, 156, 216, 0.12);
+  --chart-1: #7e9cd8;
+  --chart-2: #957fb8;
+  --chart-3: #98bb6c;
+  --chart-4: #ffa066;
+  --chart-5: #d27e99;
+  --nav-hover-bg: rgba(220, 215, 186, 0.05);
+  --nav-active-bg: rgba(220, 215, 186, 0.08);
+}
+
+/* Everforest (classic) -- github.com/sainnhe/everforest */
+:root[data-theme="everforest"],
+[data-theme-preview="everforest"] {
+  --bg-primary: #2d353b;
+  --bg-secondary: #313b40;
+  --bg-tertiary: #394349;
+  --bg-input: #232a2e;
+  --border-default: rgba(211, 198, 170, 0.08);
+  --border-hover: rgba(211, 198, 170, 0.18);
+  --border-focus: rgba(211, 198, 170, 0.35);
+  --text-primary: #d3c6aa;
+  --text-secondary: #a5b2a9; /* Rule M1, 2026-10-27 (CROSS-06): was #9da9a0, 4.16:1 */
+  --text-tertiary: #a5b2a9; /* Rule M1, 2026-10-27 (CROSS-06): was #9da9a0, 4.16:1 */
+  --text-muted: #b7af9b; /* Rule M1, 2026-10-27 (CROSS-06): was #aca490, 4.08:1 */
+  --status-success: #a7c080;
+  --status-warning: #dbbc7f;
+  --status-error: #fb9192; /* Rule M1, 2026-10-27 (CROSS-06): was #e67e80, 3.70:1 */
+  --status-info: #7fbbb3;
+  --status-neutral: #7a8478;
+  --accent-primary: #a7c080;
+  --accent-primary-hover: #91a774;
+  --accent-subtle: rgba(167, 192, 128, 0.12);
+  --chart-1: #a7c080;
+  --chart-2: #7fbbb3;
+  --chart-3: #d699b6;
+  --chart-4: #dbbc7f;
+  --chart-5: #e69875;
+  --nav-hover-bg: rgba(211, 198, 170, 0.05);
+  --nav-active-bg: rgba(211, 198, 170, 0.08);
+}
+
+/* Gruvbox Dark (classic) -- github.com/morhetz/gruvbox */
+:root[data-theme="gruvbox"],
+[data-theme-preview="gruvbox"] {
+  --bg-primary: #1d2021;
+  --bg-secondary: #242525;
+  --bg-tertiary: #343231;
+  --bg-input: #1d2021;
+  --border-default: rgba(235, 219, 178, 0.08);
+  --border-hover: rgba(235, 219, 178, 0.18);
+  --border-focus: rgba(235, 219, 178, 0.35);
+  --text-primary: #ebdbb2;
+  --text-secondary: #d5c4a1;
+  --text-tertiary: #bdae93;
+  --text-muted: #a89984;
+  --status-success: #b8bb26;
+  --status-warning: #fabd2f;
+  --status-error: #ff6e59; /* Rule M1, 2026-10-27 (CROSS-06): was #fb4934, 3.71:1 */
+  --status-info: #83a598;
+  --status-neutral: #928374;
+  --accent-primary: #fe8019;
+  --accent-primary-hover: #d66f1a;
+  --accent-subtle: rgba(254, 128, 25, 0.12);
+  --chart-1: #fe8019;
+  --chart-2: #83a598;
+  --chart-3: #8ec07c;
+  --chart-4: #fabd2f;
+  --chart-5: #d3869b;
+  --nav-hover-bg: rgba(235, 219, 178, 0.05);
+  --nav-active-bg: rgba(235, 219, 178, 0.08);
+}
+
+/* Dracula (classic) -- github.com/dracula/dracula-theme */
+:root[data-theme="dracula"],
+[data-theme-preview="dracula"] {
+  --bg-primary: #282a36;
+  --bg-secondary: #393b4c;
+  --bg-tertiary: #3d4051;
+  --bg-input: #20222b;
+  --border-default: rgba(189, 147, 249, 0.08);
+  --border-hover: rgba(189, 147, 249, 0.18);
+  --border-focus: rgba(189, 147, 249, 0.35);
+  --text-primary: #f8f8f2;
+  --text-secondary: #cecfcc;
+  --text-tertiary: #bababa;
+  --text-muted: #aeaeaf; /* Rule M1, 2026-10-27 (CROSS-06): was #a8a8a9, 4.31:1 */
+  --status-success: #50fa7b;
+  --status-warning: #f1fa8c;
+  --status-error: #ff8e87; /* Rule M1, 2026-10-27 (CROSS-06): was #ff5555, 3.26:1 */
+  --status-info: #8be9fd;
+  --status-neutral: #6272a4;
+  --accent-primary: #c49bff; /* Rule M1, 2026-10-27 (CROSS-06): was #bd93f9, 4.25:1 */
+  --accent-primary-hover: #aa8bd9; /* follows the accent (was #a280d6) */
+  --accent-subtle: rgba(189, 147, 249, 0.12);
+  --chart-1: #bd93f9;
+  --chart-2: #ff79c6;
+  --chart-3: #8be9fd;
+  --chart-4: #50fa7b;
+  --chart-5: #ffb86c;
+  --nav-hover-bg: rgba(189, 147, 249, 0.05);
+  --nav-active-bg: rgba(189, 147, 249, 0.08);
+}
+
+/* Nord Night (classic) -- nordtheme.com */
+:root[data-theme="nord"],
+[data-theme-preview="nord"] {
+  --bg-primary: #2e3440;
+  --bg-secondary: #363c4b;
+  --bg-tertiary: #3e4657;
+  --bg-input: #272c36;
+  --border-default: rgba(136, 192, 208, 0.08);
+  --border-hover: rgba(136, 192, 208, 0.18);
+  --border-focus: rgba(136, 192, 208, 0.35);
+  --text-primary: #eceff4;
+  --text-secondary: #d8dee9;
+  --text-tertiary: #b3b7be;
+  --text-muted: #b2b5bd; /* Rule M1, 2026-10-27 (CROSS-06): was #a4a8b0, 3.97:1 on surface-2 */
+  --status-success: #a3be8c;
+  --status-warning: #ebcb8b;
+  --status-error: #f7a0a8; /* Rule M1, 2026-10-27 (CROSS-06): was #bf616a, 3.05:1 on the page */
+  --status-info: #a0b8d0; /* Rule M1, 2026-10-27 (CROSS-06): was #81a1c1, 4.10:1 on the pane */
+  --status-neutral: #4c566a;
+  --accent-primary: #88c0d0;
+  --accent-primary-hover: #78a7b6;
+  --accent-subtle: rgba(136, 192, 208, 0.12);
+  --chart-1: #88c0d0;
+  --chart-2: #81a1c1;
+  --chart-3: #b48ead;
+  --chart-4: #a3be8c;
+  --chart-5: #d08770;
+  --nav-hover-bg: rgba(136, 192, 208, 0.05);
+  --nav-active-bg: rgba(136, 192, 208, 0.08);
+}
+
+/* GitHub Dimmed (classic) -- @primer/primitives 11.10.0 dark-dimmed.css */
+:root[data-theme="github-dimmed"],
+[data-theme-preview="github-dimmed"] {
+  --bg-primary: #212830;
+  --bg-secondary: #242a34;
+  --bg-tertiary: #2e343e;
+  --bg-input: #151b23;
+  --border-default: rgba(209, 215, 224, 0.08);
+  --border-hover: rgba(209, 215, 224, 0.18);
+  --border-focus: rgba(209, 215, 224, 0.35);
+  --text-primary: #d1d7e0;
+  --text-secondary: #979ea7; /* Rule M1, 2026-10-27 (CROSS-06): was #9198a1, 4.30:1 */
+  --text-tertiary: #979ea7; /* Rule M1, 2026-10-27 (CROSS-06): was #9198a1, 4.30:1 */
+  --text-muted: #979ea6; /* Rule M1, 2026-10-27 (CROSS-06): was #8e959d, 4.14:1 */
+  --status-success: #5baf5e; /* Rule M1, 2026-10-27 (CROSS-06): was #57ab5a, 4.40:1 */
+  --status-warning: #ca942c; /* Rule M1, 2026-10-27 (CROSS-06): was #c69026, 4.42:1 */
+  --status-error: #ff7065; /* Rule M1, 2026-10-27 (CROSS-06): was #e5534b, 3.38:1 */
+  --status-info: #5a9ffb; /* Rule M1, 2026-10-27 (CROSS-06): was #478be6, 3.64:1 */
+  --status-neutral: #6a7179;
+  --accent-primary: #5a9ffb; /* Rule M1, 2026-10-27 (CROSS-06): was #478be6, 3.64:1 */
+  --accent-primary-hover: #5f8fce; /* follows the accent (was #4079c5) */
+  --accent-subtle: rgba(71, 139, 230, 0.12);
+  --chart-1: #478be6;
+  --chart-2: #986ee2;
+  --chart-3: #57ab5a;
+  --chart-4: #c69026;
+  --chart-5: #e5534b;
+  --nav-hover-bg: rgba(209, 215, 224, 0.05);
+  --nav-active-bg: rgba(209, 215, 224, 0.08);
+}
+
+/* Poimandres (classic) -- github.com/drcmda/poimandres-theme */
+:root[data-theme="poimandres"],
+[data-theme-preview="poimandres"] {
+  --bg-primary: #1b1e28;
+  --bg-secondary: #282b36;
+  --bg-tertiary: #2b2e3a;
+  --bg-input: #14171e;
+  --border-default: rgba(166, 172, 205, 0.08);
+  --border-hover: rgba(166, 172, 205, 0.18);
+  --border-focus: rgba(166, 172, 205, 0.35);
+  --text-primary: #e4f0fb;
+  --text-secondary: #a6accd;
+  --text-tertiary: #a8b1bc;
+  --text-muted: #9098a2;
+  --status-success: #5fb3a1;
+  --status-warning: #fffac2;
+  --status-error: #df74aa; /* Rule M1, 2026-10-27 (CROSS-06): was #d0679d, 3.93:1 */
+  --status-info: #89ddff;
+  --status-neutral: #506477;
+  --accent-primary: #5de4c7;
+  --accent-primary-hover: #51c0aa;
+  --accent-subtle: rgba(93, 228, 199, 0.12);
+  --chart-1: #5de4c7;
+  --chart-2: #add7ff;
+  --chart-3: #f087bd;
+  --chart-4: #fffac2;
+  --chart-5: #91b4d5;
+  --nav-hover-bg: rgba(166, 172, 205, 0.05);
+  --nav-active-bg: rgba(166, 172, 205, 0.08);
+}
+
+/* Vesper (classic) -- github.com/raunofreiberg/vesper (info blue is not in Vesper) */
+:root[data-theme="vesper"],
+[data-theme-preview="vesper"] {
+  --bg-primary: #101010;
+  --bg-secondary: #171717;
+  --bg-tertiary: #222222;
+  --bg-input: #161616;
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.35);
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #b7b7b7;
+  --text-muted: #9b9b9b;
+  --status-success: #99ffe4;
+  --status-warning: #ffc799;
+  --status-error: #ff8080;
+  --status-info: #9fc6ff;
+  --status-neutral: #5c5c5c;
+  --accent-primary: #ffc799;
+  --accent-primary-hover: #d4a680;
+  --accent-subtle: rgba(255, 199, 153, 0.12);
+  --chart-1: #ffc799;
+  --chart-2: #99ffe4;
+  --chart-3: #ff8080;
+  --chart-4: #a0a0a0;
+  --chart-5: #e8e8e8;
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Oxocarbon (classic) -- github.com/nyoom-engineering/base16-oxocarbon (warning yellow is not in it) */
+:root[data-theme="oxocarbon"],
+[data-theme-preview="oxocarbon"] {
+  --bg-primary: #161616;
+  --bg-secondary: #202020;
+  --bg-tertiary: #303030;
+  --bg-input: #0f0f0f;
+  --border-default: rgba(242, 244, 248, 0.08);
+  --border-hover: rgba(242, 244, 248, 0.18);
+  --border-focus: rgba(242, 244, 248, 0.35);
+  --text-primary: #f2f4f8;
+  --text-secondary: #dde1e6;
+  --text-tertiary: #b0b1b4;
+  --text-muted: #969799;
+  --status-success: #42be65;
+  --status-warning: #f1c21b;
+  --status-error: #fc60a2; /* Rule M1, 2026-10-27 (CROSS-06): was #ee5396, 3.97:1 */
+  --status-info: #33b1ff;
+  --status-neutral: #525252;
+  --accent-primary: #78a9ff;
+  --accent-primary-hover: #668fd5;
+  --accent-subtle: rgba(120, 169, 255, 0.12);
+  --chart-1: #78a9ff;
+  --chart-2: #3ddbd9;
+  --chart-3: #be95ff;
+  --chart-4: #ff7eb6;
+  --chart-5: #42be65;
+  --nav-hover-bg: rgba(242, 244, 248, 0.05);
+  --nav-active-bg: rgba(242, 244, 248, 0.08);
+}
+
+/* Ayu Mirage (classic) -- github.com/ayu-theme/ayu-colors */
+:root[data-theme="ayu-mirage"],
+[data-theme-preview="ayu-mirage"] {
+  --bg-primary: #1f2430;
+  --bg-secondary: #222734;
+  --bg-tertiary: #262c38;
+  --bg-input: #181c26;
+  --border-default: rgba(204, 202, 194, 0.08);
+  --border-hover: rgba(204, 202, 194, 0.18);
+  --border-focus: rgba(204, 202, 194, 0.35);
+  --text-primary: #cccac2;
+  --text-secondary: #a9a9a5;
+  --text-tertiary: #989896;
+  --text-muted: #939392;
+  --status-success: #87d96c;
+  --status-warning: #ffa659;
+  --status-error: #f28779;
+  --status-info: #73d0ff;
+  --status-neutral: #6e7c8f;
+  --accent-primary: #ffcd66;
+  --accent-primary-hover: #d7af5c;
+  --accent-subtle: rgba(255, 205, 102, 0.12);
+  --chart-1: #ffcd66;
+  --chart-2: #73d0ff;
+  --chart-3: #95e6cb;
+  --chart-4: #dfbfff;
+  --chart-5: #f28779;
+  --nav-hover-bg: rgba(204, 202, 194, 0.05);
+  --nav-active-bg: rgba(204, 202, 194, 0.08);
+}
+
+/* Night Owl (classic) -- github.com/sdras/night-owl-vscode-theme (error uses its orange) */
+:root[data-theme="night-owl"],
+[data-theme-preview="night-owl"] {
+  --bg-primary: #011627;
+  --bg-secondary: #091d2e;
+  --bg-tertiary: #122635;
+  --bg-input: #010f1b;
+  --border-default: rgba(130, 170, 255, 0.08);
+  --border-hover: rgba(130, 170, 255, 0.18);
+  --border-focus: rgba(130, 170, 255, 0.35);
+  --text-primary: #d6deeb;
+  --text-secondary: #abb6c4;
+  --text-tertiary: #96a2b0;
+  --text-muted: #818e9d; /* Rule M1, 2026-10-27 (CROSS-06): was #7d8a99, 4.41:1 */
+  --status-success: #c5e478;
+  --status-warning: #ecc48d;
+  --status-error: #f78c6c;
+  --status-info: #c792ea;
+  --status-neutral: #637777;
+  --accent-primary: #82aaff;
+  --accent-primary-hover: #6b8fd8;
+  --accent-subtle: rgba(130, 170, 255, 0.12);
+  --chart-1: #82aaff;
+  --chart-2: #c792ea;
+  --chart-3: #c5e478;
+  --chart-4: #ecc48d;
+  --chart-5: #f78c6c;
+  --nav-hover-bg: rgba(130, 170, 255, 0.05);
+  --nav-active-bg: rgba(130, 170, 255, 0.08);
+}
+
+/* Solarized Dark (classic) -- ethanschoonover.com/solarized */
+:root[data-theme="solarized"],
+[data-theme-preview="solarized"] {
+  --bg-primary: #002b36;
+  --bg-secondary: #04323d;
+  --bg-tertiary: #05333f;
+  --bg-input: #002029;
+  --border-default: rgba(147, 161, 161, 0.08);
+  --border-hover: rgba(147, 161, 161, 0.18);
+  --border-focus: rgba(147, 161, 161, 0.35);
+  --text-primary: #93a1a1;
+  --text-secondary: #88989a; /* was #839496: under 4.5:1 (design Rule T3, 2026-10-19) */
+  --text-tertiary: #88989a; /* was #839496: under 4.5:1 (design Rule T3, 2026-10-19) */
+  --text-muted: #88989a; /* was #839496: under 4.5:1 (design Rule T3, 2026-10-19) */
+  --status-success: #8ca015; /* Rule M1, 2026-10-27 (CROSS-06): was #859900, 4.22:1 */
+  --status-warning: #bc9015; /* Rule M1, 2026-10-27 (CROSS-06): was #b58900, 4.22:1 */
+  /* Its body text has the least headroom of any theme, so highlighted text and
+     callout titles take the palette's brighter base2 to stay over 4.5:1. */
+  --text-emphasis: #eee8d5;
+  --status-error: #ff6358; /* Rule M1, 2026-10-27 (CROSS-06): was #dc322f, 2.93:1 */
+  --on-err: #0a0a0a; /* Rule M1, 2026-10-27: the error is lighter now, so the dark ink clears 4.5:1 and white no longer does */
+  --status-info: #33a79e; /* Rule M1, 2026-10-27 (CROSS-06): was #2aa198, 4.29:1 */
+  --status-neutral: #586e75;
+  --accent-primary: #3d9de5; /* Rule M1, 2026-10-27 (CROSS-06): was #268bd2, 3.68:1 */
+  --accent-primary-hover: #2592da; /* follows the accent (was #1f7ab6) */
+  --accent-subtle: rgba(38, 139, 210, 0.12);
+  --chart-1: #268bd2;
+  --chart-2: #2aa198;
+  --chart-3: #6c71c4;
+  --chart-4: #b58900;
+  --chart-5: #d33682;
+  --nav-hover-bg: rgba(147, 161, 161, 0.05);
+  --nav-active-bg: rgba(147, 161, 161, 0.08);
+}
+
+/* Orca (gray) -- github.com/stablyai/orca issue #25277 + finnformicaflow/orca PR #134 */
+:root[data-theme="orca"],
+[data-theme-preview="orca"] {
+  --bg-primary: #111111;
+  --bg-secondary: #161616;
+  --bg-tertiary: #1f1f1f;
+  --bg-input: #0b0b0b;
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.35);
+  --text-primary: #e8e8e8;
+  --text-secondary: #b8b8b8;
+  --text-tertiary: #a8a8a8;
+  --text-muted: #9e9e9e;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #7cb4f5;
+  --status-neutral: #6b6b6b;
+  --accent-primary: #e8e8e8;
+  --accent-primary-hover: #ffffff;
+  --accent-subtle: rgba(232, 232, 232, 0.12);
+  --chart-1: #e8e8e8;
+  --chart-2: #7cb4f5;
+  --chart-3: #4ade80;
+  --chart-4: #fbbf24;
+  --chart-5: #f87171;
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Carbon (gray) -- original */
+:root[data-theme="carbon"],
+[data-theme-preview="carbon"] {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #151515;
+  --bg-input: #020202;
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.35);
+  --text-primary: #ececec;
+  --text-secondary: #a6a6a6;
+  --text-tertiary: #929292;
+  --text-muted: #808080;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #60a5fa;
+  --status-neutral: #5e5e5e;
+  --accent-primary: #2dd4bf;
+  --accent-primary-hover: #26af9e;
+  --accent-subtle: rgba(45, 212, 191, 0.12);
+  --chart-1: #2dd4bf;
+  --chart-2: #60a5fa;
+  --chart-3: #a78bfa;
+  --chart-4: #fbbf24;
+  --chart-5: #f87171;
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Zinc (gray) -- original, Tailwind zinc scale (from memory) */
+:root[data-theme="zinc"],
+[data-theme-preview="zinc"] {
+  --bg-primary: #09090b;
+  --bg-secondary: #121215;
+  --bg-tertiary: #202022;
+  --bg-input: #050506;
+  --border-default: rgba(228, 228, 231, 0.08);
+  --border-hover: rgba(228, 228, 231, 0.18);
+  --border-focus: rgba(228, 228, 231, 0.35);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #b2b2b2;
+  --text-muted: #959596;
+  --status-success: #4ade80;
+  --status-warning: #facc15;
+  --status-error: #f87171;
+  --status-info: #818cf8;
+  --status-neutral: #71717a;
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #309dcd;
+  --accent-subtle: rgba(56, 189, 248, 0.12);
+  --chart-1: #38bdf8;
+  --chart-2: #818cf8;
+  --chart-3: #4ade80;
+  --chart-4: #facc15;
+  --chart-5: #f87171;
+  --nav-hover-bg: rgba(228, 228, 231, 0.05);
+  --nav-active-bg: rgba(228, 228, 231, 0.08);
+}
+
+/* Slate (gray) -- original */
+:root[data-theme="slate"],
+[data-theme-preview="slate"] {
+  --bg-primary: #0f1115;
+  --bg-secondary: #14161c;
+  --bg-tertiary: #1c1f26;
+  --bg-input: #0a0c0f;
+  --border-default: rgba(185, 198, 216, 0.08);
+  --border-hover: rgba(185, 198, 216, 0.18);
+  --border-focus: rgba(185, 198, 216, 0.35);
+  --text-primary: #e6e9ee;
+  --text-secondary: #a9b1bd;
+  --text-tertiary: #a6a8ad;
+  --text-muted: #8c8e93;
+  --status-success: #6fcf97;
+  --status-warning: #e9c46a;
+  --status-error: #e57373;
+  --status-info: #7fb2f0;
+  --status-neutral: #5f6875;
+  --accent-primary: #9fb8d6;
+  --accent-primary-hover: #859ab3;
+  --accent-subtle: rgba(159, 184, 214, 0.12);
+  --chart-1: #9fb8d6;
+  --chart-2: #7fb2f0;
+  --chart-3: #6fcf97;
+  --chart-4: #e9c46a;
+  --chart-5: #e57373;
+  --nav-hover-bg: rgba(185, 198, 216, 0.05);
+  --nav-active-bg: rgba(185, 198, 216, 0.08);
+}
+
+/* Stone (gray) -- original */
+:root[data-theme="stone"],
+[data-theme-preview="stone"] {
+  --bg-primary: #121110;
+  --bg-secondary: #171615;
+  --bg-tertiary: #211f1d;
+  --bg-input: #0c0b0a;
+  --border-default: rgba(232, 223, 208, 0.08);
+  --border-hover: rgba(232, 223, 208, 0.18);
+  --border-focus: rgba(232, 223, 208, 0.35);
+  --text-primary: #ebe7e1;
+  --text-secondary: #b3aca2;
+  --text-tertiary: #aaa7a2;
+  --text-muted: #908d89;
+  --status-success: #8fbf7f;
+  --status-warning: #e3b25f;
+  --status-error: #e07a6a;
+  --status-info: #8fb1cc;
+  --status-neutral: #6e6860;
+  --accent-primary: #d9c4a0;
+  --accent-primary-hover: #b5a486;
+  --accent-subtle: rgba(217, 196, 160, 0.12);
+  --chart-1: #d9c4a0;
+  --chart-2: #8fb1cc;
+  --chart-3: #8fbf7f;
+  --chart-4: #e3b25f;
+  --chart-5: #e07a6a;
+  --nav-hover-bg: rgba(232, 223, 208, 0.05);
+  --nav-active-bg: rgba(232, 223, 208, 0.08);
+}
+
+/* Gunmetal (gray) -- original */
+:root[data-theme="gunmetal"],
+[data-theme-preview="gunmetal"] {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #222223;
+  --bg-tertiary: #29292c;
+  --bg-input: #181818;
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.35);
+  --text-primary: #e4e4e4;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #a9a9a9;
+  --text-muted: #919191;
+  --status-success: #73c991;
+  --status-warning: #e2c08d;
+  --status-error: #f48771;
+  --status-info: #75beff;
+  --status-neutral: #6e6e6e;
+  --accent-primary: #4daafc;
+  --accent-primary-hover: #4591d4;
+  --accent-subtle: rgba(77, 170, 252, 0.12);
+  --chart-1: #4daafc;
+  --chart-2: #c586c0;
+  --chart-3: #73c991;
+  --chart-4: #e2c08d;
+  --chart-5: #f48771;
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* OLED Mono (modern) -- original */
+:root[data-theme="oled"],
+[data-theme-preview="oled"] {
+  --bg-primary: #000000;
+  --bg-secondary: #060606;
+  --bg-tertiary: #111111;
+  --bg-input: #050505;
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-focus: rgba(255, 255, 255, 0.35);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #8f8f8f;
+  --text-muted: #7d7d7d;
+  --status-success: #45d483;
+  --status-warning: #f5b73b;
+  --status-error: #ff6166;
+  --status-info: #52a8ff;
+  --status-neutral: #6b6b6b;
+  --accent-primary: #ededed;
+  --accent-primary-hover: #ffffff;
+  --accent-subtle: rgba(237, 237, 237, 0.12);
+  --chart-1: #ededed;
+  --chart-2: #52a8ff;
+  --chart-3: #45d483;
+  --chart-4: #f5b73b;
+  --chart-5: #ff6166;
+  --nav-hover-bg: rgba(255, 255, 255, 0.05);
+  --nav-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Graphite (modern) -- original */
+:root[data-theme="graphite"],
+[data-theme-preview="graphite"] {
+  --bg-primary: #08090a;
+  --bg-secondary: #0f1011;
+  --bg-tertiary: #191a1b;
+  --bg-input: #0d0e0f;
+  --border-default: rgba(200, 204, 255, 0.08);
+  --border-hover: rgba(200, 204, 255, 0.18);
+  --border-focus: rgba(200, 204, 255, 0.35);
+  --text-primary: #f7f8f8;
+  --text-secondary: #b4b8bf;
+  --text-tertiary: #9a9fa8;
+  --text-muted: #8a8f98;
+  --status-success: #4cc38a;
+  --status-warning: #f2c94c;
+  --status-error: #eb5757;
+  --status-info: #6fb6ff;
+  --status-neutral: #6b6f76;
+  --accent-primary: #8b93f8;
+  --accent-primary-hover: #737acd;
+  --accent-subtle: rgba(139, 147, 248, 0.12);
+  --chart-1: #8b93f8;
+  --chart-2: #6fb6ff;
+  --chart-3: #4cc38a;
+  --chart-4: #f2c94c;
+  --chart-5: #eb5757;
+  --nav-hover-bg: rgba(200, 204, 255, 0.05);
+  --nav-active-bg: rgba(200, 204, 255, 0.08);
+}
+
+/* Synthwave (modern) -- original, inspired by SynthWave 84 */
+:root[data-theme="synthwave"],
+[data-theme-preview="synthwave"] {
+  --bg-primary: #140b1f;
+  --bg-secondary: #1c1029;
+  --bg-tertiary: #281638;
+  --bg-input: #0e0716;
+  --border-default: rgba(255, 79, 184, 0.08);
+  --border-hover: rgba(255, 79, 184, 0.18);
+  --border-focus: rgba(255, 79, 184, 0.35);
+  --text-primary: #f4eefe;
+  --text-secondary: #c5b3dd;
+  --text-tertiary: #b1aabb;
+  --text-muted: #968fa0;
+  --status-success: #72f1b8;
+  --status-warning: #fede5d;
+  --status-error: #fe4450;
+  --status-info: #36f9f6;
+  --status-neutral: #7a6a90;
+  --accent-primary: #ff4fb8;
+  --accent-primary-hover: #d5439c;
+  --accent-subtle: rgba(255, 79, 184, 0.12);
+  --chart-1: #ff4fb8;
+  --chart-2: #36f9f6;
+  --chart-3: #72f1b8;
+  --chart-4: #fede5d;
+  --chart-5: #ff8b39;
+  --nav-hover-bg: rgba(255, 79, 184, 0.05);
+  --nav-active-bg: rgba(255, 79, 184, 0.08);
+}
+
+/*
+ * The low-contrast themes' running line (2026-10-18). Their own body text is too
+ * dim to blend toward, so the blue blends toward white instead -- the one value
+ * that clears 4.5:1 on all four lit rows (live-contrast.test.ts, measured: Nord
+ * needs 60%, the others clear it with room). After every theme block, so it wins.
+ */
+:root[data-theme="nord"],
+:root[data-theme="everforest"],
+:root[data-theme="github-dimmed"],
+:root[data-theme="solarized"] {
+  --live-text: color-mix(in srgb, var(--status-info) 60%, white);
+}
+
+/* All custom styles in @layer base so they don't override Tailwind utilities */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Stop touch scroll-chaining from leaking to the page (e.g. dragging the
+     terminal viewport scrolling the window behind it on mobile). */
+  html, body {
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100dvh;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  :root.light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* Focus-visible ring for keyboard navigation (WCAG 2.4.7) */
+  /* ONE RING COLOUR (CROSS-15, 2026-10-27). At rest outline-color is
+     currentColor, and Tailwind 4's `transition-colors` includes outline-color,
+     so on every row carrying it (the sidebar) the ring FADED from the text
+     colour to the accent and read as grey for its first 150ms. Resting the
+     colour on the accent leaves the transition nothing to animate. */
+  *, ::before, ::after {
+    outline-color: var(--accent-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+  /* Allow components to override with ring utilities */
+  [data-focus-visible-added] {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Component-level styles in @layer components */
+@layer components {
+  /* CALM REDESIGN (2026-10-27): "glass" is now a plain filled surface. The
+     blur and the translucency were most of what made the app loud -- a panel
+     over a dot grid over a near-black page -- and the approved prototype draws
+     every card as an opaque --bg-secondary with a hairline. The class name is
+     kept because 145 call sites use it; it no longer means frosted glass. */
+  .glass {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+  }
+
+  .glass-sidebar {
+    background: var(--bg-primary);
+  }
+
+  :root.light .glass-sidebar {
+    background: var(--bg-primary);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  :root.light .dot-grid {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  }
+
+  .pulse-dot {
+    animation: pulse-green 2s infinite ease-in-out;
+  }
+
+  .hud-fade-enter {
+    animation: hud-fade-in 300ms ease;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+  }
+
+  .log-viewer {
+    background: #050505;
+    font-family: var(--font-mono-stack);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  :root.light .log-viewer {
+    background: #1e1e1e;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  /* Full-bleed layout utility for edge-to-edge panels (Files, Terminal) */
+  .full-bleed {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    margin-bottom: -1rem;
+  }
+  @media (min-width: 768px) {
+    .full-bleed {
+      margin-left: -1.5rem;
+      margin-right: -1.5rem;
+      margin-bottom: -1.5rem;
+    }
+  }
+
+  /* Safe area padding for bottom nav */
+  .bottom-nav-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /*
+   * COLOUR AND TRANSFORM IN ONE DECLARATION.
+   *
+   * Tailwind's `transition-colors` and `transition-transform` both write the
+   * SAME property -- `transition-property` -- so an element carrying both does
+   * not get both. The generated stylesheet emits them in the order
+   * .transition-all, .transition-colors, .transition-opacity,
+   * .transition-transform, and later wins at equal specificity. Measured, not
+   * assumed: in dist/assets/index-DMwcNsvK.css those four sit at byte offsets
+   * 83879, 84077, 84412 and 84618, so `transition-transform` is last and the
+   * colour fade is silently dropped.
+   *
+   * That mattered the moment pressed states were added app-wide, because the
+   * natural way to write one is to append `transition-transform` next to the
+   * `transition-colors` a control already had -- which trades a hover fade for
+   * a press animation rather than getting both. 154 class strings across 46
+   * files had landed in exactly that state.
+   *
+   * The property list is deliberately explicit rather than `transition-all`:
+   * `all` includes layout properties, and animating those off the compositor
+   * is how a press animation turns into a dropped frame.
+   */
+  .transition-press {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  /* Touch target utility - ensures minimum 44px tap area */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /*
+   * Same 44x44 floor (WCAG 2.5.5 / Apple HIG) but ONLY below lg -- the widths
+   * that get the bottom nav and are driven by a finger. Desktop stays at the
+   * density it was designed for, so this is the class to reach for on a control
+   * that exists at both sizes; `.touch-target` above is unconditional and is
+   * kept for the graph toolbar, which asks for it at every width.
+   *
+   * It sets no `display`, so a button keeps its own flex/inline-flex and its own
+   * centring. `min-width` sits in @layer components, so an explicit Tailwind
+   * `min-w-0` still wins where a control has to stay shrinkable in a flex row;
+   * `min-height` is a different property from `height`, so an `h-8` control is
+   * lifted to 44 without a fight.
+   */
+  @media (max-width: 1023px) {
+    .touch-compact {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+}
+
+/* Keyframes (outside layers - they don't affect specificity) */
+@keyframes pulse-green {
+  0% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.5; transform: scale(0.9); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes hud-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* FAB sonar pulse ring (circular, for the floating action button) */
+@keyframes fab-pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Mic button pulse ring (rectangular, for the in-panel mic button) */
+@keyframes mic-pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.fab-pulse-ring {
+  animation: fab-pulse-ring 1.2s ease-out infinite;
+}
+
+.mic-pulse-ring {
+  animation: mic-pulse-ring 0.9s ease-out infinite;
+}
+
+/* Respect user motion preferences (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .fab-pulse-ring,
+  .mic-pulse-ring,
+  .hud-fade-enter {
+    animation: none !important;
+  }
+  .skeleton {
+    animation: none !important;
+    background: var(--bg-tertiary) !important;
+  }
+  .animate-slide-down,
+  .animate-slide-in-right {
+    animation: none !important;
+  }
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/*
+ * REDUCED TRANSPARENCY. The whole shell is built on backdrop-filter -- the
+ * sidebar, the header, every `.glass` card, the chat panel. Someone who has
+ * asked the OS to stop compositing translucent material was getting all of it
+ * anyway, because this query was not handled anywhere in the app.
+ *
+ * The rule is to make the material frostier, not to delete the surface: raise
+ * the background to opaque and drop the blur, so the hierarchy the material was
+ * carrying survives as a plain filled panel.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-sidebar {
+    backdrop-filter: none;
+    background: var(--bg-primary);
+  }
+  :root.light .glass-sidebar {
+    background: var(--bg-primary);
+  }
+  .glass {
+    border-color: var(--border-hover);
+  }
+}
+
+/*
+ * INCREASED CONTRAST. Near-solid backgrounds and a border that is actually a
+ * line rather than a 6% suggestion of one. --border-focus is the strongest
+ * border token the palettes define, so it is what a defined edge means here.
+ */
+@media (prefers-contrast: more) {
+  :root {
+    --border-default: var(--border-focus);
+    --border-hover: var(--border-focus);
+    --text-secondary: var(--text-primary);
+    --text-tertiary: var(--text-primary);
+    --surface-wash: transparent;
+  }
+  .glass,
+  .glass-sidebar {
+    backdrop-filter: none;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-focus);
+  }
+}
+
+/* Overrides that MUST win over Tailwind (use !important sparingly) */
+.font-mono {
+  font-family: var(--font-mono-stack) !important;
+}
+
+
+/* Markdown prose styling for react-markdown rendered content */
+.prose-markdown {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+.prose-markdown h1 { font-size: 1.5em; font-weight: 700; margin: 1em 0 0.5em; }
+.prose-markdown h2 { font-size: 1.3em; font-weight: 600; margin: 0.9em 0 0.4em; }
+.prose-markdown h3 { font-size: 1.1em; font-weight: 600; margin: 0.8em 0 0.3em; }
+.prose-markdown h4,
+.prose-markdown h5,
+.prose-markdown h6 { font-size: 1em; font-weight: 600; margin: 0.6em 0 0.3em; }
+.prose-markdown p { margin: 0.5em 0; }
+.prose-markdown ul,
+.prose-markdown ol { margin: 0.5em 0; padding-left: 1.5em; }
+.prose-markdown li { margin: 0.2em 0; }
+.prose-markdown ul { list-style-type: disc; }
+.prose-markdown ol { list-style-type: decimal; }
+.prose-markdown a { color: var(--status-info); text-decoration: underline; text-underline-offset: 2px; }
+.prose-markdown a:hover { opacity: 0.8; }
+.prose-markdown blockquote {
+  border-left: 3px solid var(--border-hover);
+  padding-left: 0.8em;
+  margin: 0.5em 0;
+  color: var(--text-secondary);
+}
+.prose-markdown code {
+  font-family: var(--font-mono-stack);
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+:root.light .prose-markdown code {
+  background: rgba(0, 0, 0, 0.06);
+}
+.prose-markdown pre {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  padding: 0.75em 1em;
+  margin: 0.6em 0;
+  overflow-x: auto;
+}
+.prose-markdown pre code {
+  background: none;
+  padding: 0;
+  font-size: 12px;
+}
+:root.light .prose-markdown pre {
+  background: rgba(0, 0, 0, 0.05);
+}
+.prose-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 12px;
+}
+.prose-markdown th,
+.prose-markdown td {
+  border: 1px solid var(--border-default);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.prose-markdown th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+}
+:root.light .prose-markdown th {
+  background: rgba(0, 0, 0, 0.04);
+}
+.prose-markdown hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 1em 0;
+}
+.prose-markdown img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.prose-markdown input[type="checkbox"] {
+  margin-right: 0.4em;
+}
+/* A list item or paragraph that is NOTHING but a link (MarkdownView marks it
+   data-link-row) is a tap target, so on a coarse pointer the link owns a 44px row.
+   A link inside a sentence is not marked and stays inline text. Shared by every
+   .prose-markdown surface on purpose: a link-only row is a tap target wherever it
+   renders. Rows cannot overlap: block-level, and the li/p margins sit outside. */
+@media (pointer: coarse) {
+  .prose-markdown [data-link-row] > a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+  }
+}
+.prose-markdown strong { font-weight: 600; }
+.prose-markdown mark {
+  background: var(--highlight-bg);
+  color: var(--text-emphasis);
+  border-radius: 3px;
+  padding: 0 0.1em;
+}
+/* GitHub alerts, as remark-github-blockquote-alert renders them: a div with a
+   title paragraph carrying an octicon. Colors are the --callout-* tokens. */
+.prose-markdown .markdown-alert {
+  border-left: 3px solid var(--callout);
+  background: var(--callout-bg);
+  border-radius: 0 6px 6px 0;
+  padding: 0.5em 0.8em;
+  margin: 0.6em 0;
+}
+.prose-markdown .markdown-alert > :last-child { margin-bottom: 0; }
+.prose-markdown .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 0.2em;
+  font-size: 0.85em;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--callout);
+}
+.prose-markdown .markdown-alert-title svg { width: 1em; height: 1em; fill: currentColor; }
+.prose-markdown .markdown-alert-note { --callout: var(--callout-note); --callout-bg: var(--callout-note-bg); }
+.prose-markdown .markdown-alert-tip { --callout: var(--callout-tip); --callout-bg: var(--callout-tip-bg); }
+.prose-markdown .markdown-alert-important { --callout: var(--callout-important); --callout-bg: var(--callout-important-bg); }
+.prose-markdown .markdown-alert-warning { --callout: var(--callout-warning); --callout-bg: var(--callout-warning-bg); }
+.prose-markdown .markdown-alert-caution { --callout: var(--callout-caution); --callout-bg: var(--callout-caution-bg); }
+.prose-markdown em { font-style: italic; }
+
+/*
+ * TYPING CARET for text still being written (`<MarkdownView caret>`, the chat's
+ * in-flight reply). Drawn after the LAST block's text, so it sits where the
+ * next word will land rather than on a line of its own. A list puts it on its
+ * last item; a table or rule as the last block gets none, which is fine.
+ */
+.prose-markdown-caret > :is(p, h1, h2, h3, h4, h5, h6, pre):last-child::after,
+.prose-markdown-caret > :is(ul, ol):last-child > li:last-child::after,
+.prose-markdown-caret > blockquote:last-child > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: currentColor;
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose-markdown-caret > :is(p, h1, h2, h3, h4, h5, h6, pre):last-child::after,
+  .prose-markdown-caret > :is(ul, ol):last-child > li:last-child::after,
+  .prose-markdown-caret > blockquote:last-child > :last-child::after {
+    animation: none;
+  }
+}
+
+/* The chat panel's open/close is a SPRING now, driven imperatively from
+   usePanelLayout, so the fixed-duration keyframe that used to live here is
+   gone. A keyframe cannot be grabbed and reversed part-way through; a spring
+   re-targets from whatever value is currently on screen. */
+
+/* Graph panel slide-down animation */
+.animate-slide-down {
+  animation: slide-down 200ms ease-out;
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* The flow canvas's node creator (canvas slice 5) slides in from the right edge. */
+.animate-slide-in-right {
+  animation: slide-in-right 180ms ease-out;
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Space chat dock: docked-panel open/collapse slide, floating window fade-in,
+   mobile bottom-sheet slide-up, and the "card just edited" highlight pulse.
+   All product-register motion (state only, 180-220ms ease-out); reduced-motion
+   swaps every one of these for an instant/opacity-only fallback below. */
+.agent-dock-slide-in {
+  animation: agent-dock-slide-in 200ms ease-out;
+}
+@keyframes agent-dock-slide-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.agent-dock-rail-fade-in {
+  animation: agent-dock-rail-fade-in 180ms ease-out;
+}
+@keyframes agent-dock-rail-fade-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.agent-dock-float-in {
+  animation: agent-dock-float-in 200ms ease-out;
+}
+@keyframes agent-dock-float-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.agent-dock-sheet-in {
+  animation: agent-dock-sheet-in 220ms ease-out;
+}
+@keyframes agent-dock-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* Highlight pulse on the card the agent just finished editing. Box-shadow
+   only (not layout), so it never fights the resize/pan transforms. */
+.space-card-pulse {
+  animation: space-card-pulse 600ms ease-out;
+}
+@keyframes space-card-pulse {
+  0% { box-shadow: 0 0 0 0 var(--accent-primary); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-dock-slide-in,
+  .agent-dock-rail-fade-in,
+  .agent-dock-float-in,
+  .agent-dock-sheet-in {
+    animation: agent-dock-fade-only 1ms linear;
+  }
+  .space-card-pulse {
+    animation: none !important;
+  }
+}
+@keyframes agent-dock-fade-only {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+
+
+/* xterm.js terminal container */
+.xterm-container {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  overscroll-behavior: none;
+}
+.xterm-container .xterm {
+  padding: 4px;
+}
+.xterm-container .xterm-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+  touch-action: pan-y;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+/* Override xterm's default `user-select: none` so mobile long-press selection
+   and the OS Copy menu work. Scoped to text-bearing nodes only so the helper
+   textarea and accessibility tree are untouched. */
+.xterm-container .xterm,
+.xterm-container .xterm-screen,
+.xterm-container .xterm-rows,
+.xterm-container .xterm-rows * {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* The chat navigator's jump strip outlines the row it landed on, once (ChatNavigator#jump
+   removes the class after FLASH_MS, so the reduced-motion outline does not stay). */
+@keyframes nav-row-flash {
+  from { box-shadow: 0 0 0 2px var(--text-primary); }
+  to { box-shadow: 0 0 0 2px transparent; }
+}
+.nav-row-flash { animation: nav-row-flash 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-row-flash { animation: none; outline: 2px solid var(--border-focus); }
+}
+
+/* The chat navigator's project header band (--nav-band-mix above): the project's
+   colour (--project-color, set inline by ProjectGroup) laid over the opaque pane,
+   so the sticky header hides the rows scrolling under it. */
+.nav-project-band {
+  --nav-band-tint: color-mix(in srgb, var(--project-color, var(--status-neutral)) var(--nav-band-mix), transparent);
+  background: linear-gradient(var(--nav-band-tint), var(--nav-band-tint)), linear-gradient(var(--bg-secondary), var(--bg-secondary)), var(--bg-primary);
+}
+
+/* Panel resize handle */
+.panel-resize-handle {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+.panel-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 1px;
+  height: 100%;
+  background: transparent;
+  transition: background 150ms;
+}
+.panel-resize-handle:hover::after {
+  background: var(--accent-primary);
+}
+/* A finger cannot find a 5px strip, and touch has no hover to reveal the edge
+   (iPad landscape, 2026-10-28). On a coarse pointer the strip is 44px wide --
+   32px OUTSIDE the panel, so it takes as little of the chat as possible -- and
+   a grip is drawn centred on the edge. Gate: apple-gesture-verify.mjs G7. */
+@media (pointer: coarse) {
+  .panel-resize-handle {
+    left: -32px;
+    width: 44px;
+  }
+  .panel-resize-handle::after {
+    left: 32px;
+  }
+  .panel-resize-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    width: 6px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    border-radius: 3px;
+    background: var(--text-muted);
+    opacity: 0.6;
+  }
+  .panel-resize-handle:active::before {
+    background: var(--accent-primary);
+    opacity: 1;
+  }
+}
+
+/* Floating panel shadow */
+.panel-float-shadow {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Sidebar width: desktop only (>=1024px). Since the calm redesign (2026-10-27)
+   there is no off-canvas sidebar below lg -- the phone navigates by its tab bar
+   and the /more page -- so the panel is not rendered there at all.
+   Boundary matches useIsCompact() / Tailwind lg. */
+@media (min-width: 1024px) {
+  .sidebar-panel {
+    width: var(--sidebar-width, 264px);
+  }
+}
+
+/* ---- The calm sidebar's parts that utilities cannot say (approved mock round 2,
+   docs/design/mockups/2026-10-27-calm-revisions/sidebar.html; components/shell/).
+   Pseudo-element drawing, scrollbars and the change flash only. ---- */
+/* Pane bodies scroll on their own; the gutter keeps the 3-column grid's width whether or not it scrolls. */
+.sb-pane-body {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hover) transparent;
+}
+.sb-rail-scroll { scrollbar-width: none; }
+.sb-rail-scroll::-webkit-scrollbar { display: none; }
+
+/* The divider: an edge-to-edge hairline with a centred grip that clears 3:1 on
+   the sidebar in both themes; hovering or dragging shows the whole 9px hit zone
+   as a band. */
+.sb-divider { position: relative; flex: none; height: 9px; margin: 3px 0; cursor: row-resize; touch-action: none; }
+.sb-divider::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; z-index: 1;
+  background: var(--border-default); transition: background .12s;
+}
+.sb-divider::after {
+  content: ""; position: absolute; inset: 0 6px; border-radius: 4px;
+  background: transparent; transition: background .12s;
+}
+.sb-divider-grip {
+  position: absolute; z-index: 2; left: 50%; top: 2px; width: 28px; height: 5px; margin-left: -14px; border-radius: 3px;
+  background: color-mix(in srgb, var(--text-muted) 75%, var(--bg-primary));
+  box-shadow: 0 0 0 3px var(--bg-primary);
+  transition: background .12s, width .12s, margin-left .12s, box-shadow .12s;
+}
+.sb-divider:hover::after, .sb-divider[data-dragging]::after { background: var(--border-default); }
+.sb-divider:hover::before, .sb-divider[data-dragging]::before { background: transparent; }
+.sb-divider:hover .sb-divider-grip, .sb-divider[data-dragging] .sb-divider-grip {
+  background: var(--text-secondary); width: 36px; margin-left: -18px; box-shadow: none;
+}
+.sb-divider:focus-visible { outline: none; }
+.sb-divider:focus-visible::before { background: var(--border-hover); }
+.sb-divider:focus-visible .sb-divider-grip {
+  background: var(--text-secondary); width: 36px; margin-left: -18px;
+  box-shadow: 0 0 0 3px var(--bg-primary), 0 0 0 5px var(--text-secondary);
+}
+
+/* The rail's monogram: E with the wordmark's accent as a short underline (a
+   prompt cursor). Not a round dot: round dots are live-state lamps here. */
+.sb-mark {
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding-bottom: 3px;
+  border-radius: 8px; background: var(--border-default); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-hover);
+  font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: -0.02em;
+}
+.sb-mark::after {
+  content: ""; position: absolute; left: 50%; bottom: 5px; width: 10px; height: 2px; margin-left: -5px; border-radius: 1px;
+  background: var(--accent-primary);
+}
+
+/* The item a sidebar change touched lights up briefly (neutral, never the
+   accent); as long as hooks/useSidebarLayout.ts SIDEBAR_FLASH_MS. */
+@keyframes sb-flash {
+  0%, 35% { background: var(--border-default); box-shadow: inset 0 0 0 1px var(--border-hover); }
+  100% { background: transparent; box-shadow: inset 0 0 0 1px transparent; }
+}
+.sb-flash { animation: sb-flash 1.6s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sb-flash { animation: none; background: var(--border-default); box-shadow: inset 0 0 0 1px var(--border-hover); }
+  .sb-divider::before, .sb-divider::after, .sb-divider-grip { transition: none; }
+}
+
+/* Main content offset for the fixed sidebar -- only on desktop (>=1024px);
+   tablets/phones get full width (sidebar is an off-canvas overlay). */
+@media (min-width: 1024px) {
+  .main-content {
+    margin-left: var(--sidebar-width, 264px) !important;
+    margin-right: var(--panel-docked-width, 0px) !important;
+    transition: margin-right 200ms ease-out, margin-left 200ms ease-out;
+  }
+  /* The app header lives inside .main-content but spans the window: its
+     controls stay put when the chat panel docks, and the band above the panel
+     (which starts at --header-height in every mode) is the header's, not empty.
+     Full screen already reserves nothing, so both modes now agree (2026-10-29). */
+  .app-header {
+    margin-right: calc(var(--panel-docked-width, 0px) * -1);
+    transition: margin-right 200ms ease-out;
+  }
+}
+
+/* ---- Learn: linearized print (Task 11) ----
+   printBoard() calls window.print(). The Reader column is the print-legible
+   surface; on print we hide the learn floating overlays (tutor + summon) so
+   they do not print over the linearized page. The Reader article itself is
+   already print-legible flowing text. */
+@media print {
+  body { background: #fff; }
+  .learn-print-hide { display: none !important; }
+}
+
+/*
+ * FLOW CANVAS edge styling.
+ *
+ * The three edge kinds read differently on purpose, which is most of what makes
+ * a graph legible:
+ *
+ *   main         data flowing between steps. The default weight.
+ *   error        a FAILURE path. Amber and dashed, because drawing it like the
+ *                happy path is what made the n8n corpus unreadable -- every
+ *                expensive step in the lecture-pack workflow routes its failure
+ *                to one handler, and flattened they all look like work.
+ *   attachment   CONFIGURATION bound to a node by role (a model, a tool), not
+ *                data. Dimmed and dashed: it is wiring, not work.
+ */
+.flow-canvas .react-flow__edge-path { stroke: var(--border-focus); stroke-width: 2; }
+.flow-canvas .flow-edge-error .react-flow__edge-path {
+  stroke: var(--status-warning); stroke-width: 1.8; stroke-dasharray: 5 5;
+}
+.flow-canvas .flow-edge-model .react-flow__edge-path,
+.flow-canvas .flow-edge-tool .react-flow__edge-path,
+.flow-canvas .flow-edge-memory .react-flow__edge-path,
+.flow-canvas .flow-edge-vectorStore .react-flow__edge-path,
+.flow-canvas .flow-edge-embedding .react-flow__edge-path,
+.flow-canvas .flow-edge-outputParser .react-flow__edge-path {
+  stroke: var(--flow-gate); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .6;
+}
+.flow-canvas .react-flow__edge.selected .react-flow__edge-path { stroke: var(--accent-primary); }
+/*
+ * RUN STATE, drawn by components/flow/FlowEdge.tsx from the run overlay store.
+ * FIRED = solid; DEAD = dashed and dimmed; the marching dashes run only on a
+ * fired edge into a RUNNING node, and only when the person has not asked for
+ * reduced motion (then the edge stays solid: the fired colour still says it).
+ * Placed after the kind rules above so a fired ERROR edge keeps its amber.
+ */
+.flow-canvas .react-flow__edge-path.flow-edge-fired { stroke: var(--accent-primary); stroke-width: 2.4; stroke-dasharray: none; opacity: 1; }
+.flow-canvas .flow-edge-error .react-flow__edge-path.flow-edge-fired { stroke: var(--status-warning); }
+.flow-canvas .react-flow__edge-path.flow-edge-dead { stroke-dasharray: 4 6; opacity: .3; }
+/*
+ * REFERENCE LINES (components/flow/ReferenceEdge.tsx): "this setting reads that
+ * node's data". Thin, dotted, in the info colour -- none of solid accent (fired),
+ * dashed warning (error edge) or dashed gate (attachment) -- with a dot at the
+ * consumer and no arrowhead. A reference the loader would refuse is error-red.
+ * No animation, so nothing to drop under prefers-reduced-motion.
+ */
+.flow-canvas .flow-reference-path { stroke: var(--status-info); stroke-width: 1.4; stroke-dasharray: 1 5; stroke-linecap: round; opacity: .75; }
+.flow-canvas .flow-reference-dot { fill: var(--status-info); opacity: .85; }
+.flow-canvas .flow-reference-hover .flow-reference-path { stroke-width: 2; opacity: 1; }
+.flow-canvas .flow-reference-problem .flow-reference-path { stroke: var(--status-error); opacity: .95; }
+.flow-canvas .flow-reference-problem .flow-reference-dot { fill: var(--status-error); }
+@keyframes flow-edge-march { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-canvas .react-flow__edge-path.flow-edge-running { stroke-dasharray: 8 4; animation: flow-edge-march .7s linear infinite; }
+}
+
+/* === TOUCH TYPE STEPS (design system Rule Y1, P3, 2026-10-19). On a touch
+   screen nothing a person must read sits at 10px, and body text is 14px: the
+   phone measurement found 11px the most common size (1,414 elements) and 2,094
+   elements under 12px. The utilities read these variables, so overriding the
+   variable lifts every use at once; a mouse keeps the desktop density above.
+   Unlayered, so it outranks the @theme values in @layer theme. It sits at the
+   END of the file on purpose: palette.drift.test.ts reads the FIRST top-level :root block
+   as the default theme, and this block's nested :root used to be it. === */
+@media (pointer: coarse) {
+  :root {
+    --text-micro: 11px;
+    --text-mini: 12px;
+    --text-body: 14px;
+  }
+}

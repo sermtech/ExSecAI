@@ -1,0 +1,15 @@
+# Python dependencies for the desk dictation helper (dictation_helper.py).
+#
+# IMPORTANT: install these into the SAME interpreter the dashboard spawns --
+# the one EXSECAI_PYTHON names (findPythonBinary, python-binary.js). On this
+# machine that is a uv venv; rebuild it with:
+#
+#     uv venv --python 3.11 C:/Users/user/.venvs/exsecai-voice
+#     uv pip install --python C:/Users/user/.venvs/exsecai-voice/Scripts/python.exe
+#         -r desk-dictation/requirements.txt -r stt-worker-requirements.txt
+#
+# (run from scripts/dashboard/server/lib). Smart Turn (turn-worker.py) shares
+# the interpreter; its onnxruntime is listed in stt-worker-requirements.txt.
+
+# Always-open microphone (PortAudio). Everything else is stdlib + ctypes.
+sounddevice

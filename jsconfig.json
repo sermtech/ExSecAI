@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "target": "ESNext",
+    "checkJs": true,
+    "allowJs": true
+  },
+  "include": ["scripts/**/*.js", "*.js"]
+}

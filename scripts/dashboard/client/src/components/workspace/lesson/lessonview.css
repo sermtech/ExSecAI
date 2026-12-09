@@ -1,0 +1,95 @@
+/* Scoped styles for the Lesson View (faithful port of Lesson View.dc.html).
+   All design-only tokens are namespaced (--lv-*) so they never collide with the
+   app globals; the palette reuses the app theme tokens so all five themes work.
+   NOTE: the app's global --text-body is a font-size, so body prose color uses
+   the scoped --lv-body instead. */
+
+.lv-root {
+  --lv-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --lv-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --lv-dur: 190ms;
+  --lv-radius: 10px;
+  --lv-body: color-mix(in srgb, var(--text-primary) 82%, var(--text-secondary));
+  --lv-ring: color-mix(in srgb, var(--accent) 55%, transparent);
+
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.lv-root *,
+.lv-root *::before,
+.lv-root *::after { box-sizing: border-box; }
+/* The button reset sits in Tailwind's `base` layer so a utility on a lesson
+   button (a Button primitive's fill and border, a segment's bg-surface-2, a
+   status text-ok) wins over it. Unlayered, this rule beat EVERY utility and
+   silently erased them -- e.g. the Add block button's dashed border never drew. */
+@layer base {
+  .lv-root button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+}
+.lv-root ::selection { background: var(--accent-subtle); color: var(--text-primary); }
+.lv-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.lv-scroll::-webkit-scrollbar,
+.lv-msgs::-webkit-scrollbar { width: 9px; height: 9px; }
+.lv-scroll::-webkit-scrollbar-thumb,
+.lv-msgs::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 9px; border: 2px solid transparent; background-clip: padding-box; }
+
+@keyframes lv-fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes lv-sbIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes lv-sdot { 0%, 80%, 100% { opacity: .22; } 40% { opacity: 1; } }
+.lv-fade { animation: lv-fadeUp var(--lv-dur) ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-root *, .lv-root *::before, .lv-root *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* nav item hover */
+.lv-navitem { transition: background var(--lv-dur); }
+.lv-navitem:hover { background: var(--bg-tertiary); }
+.lv-addbtn { transition: color var(--lv-dur), border-color var(--lv-dur); }
+.lv-addbtn:hover { color: var(--text-secondary); border-color: var(--text-muted); }
+
+/* selectable element affordance */
+.lv-sel { position: relative; cursor: pointer; transition: box-shadow var(--lv-dur), background var(--lv-dur); }
+.lv-aff {
+  position: absolute; top: 4px; right: 4px; z-index: 5;
+  display: none; align-items: center; justify-content: center;
+  min-width: 26px; height: 26px; padding: 0 5px; border-radius: 7px;
+  background: var(--bg-active); border: 1px solid var(--border-hover);
+  color: var(--text-secondary); box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  transition: opacity var(--lv-dur);
+}
+.lv-sel:hover > .lv-aff { display: flex; }
+.lv-aff:hover { color: var(--text-primary); }
+
+/* dock + scope buttons */
+.lv-btn { transition: background var(--lv-dur), color var(--lv-dur); }
+.lv-btn:hover { background: var(--bg-tertiary); color: var(--text-secondary); }
+.lv-composerbtn { transition: background var(--lv-dur), color var(--lv-dur); }
+.lv-composerbtn:hover { background: var(--bg-active); color: var(--text-secondary); }
+.lv-send { transition: transform var(--lv-dur), opacity var(--lv-dur); }
+.lv-send:hover { opacity: .9; }
+.lv-send:active { transform: scale(.94); }
+.lv-pill { transition: background var(--lv-dur), border-color var(--lv-dur), color var(--lv-dur); }
+.lv-backend { transition: border-color var(--lv-dur); }
+.lv-backend:hover { border-color: var(--border-hover); }
+.lv-quiz-opt { transition: border-color var(--lv-dur), background var(--lv-dur); }
+
+/* responsive: dock becomes a bottom sheet, nav collapses */
+@media (max-width: 1100px) {
+  .lv-nav { width: 0 !important; min-width: 0 !important; overflow: hidden; border-right: none !important; }
+  .lv-dock {
+    position: fixed !important; left: 0; right: 0; bottom: 0; top: auto !important;
+    height: 56vh !important; width: auto !important; min-width: 0 !important;
+    border-left: none !important; border-top: 1px solid var(--border-default);
+    transform: translateY(calc(100% - 46px)); transition: transform var(--lv-dur); z-index: 50;
+  }
+  .lv-dock[data-open="1"] { transform: none; }
+}

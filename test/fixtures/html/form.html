@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Form Test Page</title></head>
+<body>
+  <h1>Form Page</h1>
+  <form id="test-form" onsubmit="event.preventDefault(); document.getElementById('result').textContent='submitted'">
+    <label for="name-input">Name</label>
+    <input id="name-input" type="text" placeholder="Enter name" value="initial" />
+
+    <label for="email-input">Email</label>
+    <input id="email-input" type="email" placeholder="Search" />
+
+    <label for="color-select">Color</label>
+    <select id="color-select">
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+
+    <label for="agree-check">I agree</label>
+    <input id="agree-check" type="checkbox" />
+
+    <label for="disabled-input">Disabled</label>
+    <input id="disabled-input" type="text" disabled value="cant-edit" />
+
+    <label for="file-input">Upload</label>
+    <input id="file-input" type="file" />
+
+    <textarea id="notes" rows="3">existing text</textarea>
+
+    <button id="submit-btn" type="submit" data-testid="submit-btn">Submit</button>
+  </form>
+  <div id="result"></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Q1: High
+Q2: 3
+Q3: On
+Q4: 10
+Q5: Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky
+Q6: no

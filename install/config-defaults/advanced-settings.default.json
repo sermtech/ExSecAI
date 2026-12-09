@@ -1,0 +1,134 @@
+{
+  "daily_cost_budget_usd": 5,
+  "daily_cost_budget_enabled": true,
+  "max_concurrent_tasks": 1,
+  "max_concurrent_tasks_enabled": true,
+  "lock_ttl_seconds": 300,
+  "announcement_retention_hours": 24,
+  "enable_multiagent_autodetect": true,
+  "enable_hierarchical_planning_default": true,
+  "enable_evaluation_medium_priority": false,
+  "evaluation_skip_keywords": [],
+  "enable_memory_flush": true,
+  "enable_agent_skill_autoinstall": false,
+  "default_model": "",
+  "chat_model_override": null,
+  "compaction_enabled": true,
+  "compaction_threshold_pct": 93,
+  "compaction_keep_recent_tokens": 15000,
+  "context_profiles": {
+    "full": {
+      "files": [
+        "MEMORY/SOUL.md",
+        "MEMORY/core.md",
+        "MEMORY/system-overview.md",
+        "MEMORY/knowledge/personal/learnings.md"
+      ]
+    },
+    "light": {
+      "files": [
+        "MEMORY/SOUL.md"
+      ]
+    },
+    "none": {
+      "files": []
+    }
+  },
+  "context_defaults": {
+    "task": "full",
+    "task_self": "light",
+    "chat": "full",
+    "live_assist": "full",
+    "council": "none",
+    "ralph": "none",
+    "subagent": "light"
+  },
+  "factory_enable_auto_decompose": false,
+  "factory_enable_pre_execution_planning": false,
+  "factory_enable_multiagent_injection": false,
+  "factory_enable_evaluation": false,
+  "factory_enable_model_per_role": false,
+  "factory_orchestrator_model": null,
+  "factory_worker_model": null,
+  "factory_validator_model": null,
+  "factory_enable_skill_extraction": true,
+  "factory_enable_checkpoints": false,
+  "factory_enable_steering": false,
+  "factory_enable_progress_ui": true,
+  "knowledge_graph": {
+    "enabled": true,
+    "auto_inject": {
+      "task": false,
+      "chat": false,
+      "live_assist": false,
+      "council": false,
+      "subagent": false
+    },
+    "tools_enabled": {
+      "task": true,
+      "chat": true,
+      "live_assist": true,
+      "council": false,
+      "subagent": false
+    },
+    "llm_enrichment_enabled": true,
+    "extraction_on_sync": "both"
+  },
+  "self_evolution": {
+    "enabled": true,
+    "max_insights": 50,
+    "max_insight_age_days": 90,
+    "insight_injection_max_chars": 1500,
+    "insight_injection_max_results": 5,
+    "reflect_min_priority": "Medium",
+    "reflection_timeout_ms": 180000,
+    "auto_inject": {
+      "task": false,
+      "chat": true,
+      "live_assist": true,
+      "council": false,
+      "subagent": false
+    },
+    "tools_enabled": {
+      "task": false,
+      "chat": true,
+      "live_assist": true,
+      "council": false,
+      "subagent": false
+    },
+    "reflect_contexts": {
+      "task": true,
+      "chat": true,
+      "live_assist": false,
+      "ralph": true
+    },
+    "user_learning_enabled": false
+  },
+  "action_tiers": {
+    "email_read": "autonomous",
+    "email_draft": "autonomous",
+    "email_send": "approval_required",
+    "calendar_read": "autonomous",
+    "calendar_create": "approval_required",
+    "calendar_delete": "blocked",
+    "email_delete": "blocked",
+    "file_write": "autonomous",
+    "file_delete": "approval_required",
+    "system_notification": "autonomous"
+  },
+  "rate_limits": {
+    "max_recipients_without_approval": 5,
+    "blocked_domains": [],
+    "max_emails_per_hour": 10,
+    "max_calendar_changes_per_hour": 5
+  },
+  "per_task_lock_ttl_minutes": 60,
+  "announcement_queue_retention_days": 30,
+  "enable_hierarchical_planning": true,
+  "enable_task_evaluation": true,
+  "default_task_timeout_minutes": 30,
+  "browser_task_timeout_minutes": 20,
+  "subagent_timeout_minutes": 15,
+  "subagent_max_depth": 2,
+  "lock_heartbeat_stale_minutes": 5
+}

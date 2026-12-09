@@ -1,0 +1,71 @@
+{
+  "name": "exsecai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "scripts/supervisor.js",
+  "bin": {
+    "exsecai-supervisor": "scripts/supervisor.js",
+    "exsecai-dashboard": "scripts/dashboard/server/index.js",
+    "exsecai": "scripts/exsecai.js"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:changed": "node scripts/run-tests.js --changed",
+    "test:all": "node scripts/run-tests.js --all",
+    "test:automation": "node --import tsx/esm --test scripts/automation/test/*.test.ts",
+    "typecheck:automation": "tsc -p scripts/automation/tsconfig.json",
+    "test:unit": "node --import tsx/esm --test test/browser-cleanup.test.js test/server-browser-integration.test.js",
+    "test:e2e": "node --import tsx/esm --test --test-timeout 600000 --test-concurrency 1 test/browser-*.test.js",
+    "postinstall": "node scripts/patch-deps.js && node scripts/fetch-models.mjs",
+    "fetch-models": "node scripts/fetch-models.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@lancedb/lancedb": "^0.26.2",
+    "@mariozechner/pi-ai": "^0.65.0",
+    "@mariozechner/pi-coding-agent": "0.65.0",
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "@openuidev/lang-core": "0.3.2",
+    "@ricky0123/vad-web": "^0.0.30",
+    "@whiskeysockets/baileys": "7.1.1",
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/headless": "^6.0.0",
+    "archiver": "^8.0.0",
+    "chokidar": "^5.0.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "croner": "^9.1.0",
+    "express": "^4.21.0",
+    "grammy": "^1.40.0",
+    "graphology": "^0.26.0",
+    "graphology-communities-louvain": "^2.0.2",
+    "graphology-metrics": "^2.4.0",
+    "graphology-shortest-path": "^2.1.0",
+    "graphology-traversal": "^0.3.1",
+    "kokoro-js": "^1.2.1",
+    "md-to-pdf": "^5.2.5",
+    "multer": "^2.0.2",
+    "node-pty": "^1.0.0",
+    "playwright": "^1.58.2",
+    "qrcode": "^1.5.4",
+    "rrule": "^2.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "ws": "^8.18.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.2.1",
+    "@types/qrcode": "^1.5.6"
+  },
+  "overrides": {
+    "@huggingface/transformers": {
+      "onnxruntime-node": "1.22.0"
+    }
+  }
+}

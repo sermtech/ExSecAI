@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dialog Test Page</title></head>
+<body>
+  <h1>Dialog Page</h1>
+  <button id="alert-btn" onclick="alert('test-alert')">Show Alert</button>
+  <button id="confirm-btn" onclick="document.getElementById('confirm-result').textContent = confirm('Proceed?') ? 'yes' : 'no'">Show Confirm</button>
+  <button id="prompt-btn" onclick="document.getElementById('prompt-result').textContent = prompt('Enter value:') || 'null'">Show Prompt</button>
+  <div id="confirm-result"></div>
+  <div id="prompt-result"></div>
+</body>
+</html>

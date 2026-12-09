@@ -1,0 +1,7 @@
+# Extra wake-word pronunciations, ADDED to the model's en.phone (never replacing it).
+# Same format: WORD PHONE PHONE ... (ARPAbet, stress digits as in en.phone). A word may
+# have several lines; a phrase matches if ANY combination of its words' lines is heard.
+# Read by src/lib/sherpaWake.ts (fetchSherpaPack); precached by public/sw.js.
+#
+# No extra pronunciations ship by default; add a WORD line per spoken form a phrase needs.
+

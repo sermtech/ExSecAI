@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Large Test Page</title></head>
+<body>
+  <h1>Large Page</h1>
+  <div id="main">
+    <div class="items">
+      <div class="item">Item 1</div>
+      <div class="item">Item 2</div>
+      <div class="item">Item 3</div>
+      <div class="item">Item 4</div>
+      <div class="item">Item 5</div>
+    </div>
+    <div class="nested-1">
+      <div class="nested-2">
+        <div class="nested-3">
+          <div class="nested-4">
+            <span>Deep content</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Generate large DOM for truncation testing
+    var container = document.createElement('div');
+    container.id = 'large-container';
+    for (var i = 0; i < 500; i++) {
+      var p = document.createElement('p');
+      p.className = 'generated';
+      p.textContent = 'Generated paragraph number ' + i + ' with some content to make it longer.';
+      container.appendChild(p);
+    }
+    document.body.appendChild(container);
+  </script>
+</body>
+</html>

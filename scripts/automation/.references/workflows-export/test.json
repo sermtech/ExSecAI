@@ -1,0 +1,295 @@
+{
+  "id": "wf_mshao9vot8cpqu",
+  "name": "Three.js Procedural City Game \u2014 Fly & Drive",
+  "version": 5,
+  "createdAt": "2026-08-06T09:09:29.220Z",
+  "briefPath": "project-brief.md",
+  "context": {
+    "sharedDir": "context/",
+    "skills": []
+  },
+  "budget": null,
+  "budgetAction": "halt",
+  "maxParallelBranches": 1,
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Research (parallel start)",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-1a",
+          "name": "Three.js City Research",
+          "agent": "pi",
+          "agentPersona": "agents/research-analyst.md",
+          "prdFile": "branches/branch-1a/prd.md",
+          "contextDir": "branches/branch-1a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-1",
+        "evaluator": "agents/gate-evaluator-phase1.md",
+        "criteria": [
+          "At least one concrete chunking/LOD pattern with tradeoffs documented",
+          "Recommended approach for instanced buildings and road generation stated with references",
+          "Fly and drive control approach (one each) specified with keyboard mapping"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "Architecture & Design (parallel start)",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-2a",
+          "name": "Game Architecture Spec",
+          "agent": "pi",
+          "agentPersona": "agents/game-architect.md",
+          "prdFile": "branches/branch-2a/prd.md",
+          "contextDir": "branches/branch-2a/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-2",
+        "evaluator": "agents/gate-evaluator-phase2.md",
+        "criteria": [
+          "File/module structure maps 1:1 to phases 3-6 deliverables",
+          "Chunk manager interface (load/unload, size, distance) fully specified",
+          "Mode-switch mechanism (fly/drive) specified with input mapping"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-3",
+      "name": "Core Engine",
+      "dependsOn": [
+        "phase-1",
+        "phase-2"
+      ],
+      "branches": [
+        {
+          "id": "branch-3a",
+          "name": "Core Engine Build",
+          "agent": "pi",
+          "agentPersona": "agents/engine-engineer.md",
+          "prdFile": "branches/branch-3a/prd.md",
+          "contextDir": "branches/branch-3a/context/",
+          "maxIterations": 12,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-3",
+        "evaluator": "agents/gate-evaluator-phase3.md",
+        "criteria": [
+          "Scene renders a spinning test object on loop",
+          "Chunk manager loads and disposes chunks based on player position",
+          "Input system maps keys to a configurable action set"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        },
+        "verify": {
+          "cmd": "node check-branch-output.js branches/branch-3a --min-bytes 2000"
+        }
+      }
+    },
+    {
+      "id": "phase-4",
+      "name": "Procedural City Generator",
+      "dependsOn": [
+        "phase-1",
+        "phase-3"
+      ],
+      "branches": [
+        {
+          "id": "branch-4a",
+          "name": "City Generator",
+          "agent": "pi",
+          "agentPersona": "agents/city-generator-engineer.md",
+          "prdFile": "branches/branch-4a/prd.md",
+          "contextDir": "branches/branch-4a/context/",
+          "maxIterations": 15,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-4",
+        "evaluator": "agents/gate-evaluator-phase4.md",
+        "criteria": [
+          "Roads + buildings appear per chunk with plausible city layout",
+          "Generation is deterministic for a given seed",
+          "Buildings use instancing (draw-call efficient) and chunks cull at distance"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        },
+        "verify": {
+          "cmd": "node check-branch-output.js branches/branch-4a --min-bytes 2000"
+        }
+      }
+    },
+    {
+      "id": "phase-5",
+      "name": "Fly Mode",
+      "dependsOn": [
+        "phase-2",
+        "phase-3",
+        "phase-4"
+      ],
+      "branches": [
+        {
+          "id": "branch-5a",
+          "name": "Fly Controls",
+          "agent": "pi",
+          "agentPersona": "agents/controls-engineer.md",
+          "prdFile": "branches/branch-5a/prd.md",
+          "contextDir": "branches/branch-5a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-5",
+        "evaluator": "agents/gate-evaluator-phase5.md",
+        "criteria": [
+          "Full 6-DOF flight with speed control works from keyboard",
+          "Flight is smooth at 60fps inside generated city",
+          "Optional collision against buildings works or is explicitly disabled"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        },
+        "verify": {
+          "cmd": "node check-branch-output.js branches/branch-5a --min-bytes 2000"
+        }
+      }
+    },
+    {
+      "id": "phase-6",
+      "name": "Drive Mode",
+      "dependsOn": [
+        "phase-2",
+        "phase-3",
+        "phase-4"
+      ],
+      "branches": [
+        {
+          "id": "branch-6a",
+          "name": "Drive Controls",
+          "agent": "pi",
+          "agentPersona": "agents/controls-engineer.md",
+          "prdFile": "branches/branch-6a/prd.md",
+          "contextDir": "branches/branch-6a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-6",
+        "evaluator": "agents/gate-evaluator-phase6.md",
+        "criteria": [
+          "Vehicle accelerates, steers, brakes responsively",
+          "Camera follows vehicle smoothly",
+          "Drive/fly mode toggle works without page reload"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        },
+        "verify": {
+          "cmd": "node check-branch-output.js branches/branch-6a --min-bytes 2000"
+        }
+      }
+    },
+    {
+      "id": "phase-7",
+      "name": "Integration & Packaging",
+      "dependsOn": [
+        "phase-5",
+        "phase-6"
+      ],
+      "branches": [
+        {
+          "id": "branch-7a",
+          "name": "Final Integration",
+          "agent": "pi",
+          "agentPersona": "agents/integration-engineer.md",
+          "prdFile": "branches/branch-7a/prd.md",
+          "contextDir": "branches/branch-7a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000,
+          "model": null
+        }
+      ],
+      "gate": {
+        "id": "gate-7",
+        "evaluator": "agents/gate-evaluator-phase7.md",
+        "criteria": [
+          "Game launches from a single static HTML file with no server",
+          "Fly and drive both playable; mode toggle works",
+          "README documents controls and how to run"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        },
+        "verify": {
+          "cmd": "node check-branch-output.js branches/branch-7a --min-bytes 2000"
+        }
+      }
+    }
+  ],
+  "parallelPhases": false,
+  "model": "llama-swap/bartowski/Ornith-1.0-9B-Q5_K_L"
+}

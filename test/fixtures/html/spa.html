@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>SPA Test Page</title></head>
+<body>
+  <h1 id="page-title">Page A</h1>
+  <nav>
+    <a href="#" id="nav-b" onclick="navigateTo('b')">Go to B</a>
+    <a href="#" id="nav-a" onclick="navigateTo('a')">Go to A</a>
+  </nav>
+  <div id="content">Content A</div>
+  <script>
+    function navigateTo(page) {
+      document.getElementById('page-title').textContent = 'Page ' + page.toUpperCase();
+      document.getElementById('content').textContent = 'Content ' + page.toUpperCase();
+      history.pushState({page: page}, '', '/' + page);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "a tool_update or tool_end for a stepId nothing started is ignored",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 4000
+  },
+  "events": [
+    { "type": "tool_start", "stepId": "t1", "tool": "bash", "input": "ls" },
+    { "type": "tool_update", "stepId": "zzz", "output": "should be ignored" },
+    { "type": "tool_end", "stepId": "yyy", "outcome": "error" },
+    { "type": "tool_end", "stepId": "t1", "outcome": "ok", "output": "done" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      {
+        "kind": "tool", "stepId": "t1", "tool": "bash", "input": "ls",
+        "status": "done", "startedAt": 4000, "endedAt": 4000, "output": "done"
+      }
+    ]
+  }
+}

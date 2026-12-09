@@ -1,0 +1,26 @@
+// Installed by `node scripts/dashboard/terminal-host/agent-session-hook.js --install`.
+// Tells the ExSecAI terminal host which Pi session runs in its terminal.
+// Does nothing outside an ExSecAI terminal (EXSECAI_TERMINAL_DIR unset).
+import { writeAgentSession } from __AGENT_SESSION_URL__;
+
+export default function (pi) {
+  async function record(ctx, source) {
+    try {
+      const dir = process.env.EXSECAI_TERMINAL_DIR;
+      if (!dir) return;
+      const sessionFile = ctx.sessionManager.getSessionFile();
+      await writeAgentSession(dir, {
+        agent: 'pi',
+        sessionId: ctx.sessionManager.getSessionId(),
+        ...(sessionFile ? { sessionFile } : {}),
+        cwd: process.cwd(),
+        source,
+      });
+    } catch (err) {
+      console.error('exsecai-agent-session:', err);
+    }
+  }
+
+  pi.on('session_start', (event, ctx) => record(ctx, event.reason));
+  pi.on('session_switch', (_event, ctx) => record(ctx, 'resume'));
+}

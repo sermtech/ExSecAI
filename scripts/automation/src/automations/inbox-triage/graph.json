@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "inbox-triage",
+  "label": "Inbox triage",
+  "uses": [],
+  "nodes": [
+    { "id": "mail-arrived", "kind": "trigger", "label": "Mail from a watched sender arrived" },
+    {
+      "id": "settings",
+      "kind": "step",
+      "type": "set",
+      "label": "Settings you edit",
+      "config": {
+        "fields": {
+          "calendarAccount": "owner@example.com",
+          "calendarId": "CHANGE-ME-CALENDAR-ID",
+          "timezone": "America/New_York",
+          "historyDays": 30,
+          "historyMax": 15,
+          "sentSamples": 4,
+          "sentChars": 2000
+        }
+      }
+    },
+    {
+      "id": "calendar-ok",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse the placeholder calendar",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ settings.calendarId }}", "op": "isNotEmpty" },
+          { "left": "{{ settings.calendarId }}", "op": "notContains", "right": "CHANGE-ME" }
+        ],
+        "message": "the calendar id in the settings node is still a placeholder ({{ settings.calendarId }}). Create the proposed calendar in Google Calendar, read its id from `calendar-calendars`, and put it in the settings node. Refusing to guess, because the only other guess is his primary calendar."
+      }
+    },
+    {
+      "id": "fresh",
+      "kind": "step",
+      "type": "new-only",
+      "label": "Only messages not handled before",
+      "config": { "list": "{{ trigger.messages }}", "key": "{{ item.id }}" }
+    },
+    {
+      "id": "any",
+      "kind": "branch",
+      "type": "if",
+      "label": "Anything new?",
+      "outputs": ["true", "false"],
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ fresh | length }}", "op": "gt", "right": 0 }]
+      }
+    },
+    {
+      "id": "each",
+      "kind": "loop",
+      "type": "for-each",
+      "label": "For each new message",
+      "outputs": ["done", "each"],
+      "config": { "list": "{{ fresh }}" }
+    },
+    {
+      "id": "thread",
+      "kind": "step",
+      "type": "google",
+      "label": "Read the thread",
+      "config": { "command": "gmail-thread", "args": { "thread-id": "{{ item.threadId }}" } }
+    },
+    {
+      "id": "history-raw",
+      "kind": "step",
+      "type": "google",
+      "label": "Recent mail from the sender",
+      "config": {
+        "command": "gmail-search",
+        "args": {
+          "query": "from:{{ item.from | email }} newer_than:{{ settings.historyDays }}d",
+          "max-results": "{{ settings.historyMax }}"
+        }
+      }
+    },
+    {
+      "id": "history",
+      "kind": "step",
+      "type": "filter",
+      "label": "Earlier messages only",
+      "config": {
+        "list": "{{ history-raw.data.messages }}",
+        "combinator": "and",
+        "conditions": [{ "left": "{{ item.id }}", "op": "notEquals", "right": "{{ each.id }}" }]
+      }
+    },
+    {
+      "id": "samples",
+      "kind": "step",
+      "type": "code",
+      "label": "How he writes to this sender",
+      "config": {
+        "fn": "sent-mail-samples",
+        "config": {
+          "to": "{{ item.from | email }}",
+          "max": "{{ settings.sentSamples }}",
+          "chars": "{{ settings.sentChars }}"
+        }
+      }
+    },
+    {
+      "id": "evidence",
+      "kind": "step",
+      "type": "set",
+      "label": "Cap what the model reads",
+      "config": {
+        "fields": {
+          "thread": "{{ thread.data.messages | slice \"-8,1000\" | json | truncate \"16000\" }}",
+          "history": "{{ history | json | truncate \"8000\" }}",
+          "sent": "{{ samples | json | truncate \"8000\" }}"
+        }
+      }
+    },
+    {
+      "id": "verdict",
+      "kind": "branch",
+      "type": "decide",
+      "label": "Important or skip",
+      "outputs": ["important", "skip"],
+      "config": {
+        "prompt": "Decide whether this email needs a drafted reply from the person who received it.\n\nHOW TO JUDGE\n{{ file \"rules/important.md\" }}\n\nFROM: {{ item.from }}\nSUBJECT: {{ item.subject }}\nDATE: {{ item.date }}\nSNIPPET: {{ item.snippet }}\n\nTHE THREAD SO FAR (json):\n{{ evidence.thread }}\n\nOTHER MAIL FROM THIS SENDER (json):\n{{ evidence.history }}"
+      }
+    },
+    {
+      "id": "analysis",
+      "kind": "step",
+      "type": "write",
+      "label": "Summarise, draft a reply, find a date",
+      "config": {
+        "output": "json",
+        "prompt": "Write the triage for this email. It is STAGED as a Gmail draft for the recipient to read and send himself; nothing is sent.\n\nAnswer with one JSON object and nothing else:\n- summary: two or three sentences, what the email is and what is being asked of him.\n- reply: ONLY the body of the reply, no subject and no preamble. Where the reply needs a fact that is not in the evidence, write [NEEDS: what] instead of inventing it.\n- event: an object ONLY when the sender commits him to, or invites him to, something with a specific date whose year is written in the evidence; otherwise null. title is short. start is a wall-clock time in {{ settings.timezone }}, written YYYY-MM-DDTHH:MM:SS. If no time is stated, use 09:00. Do not write an end: every event is proposed as one hour long.\n\nRULES\n- Use ONLY the evidence below. Never invent a date, an amount or a name.\n- Do not commit him to anything the thread does not already show him agreeing to.\n\nHOW HE WRITES\n{{ file \"/MEMORY/voice/email-voice.md\" }}\n\nFROM: {{ item.from }}\nSUBJECT: {{ item.subject }}\nDATE: {{ item.date }}\n\nTHE THREAD SO FAR (json):\n{{ evidence.thread }}\n\nOTHER MAIL FROM THIS SENDER (json):\n{{ evidence.history }}\n\nREAL MESSAGES HE SENT TO THIS ADDRESS (json list, empty when none; where they disagree with the voice profile above, trust them):\n{{ evidence.sent }}\n\nWhy it was judged important: {{ verdict.why }}",
+        "schema": {
+          "type": "object",
+          "required": ["summary", "reply", "event"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string", "description": "What the email is and what it asks." },
+            "reply": { "type": "string", "description": "The body of the reply." },
+            "event": {
+              "type": ["object", "null"],
+              "required": ["title", "start"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string", "description": "Short title naming the event and who it is with." },
+                "start": { "type": "string", "description": "YYYY-MM-DDTHH:MM:SS wall clock." }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "draft",
+      "kind": "step",
+      "type": "google",
+      "label": "Stage the reply as a draft, never send",
+      "config": {
+        "command": "gmail-draft",
+        "args": {
+          "thread-id": "{{ item.threadId }}",
+          "in-reply-to": "{{ item.id }}",
+          "to": "{{ item.from | email }}",
+          "subject": "Re: {{ item.subject }}",
+          "body": "{{ analysis.reply }}"
+        }
+      }
+    },
+    {
+      "id": "has-event",
+      "kind": "branch",
+      "type": "if",
+      "label": "Does it commit him to a date?",
+      "outputs": ["true", "false"],
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ analysis.event }}", "op": "exists" }]
+      }
+    },
+    {
+      "id": "make-event",
+      "kind": "step",
+      "type": "google",
+      "label": "Propose it on the proposed calendar",
+      "config": {
+        "command": "calendar-create",
+        "args": {
+          "account": "{{ settings.calendarAccount }}",
+          "calendar-id": "{{ settings.calendarId }}",
+          "summary": "{{ analysis.event.title }}",
+          "start": "{{ analysis.event.start | date \"yyyy-MM-ddTHH:mm:ss\" }}",
+          "end": "{{ analysis.event.start | addMinutes \"60\" | date \"yyyy-MM-ddTHH:mm:ss\" }}",
+          "timezone": "{{ settings.timezone }}",
+          "description": "Proposed by inbox-triage from mail in {{ account }}: {{ item.subject }}. Not confirmed by him."
+        }
+      }
+    },
+    {
+      "id": "rec-skip",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: skipped",
+      "config": { "fields": { "line": "{{ item.subject }}: skipped ({{ verdict.why }})" } }
+    },
+    {
+      "id": "rec-drafted",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: drafted",
+      "config": { "fields": { "line": "{{ item.subject }}: draft {{ draft.data.draftId }} staged. {{ analysis.summary }}" } }
+    },
+    {
+      "id": "rec-event",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: drafted and proposed",
+      "config": { "fields": { "line": "{{ item.subject }}: draft {{ draft.data.draftId }} staged; proposed {{ analysis.event.title }} at {{ analysis.event.start }} ({{ make-event.data.id }}). {{ analysis.summary }}" } }
+    },
+    {
+      "id": "digest",
+      "kind": "step",
+      "type": "notify",
+      "label": "Tell me once",
+      "config": { "text": "[exsecai] inbox triage ({{ account }}): {{ fresh | length }} new message(s).\n\n{{ each | lines }}\n\nDrafts are staged, nothing was sent." }
+    }
+  ],
+  "edges": [
+    { "from": "mail-arrived", "to": "settings" },
+    { "from": "settings", "to": "calendar-ok" },
+    { "from": "calendar-ok", "to": "fresh" },
+    { "from": "fresh", "to": "any" },
+    { "from": "any", "to": "each", "port": 0 },
+    { "from": "each", "to": "digest", "port": 0 },
+    { "from": "each", "to": "thread", "port": 1 },
+    { "from": "thread", "to": "history-raw" },
+    { "from": "history-raw", "to": "history" },
+    { "from": "history", "to": "samples" },
+    { "from": "samples", "to": "evidence" },
+    { "from": "evidence", "to": "verdict" },
+    { "from": "verdict", "to": "analysis", "port": 0 },
+    { "from": "verdict", "to": "rec-skip", "port": 1 },
+    { "from": "analysis", "to": "draft" },
+    { "from": "draft", "to": "has-event" },
+    { "from": "has-event", "to": "make-event", "port": 0 },
+    { "from": "has-event", "to": "rec-drafted", "port": 1 },
+    { "from": "make-event", "to": "rec-event" },
+    { "from": "rec-skip", "to": "each" },
+    { "from": "rec-drafted", "to": "each" },
+    { "from": "rec-event", "to": "each" }
+  ]
+}

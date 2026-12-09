@@ -1,0 +1,52 @@
+{"key":"a|Assist","selector":"#root > div > main > div:nth-of-type(2) > a:nth-of-type(4)"}
+{"key":"a|Captures","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Councils","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Dashboard","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a"}
+{"key":"a|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a"}
+{"key":"a|ExSecAI","selector":"#root > div > main > header > div:nth-of-type(1) > a"}
+{"key":"a|Files","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Home","selector":"#root > div > main > div:nth-of-type(2) > a:nth-of-type(1)"}
+{"key":"a|Live Assist","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Long-Running","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Memory","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|phase#-snapshot","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div > a"}
+{"key":"a|Projects","selector":"#root > div > main > div:nth-of-type(2) > a:nth-of-type(3)"}
+{"key":"a|Projects","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a"}
+{"key":"a|Prompts","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Ralph Loops","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|Schedule","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Settings","selector":"#root > div > main > div:nth-of-type(2) > a:nth-of-type(5)"}
+{"key":"a|Settings","selector":"aside > nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a"}
+{"key":"a|Tasks","selector":"#root > div > main > div:nth-of-type(2) > a:nth-of-type(2)"}
+{"key":"a|Tasks","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a"}
+{"key":"a|Workflows","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Workspaces","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|YouTube","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a"}
+{"key":"button|Hey Phoenix is OFF - click to enable the hands-free voice agent","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Last # days","selector":"div > main > div:nth-of-type(1) > div > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Open menu","selector":"#root > div > main > header > div:nth-of-type(1) > button:nth-of-type(1)"}
+{"key":"button|Open Panel","selector":"#root > div > div:nth-of-type(1) > button"}
+{"key":"button|Quick favorites","selector":"#root > div > main > header > div:nth-of-type(1) > button:nth-of-type(2)"}
+{"key":"button|Run Now - trigger a supervisor run","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Switch to dark mode","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|This week","selector":"div > main > div:nth-of-type(1) > div > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Today","selector":"div > main > div:nth-of-type(1) > div > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"div|Captures","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Councils","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Dashboard","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a > div"}
+{"key":"div|ExSecAIDashboardProjectsTasksRalph Loops","selector":"#root"}
+{"key":"div|Files","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Live Assist","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Long-Running","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Memory","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|Projects","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a > div"}
+{"key":"div|Prompts","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Ralph Loops","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|Schedule","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Settings","selector":"nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a > div"}
+{"key":"div|Tasks","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a > div"}
+{"key":"div|Workflows","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Workspaces","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|YouTube","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a > div"}
+{"key":"nav|DashboardProjectsTasksRalph LoopsWorkflo","selector":"#root > div > aside > nav"}
+{"key":"span|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a > span"}

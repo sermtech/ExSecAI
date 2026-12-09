@@ -1,0 +1,24 @@
+{
+  "council": {
+    "id": "council_fixture_failed",
+    "name": "Failed Fixture Council",
+    "question": "Should we ship the failed fixture?",
+    "brief": null,
+    "panel": [
+      { "id": "seat-0-abcde", "label": "Optimist", "persona": "You are Optimist.", "instructions": "", "backend": "pi", "model": null, "tools": "none", "context": "none", "skills": [], "canEnd": true, "temperature": 0.7 }
+    ],
+    "backend": null,
+    "model": null,
+    "workflow": "quick",
+    "rounds": 3,
+    "defaultMode": "transcript",
+    "status": "failed",
+    "currentRound": 1,
+    "createdAt": "2026-09-04T00:00:00.000Z",
+    "verdict": null,
+    "schedule": null,
+    "cost": null,
+    "costLogged": null
+  },
+  "messages": []
+}

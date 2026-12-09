@@ -1,0 +1,28 @@
+{
+  "id": "wf_fixture1",
+  "name": "Fixture Workflow",
+  "version": 1,
+  "createdAt": "2026-09-20T08:00:00.000Z",
+  "briefPath": "project-brief.md",
+  "context": { "sharedDir": "context/", "skills": [] },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Phase One",
+      "dependsOn": [],
+      "branches": [
+        { "id": "branch-1a", "name": "Branch A", "agent": "pi", "prdFile": "branches/branch-1a/prd.md", "contextDir": "branches/branch-1a/context/", "maxIterations": 10, "timeout": 1800000, "delay": 2000 }
+      ],
+      "gate": null
+    },
+    {
+      "id": "phase-2",
+      "name": "Phase Two",
+      "dependsOn": ["phase-1"],
+      "branches": [
+        { "id": "branch-2a", "name": "Branch A", "agent": "pi", "prdFile": "branches/branch-2a/prd.md", "contextDir": "branches/branch-2a/context/", "maxIterations": 10, "timeout": 1800000, "delay": 2000 }
+      ],
+      "gate": null
+    }
+  ]
+}

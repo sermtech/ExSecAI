@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "token": "",
+  "rateLimitPerMinute": 60,
+  "allowedAgentIds": [],
+  "mappings": {},
+  "defaults": {
+    "project": "GENERAL",
+    "agent": "admin-assistant",
+    "timeoutMinutes": 30,
+    "notifyOnFire": false
+  }
+}

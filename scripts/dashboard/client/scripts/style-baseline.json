@@ -1,0 +1,205 @@
+{
+  "src/components/BottomNav.tsx": {
+    "z-raw": 1
+  },
+  "src/components/ChatPanel.tsx": {
+    "var-color": 1,
+    "z-raw": 3
+  },
+  "src/components/ClaudeCodeModelInput.tsx": {
+    "var-color": 4
+  },
+  "src/components/DropdownMenu.tsx": {
+    "var-color": 1,
+    "z-raw": 2
+  },
+  "src/components/ErrorBoundary.tsx": {
+    "hex": 1
+  },
+  "src/components/HeaderTransport.tsx": {
+    "var-color": 15
+  },
+  "src/components/KeyboardCheatSheet.tsx": {
+    "var-color": 12,
+    "z-raw": 2
+  },
+  "src/components/ModelPicker.tsx": {
+    "z-raw": 2
+  },
+  "src/components/PhoenixListeningIndicator.tsx": {
+    "var-color": 4
+  },
+  "src/components/TerminalView.tsx": {
+    "hex": 1
+  },
+  "src/components/VoiceSettingsPanel.tsx": {
+    "z-raw": 1
+  },
+  "src/components/WhatsAppPairingPanel.tsx": {
+    "palette": 1
+  },
+  "src/components/ambient/AmbientMicOrb.tsx": {
+    "var-color": 6,
+    "text-px": 2
+  },
+  "src/components/ambient/AmbientOverlay.tsx": {
+    "text-px": 5,
+    "z-raw": 1
+  },
+  "src/components/chat/ChatMobileSheet.tsx": {
+    "var-color": 5,
+    "z-raw": 1
+  },
+  "src/components/chat/ChatSidePane.tsx": {
+    "var-color": 15
+  },
+  "src/components/chat/PaneResizeHandle.tsx": {
+    "z-raw": 1
+  },
+  "src/components/chat/TriggerDropdown.tsx": {
+    "var-color": 2
+  },
+  "src/components/files/FilePreviewModal.tsx": {
+    "palette": 1
+  },
+  "src/components/files/FileViewer.tsx": {
+    "palette": 1
+  },
+  "src/components/filters/DateFilter.tsx": {
+    "var-color": 1
+  },
+  "src/components/generative-ui/UiBlockView.tsx": {
+    "var-color": 2
+  },
+  "src/components/generative-ui/UiBlocks.tsx": {
+    "var-color": 1
+  },
+  "src/components/generative-ui/renderers.tsx": {
+    "var-color": 17
+  },
+  "src/components/graph/GraphCanvas.tsx": {
+    "hex": 6,
+    "palette": 1
+  },
+  "src/components/logs/ActivityCardStream.tsx": {
+    "palette": 11
+  },
+  "src/components/logs/EnhancedLogViewer.tsx": {
+    "palette": 7
+  },
+  "src/components/markdown/MarkdownEditor.tsx": {
+    "var-color": 11
+  },
+  "src/components/schedule/AddCalendarModal.tsx": {
+    "hex": 8
+  },
+  "src/components/spike/board-draw/BoardCanvas.tsx": {
+    "hex": 10
+  },
+  "src/components/spike/board-draw/BoardDock.tsx": {
+    "var-color": 7,
+    "z-raw": 1
+  },
+  "src/components/spike/board-draw/BoardInputDialog.tsx": {
+    "var-color": 12,
+    "z-raw": 1
+  },
+  "src/components/spike/board-draw/SceneGauge.tsx": {
+    "var-color": 6
+  },
+  "src/components/spike/board-flow/BoardCanvas.tsx": {
+    "var-color": 4
+  },
+  "src/components/spike/board-flow/BoardCardNode.tsx": {
+    "var-color": 19
+  },
+  "src/components/spike/board-flow/BoardToolbar.tsx": {
+    "var-color": 19,
+    "z-raw": 2
+  },
+  "src/components/spike/board-flow/CardEditModal.tsx": {
+    "var-color": 18,
+    "z-raw": 1
+  },
+  "src/components/spike/board-flow/LabeledEdge.tsx": {
+    "var-color": 15
+  },
+  "src/components/spike/board-flow/SummonMenu.tsx": {
+    "var-color": 5,
+    "z-raw": 2
+  },
+  "src/components/spike/board-flow/cardRegistry.tsx": {
+    "var-color": 24,
+    "text-px": 1
+  },
+  "src/components/ui/ConfirmDialog.tsx": {
+    "var-color": 6,
+    "palette": 3
+  },
+  "src/components/ui/NameInputDialog.tsx": {
+    "var-color": 10
+  },
+  "src/components/ui/Pill.tsx": {
+    "var-color": 4
+  },
+  "src/components/workspace/AgentLane/AgentFileEditorModal.tsx": {
+    "z-raw": 1
+  },
+  "src/components/workspace/AgentLane/AgentFileRail.tsx": {
+    "var-color": 1,
+    "z-raw": 1
+  },
+  "src/components/workspace/AgentLane/AgentLane.tsx": {
+    "z-raw": 1
+  },
+  "src/components/workspace/AgentLane/AgentLaneExtras.tsx": {
+    "var-color": 1
+  },
+  "src/components/workspace/AgentLane/AgentSidePanel.tsx": {
+    "z-raw": 1
+  },
+  "src/components/workspace/AgentLane/BackendModelControl.tsx": {
+    "z-raw": 1
+  },
+  "src/components/workspace/agent-dock/AgentDock.tsx": {
+    "z-raw": 1
+  },
+  "src/components/workspace/draw/PresenterOverlay.tsx": {
+    "palette": 5
+  },
+  "src/components/workspace/lesson/interactiveBlocks.tsx": {
+    "hex": 1
+  },
+  "src/components/youtube/VideoCard.tsx": {
+    "palette": 5
+  },
+  "src/contexts/ConfirmContext.tsx": {
+    "var-color": 8,
+    "z-raw": 1,
+    "palette": 1
+  },
+  "src/hooks/usePanelLayout.ts": {
+    "var-color": 2,
+    "z-raw": 3
+  },
+  "src/lib/note-style.ts": {
+    "var-color": 9
+  },
+  "src/lib/status-ui.tsx": {
+    "var-color": 18,
+    "palette": 8
+  },
+  "src/pages/SharePage.tsx": {
+    "var-color": 9
+  },
+  "src/pages/WorkspaceMissionPage.tsx": {
+    "z-raw": 2
+  },
+  "src/pages/spike/BoardDrawSpike.tsx": {
+    "var-color": 10
+  },
+  "src/pages/spike/BoardFlowSpike.tsx": {
+    "var-color": 18,
+    "z-raw": 2
+  }
+}

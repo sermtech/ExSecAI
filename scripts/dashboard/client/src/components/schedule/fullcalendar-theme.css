@@ -1,0 +1,277 @@
+/* FullCalendar theme overrides.
+   Was "dark glass" only: the fills were hardcoded white alphas and the today /
+   highlight tints were hardcoded green, so on the four LIGHT themes the
+   calendar rendered flat and on the six non-green themes it was tinted a colour
+   that appears nowhere else in the app. Everything here now reads the same
+   tokens as the rest of the client, so the calendar follows all eight themes. */
+
+.fc {
+  --fc-border-color: var(--border-default);
+  --fc-button-bg-color: transparent;
+  --fc-button-border-color: transparent;
+  --fc-button-text-color: var(--text-secondary);
+  --fc-button-hover-bg-color: var(--surface-strong);
+  --fc-button-hover-border-color: var(--border-hover);
+  /* Calm redesign: the current view is a lifted neutral segment, not an accent fill. */
+  --fc-button-active-bg-color: var(--bg-secondary);
+  --fc-button-active-border-color: var(--border-hover);
+  --fc-button-active-text-color: var(--text-primary);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--surface-wash);
+  --fc-today-bg-color: var(--accent-subtle);
+  /* Calm redesign: events are NEUTRAL (surface + primary text); the project or
+     calendar colour is only the event's dot / left edge (borderColor). White
+     text on saturated fills measured 2.15-2.43:1 (CROSS-07, TASKS-21). */
+  --fc-event-bg-color: var(--bg-secondary);
+  --fc-event-border-color: var(--border-hover);
+  --fc-event-text-color: var(--text-primary);
+  --fc-list-event-hover-bg-color: var(--nav-hover-bg);
+  --fc-non-business-color: var(--surface-wash);
+  --fc-highlight-color: var(--accent-subtle);
+  --fc-now-indicator-color: var(--accent-primary);
+  --fc-small-font-size: 0.75rem;
+}
+
+/* Toolbar */
+.fc .fc-toolbar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fc .fc-button {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+  text-transform: capitalize;
+}
+
+.fc .fc-button:focus {
+  box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Column headers */
+.fc .fc-col-header-cell {
+  background: var(--surface-wash);
+  border-color: var(--border-default);
+}
+
+.fc .fc-col-header-cell-cushion {
+  /* Calm redesign: sentence-case, muted, 12px -- no uppercase tracked labels. */
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+}
+
+/*
+ * The toolbar WRAPS at every width. Held on one line at 375 the view switcher
+ * ran 10px past the shell's clip (mobile-layout-gate G4); with wrap the nav and
+ * the title share the first row and the switcher takes the next. At 1440 it
+ * fits on one row, so wrap changes nothing there.
+ */
+.fc .fc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/*
+ * On a FINGER (design Rule H2: size for the input, not the window) the
+ * calendar's OWN toolbar (prev/next/today and the view switcher) is 44px. Only
+ * the toolbar: the day numbers and event chips inside the month grid are a
+ * documented exception (ui/AGENTS.md, what is deliberately left under 44) --
+ * a 7-column grid on a 390px screen gives each day ~50px, and a 44px floor
+ * there would make a four-event day 176px tall and the month unreadable.
+ *
+ * FullCalendar joins a group's buttons with margin-left:-1px, so neighbouring
+ * boxes overlapped by 1px (4 overlaps in touch-target-gate). On touch each
+ * button stands alone, 8px apart (Rule S1), with all four corners rounded and a
+ * square border-box ::before, because WebKit hit-tests the ROUNDED shape and a
+ * bare 44px rounded button loses its corner pixels.
+ */
+@media (pointer: coarse) {
+  .fc .fc-toolbar .fc-toolbar-chunk,
+  .fc .fc-toolbar .fc-button-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .fc .fc-toolbar .fc-button-group > .fc-button,
+  .fc .fc-toolbar .fc-button {
+    margin-left: 0;
+    border-radius: 0.375rem;
+  }
+
+  .fc .fc-toolbar .fc-button {
+    position: relative;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: var(--text-body);
+  }
+
+  .fc .fc-toolbar .fc-button::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+  }
+}
+
+/* Day cells */
+.fc .fc-daygrid-day-number {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* Days outside the month: FullCalendar dims their header to opacity .3, which
+   took the day numbers to 1.5-1.6:1 (CROSS-07). Muted text at full opacity
+   keeps them quieter than the month's own days and readable (text-muted is
+   held at 4.5:1 or better in every theme, design Rule T3). */
+.fc .fc-daygrid-day.fc-day-other .fc-daygrid-day-top {
+  opacity: 1;
+}
+
+.fc .fc-daygrid-day.fc-day-other .fc-daygrid-day-number {
+  color: var(--text-muted);
+}
+
+/* Events */
+.fc .fc-event {
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  padding: 1px 4px;
+  cursor: pointer;
+  border-width: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fc .fc-event:hover {
+  opacity: 0.85;
+}
+
+/* A calm event: neutral surface, primary text, a 3px edge in the mark colour
+   (FullCalendar puts the event's borderColor inline, so only the left side,
+   the one with width, shows it). Month-view timed events render as a dot plus
+   text; the dot takes borderColor and the text inherits primary. */
+.fc .fc-event.fc-event-calm.fc-timegrid-event,
+.fc .fc-event.fc-event-calm.fc-daygrid-block-event {
+  background-color: var(--bg-secondary);
+  border-style: solid;
+  border-width: 0 0 0 3px;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+.fc .fc-event.fc-event-calm .fc-event-main,
+.fc .fc-event.fc-event-calm.fc-daygrid-dot-event,
+.fc .fc-event.fc-event-calm .fc-event-title {
+  color: var(--text-primary);
+}
+
+.fc .fc-event.fc-event-calm .fc-event-time {
+  color: var(--text-secondary);
+}
+
+/*
+ * fullcalendar clips an over-long event title with a bare overflow:hidden, so a
+ * name is cut mid-word and reads as the whole name ("Jordan Example's birthday"
+ * became "Jordan Example"). text-overflow only ever changes the last glyph of
+ * something already clipped, so this adds no width and cannot move desktop
+ * layout; the full string is on the chip's title attribute (CalendarView's
+ * eventDidMount) and in the popover a tap opens.
+ */
+.fc .fc-event-title,
+.fc .fc-event-time,
+.fc .fc-daygrid-more-link {
+  text-overflow: ellipsis;
+}
+
+.fc .fc-event.fc-event-disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.fc .fc-event.fc-event-running {
+  animation: fc-pulse 2s ease-in-out infinite;
+}
+
+@keyframes fc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Time grid */
+.fc .fc-timegrid-slot-label-cushion {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.fc .fc-timegrid-now-indicator-line {
+  border-color: var(--accent-primary);
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--accent-primary);
+}
+
+/* List view */
+.fc .fc-list {
+  border-color: var(--border-default);
+}
+
+.fc .fc-list-day-cushion {
+  background: var(--surface-wash);
+}
+
+.fc .fc-list-day-text,
+.fc .fc-list-day-side-text {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fc .fc-list-event-title {
+  color: var(--text-primary);
+}
+
+.fc .fc-list-event-time {
+  color: var(--text-tertiary);
+}
+
+/* Scrollbar inside calendar */
+.fc .fc-scroller::-webkit-scrollbar {
+  width: 6px;
+}
+
+.fc .fc-scroller::-webkit-scrollbar-thumb {
+  background: var(--surface-strong);
+  border-radius: 3px;
+}
+
+/* More events popover */
+.fc .fc-more-popover {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.fc .fc-more-popover .fc-popover-header {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 0.5rem;
+}

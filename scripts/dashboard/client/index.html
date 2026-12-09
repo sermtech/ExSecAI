@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>ExSecAI Dashboard</title>
+    <!-- Apply the saved theme synchronously, before first paint, to avoid a
+         flash of the default (midnight) palette for light-theme users. Mirrors
+         the logic in src/lib/themes.ts (migrateThemeId + applyThemeToRoot).
+         The id lists MUST equal THEMES there: src/lib/theme-first-paint.test.ts
+         runs this script for every theme and fails on any drift. -->
+    <script>
+      (function () {
+        var LIGHT = ['paper', 'frost', 'dawn', 'sky'];
+        var DARK = ['midnight', 'ocean', 'ember', 'royal',
+          'orca', 'carbon', 'zinc', 'slate', 'stone', 'gunmetal',
+          'mocha', 'tokyo-night', 'rose-pine', 'kanagawa', 'everforest', 'gruvbox', 'dracula', 'nord',
+          'github-dimmed', 'poimandres', 'vesper', 'oxocarbon', 'ayu-mirage', 'night-owl', 'solarized',
+          'oled', 'graphite', 'synthwave'];
+        var ALL = DARK.concat(LIGHT);
+        var LEGACY = { dark: 'midnight', light: 'paper' };
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+        var id;
+        if (stored && ALL.indexOf(stored) !== -1) id = stored;
+        else if (stored && LEGACY[stored]) id = LEGACY[stored];
+        else id = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'paper';
+        document.documentElement.setAttribute('data-theme', id);
+        if (LIGHT.indexOf(id) !== -1) document.documentElement.classList.add('light');
+      })();
+    </script>
+    <!-- Fonts are self-hosted from src/main.tsx (@fontsource); no third-party host blocks first paint. -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "card envelopes in a tool_end output become record.cards (deduped by id; malformed ones ignored)",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 9000
+  },
+  "events": [
+    { "type": "tool_start", "stepId": "c1", "tool": "council", "input": { "action": "start", "question": "Move to HQ?" } },
+    { "type": "tool_end", "stepId": "c1", "outcome": "ok", "output": "Council ready; a confirm card is shown.\n<exsecai-card>{\"v\":1,\"id\":\"card-1\",\"capability\":\"council\",\"kind\":\"confirm\",\"title\":\"Move to HQ?\"}</exsecai-card>" },
+    { "type": "tool_start", "stepId": "c2", "tool": "task", "input": { "action": "run" } },
+    { "type": "tool_end", "stepId": "c2", "outcome": "ok", "output": "two cards <exsecai-card>{\"v\":1,\"id\":\"card-2\",\"capability\":\"task\",\"kind\":\"job\",\"title\":\"Daily brief\"}</exsecai-card> and a repeat <exsecai-card>{\"v\":1,\"id\":\"card-1\",\"capability\":\"council\",\"kind\":\"confirm\",\"title\":\"Move to HQ?\"}</exsecai-card> and junk <exsecai-card>{not json}</exsecai-card> <exsecai-card>{\"v\":1,\"id\":\"card-x\",\"capability\":\"task\",\"kind\":\"bogus\",\"title\":\"x\"}</exsecai-card>" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      {
+        "kind": "tool", "stepId": "c1", "tool": "council", "input": { "action": "start", "question": "Move to HQ?" },
+        "status": "done", "startedAt": 9000, "endedAt": 9000,
+        "output": "Council ready; a confirm card is shown.\n<exsecai-card>{\"v\":1,\"id\":\"card-1\",\"capability\":\"council\",\"kind\":\"confirm\",\"title\":\"Move to HQ?\"}</exsecai-card>"
+      },
+      {
+        "kind": "tool", "stepId": "c2", "tool": "task", "input": { "action": "run" },
+        "status": "done", "startedAt": 9000, "endedAt": 9000,
+        "output": "two cards <exsecai-card>{\"v\":1,\"id\":\"card-2\",\"capability\":\"task\",\"kind\":\"job\",\"title\":\"Daily brief\"}</exsecai-card> and a repeat <exsecai-card>{\"v\":1,\"id\":\"card-1\",\"capability\":\"council\",\"kind\":\"confirm\",\"title\":\"Move to HQ?\"}</exsecai-card> and junk <exsecai-card>{not json}</exsecai-card> <exsecai-card>{\"v\":1,\"id\":\"card-x\",\"capability\":\"task\",\"kind\":\"bogus\",\"title\":\"x\"}</exsecai-card>"
+      }
+    ],
+    "cards": [
+      { "v": 1, "id": "card-1", "capability": "council", "kind": "confirm", "title": "Move to HQ?" },
+      { "v": 1, "id": "card-2", "capability": "task", "kind": "job", "title": "Daily brief" }
+    ]
+  }
+}

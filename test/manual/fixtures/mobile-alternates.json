@@ -1,0 +1,109 @@
+[
+  {
+    "key": "button|Collapse sidebar",
+    "route": "*",
+    "reason": "REVIEWED 2026-07-31. Layout.tsx wraps this button in a 'hidden lg:block' div with its own comment '(desktop only)'. Below lg the sidebar is off-canvas and always shows full labels ('On mobile, sidebar always shows labels - collapsed state only applies to desktop'), so there is nothing for this control to do on a phone. Not a defect."
+  },
+  {
+    "key": "button|Fast mode OFF - click to enable app-wide brief, focused answers",
+    "route": "*",
+    "reason": "REVIEWED 2026-07-31. Global header cluster button, 'hidden sm:flex' in Layout.tsx (fully hidden below sm, not converted to an icon-only variant like Phoenix/Run Now were). Reachable on mobile via the ToggleButton on SettingsPage.tsx (~line 738) and via the per-chat Fast override in ChatHeaderBar.tsx (onCycleFast). CAVEAT: this key is the OFF-state title text; if Fast mode is toggled ON the title (and therefore the normalized key) becomes 'Fast mode ON (app-wide brief, focused answers) - click to disable', which this exact-match entry would NOT cover -- acceptable only because this audit always runs against a fresh throwaway data root where Fast mode defaults off."
+  },
+  {
+    "key": "button|Scheduler active - click to pause",
+    "route": "*",
+    "reason": "REVIEWED 2026-07-31. Global header cluster button, 'hidden sm:flex' in Layout.tsx, fully hidden below sm. Reachable on mobile via the Active/Paused button on SchedulePage.tsx (~line 294, same start/stop mutations). Not a defect, but the same title-text caveat as the Fast mode entry above applies if the scheduler is ever paused when this audit runs."
+  },
+  {
+    "key": "input|",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. The desktop table's select-all checkbox (thead th input). TasksPage.tsx renders an entirely different tree below the mobile breakpoint (`isMobile ? <MobileTaskRow cards + TaskActionSheet> : <table>`), so the whole desktop table -- header row, sort columns, and this checkbox -- is replaced wholesale, not silently dropped. Bulk multi-select is a genuine desktop-only capability today; single-task actions remain reachable per-row via TaskActionSheet. Grouped here with the other 'th|*' entries below since they are the same replacement.",
+    "sameClusterAs": ["th|Name", "th|Project", "th|Priority", "th|Agent", "th|Schedule", "th|Last Run"]
+  },
+  {
+    "key": "th|Name",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. See the input| entry above -- desktop table column header, replaced by MobileTaskRow cards below the mobile breakpoint. Not a defect."
+  },
+  {
+    "key": "th|Project",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. Same as th|Name."
+  },
+  {
+    "key": "th|Priority",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. Same as th|Name."
+  },
+  {
+    "key": "th|Agent",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. Same as th|Name."
+  },
+  {
+    "key": "th|Schedule",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. Same as th|Name."
+  },
+  {
+    "key": "th|Last Run",
+    "route": "tasks",
+    "reason": "REVIEWED 2026-07-31. Same as th|Name."
+  },
+  {
+    "key": "button|Hide files panel",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. WorkspaceMissionPage's file panel is collapsed by default below the mobile breakpoint; the panel (and everything inside it: this button, Sort/Upload/New file/New folder/Toggle hidden/Refresh, and the file/folder rows themselves) is unmounted until reopened. Confirmed accounted for: the SAME diff's 'new-only-at-390' set contains 'button|Show files panel' on this route -- the one control needed to reach the rest is present, just relabeled. Not a defect. Grouped with the rest of the file-panel cluster below.",
+    "sameClusterAs": ["span|", "button|Sort files", "button|Upload files", "button|New file", "button|New folder", "button|Toggle hidden files", "button|Refresh", "div|docs", "div|package.json", "div|README.md"]
+  },
+  {
+    "key": "span|",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. Part of the file-panel toolbar (see button|Hide files panel above); an unlabeled span with no aria-label/title/text normalizes to the empty key 'span|', which is COARSE by construction (test/manual/lib/stable-render.mjs documents this exact risk) -- any other unlabeled span missing at 390 on this route would also match this entry. Accepted for now since the file panel is a single collapsible unit; revisit if a second, unrelated blank span ever needs distinguishing."
+  },
+  {
+    "key": "button|Sort files",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "button|Upload files",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "button|New file",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "button|New folder",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "button|Toggle hidden files",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "button|Refresh",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. File-panel toolbar, see button|Hide files panel above."
+  },
+  {
+    "key": "div|docs",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. A file-tree row inside the same collapsed file panel, see button|Hide files panel above. (Row text is the seeded fixture's folder name from route-graph/responsive harness seeding.)"
+  },
+  {
+    "key": "div|package.json",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. A file-tree row inside the same collapsed file panel, see button|Hide files panel above."
+  },
+  {
+    "key": "div|README.md",
+    "route": "workspace",
+    "reason": "REVIEWED 2026-07-31. A file-tree row inside the same collapsed file panel, see button|Hide files panel above."
+  }
+]

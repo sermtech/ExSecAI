@@ -1,0 +1,141 @@
+#!/bin/sh
+#
+# pre-commit -- gate 1: the app self-knowledge gate. Gates 2-4 (the sync-IO,
+# client style and layer ratchets) are at the bottom.
+#
+# WHAT IT GUARDS, AND WHAT IT DELIBERATELY DOES NOT.
+#
+# It does NOT run `gen-app-map.mjs --check`. That compares the generated map
+# against the LIVE data root, whose counts move every time a chat is opened
+# (chat: 1262 and climbing), so it would fail on nearly every commit for reasons
+# having nothing to do with the commit. A gate that cries wolf daily gets
+# switched off, and that is precisely how MEMORY/system-overview.md was allowed
+# to sit six months stale and wrong in five places. Run `--check` by hand after
+# regenerating; it is a report, not a gate.
+#
+# What it DOES guard is COVERAGE, which drifts silently and permanently: a new
+# data directory added to createWorkspaceContext that app-index.js never learns
+# about, so agents lose a whole category of thing. test/app-map-coverage.test.js
+# forces that to be a deliberate decision.
+#
+# It runs ONLY when a file on the self-knowledge surface is staged, so ordinary
+# commits pay nothing. Full run when it does fire: about 2 seconds.
+#
+# INSTALL (once per clone):  git config core.hooksPath githooks
+# BYPASS (when you mean it): git commit --no-verify
+
+set -e
+
+WATCHED='^(scripts/supervisor/(app-index|bootstrap-context|shared-agent-tools)\.js|scripts/dashboard/server/lib/workspace-context\.js|scripts/core/(default-settings|prompt-catalog|memory-file-scanner)\.js|scripts/gen-app-map\.mjs|test/(app-index|app-index-tool|app-map-coverage|bootstrap-budget)\.test\.js)$'
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "$WATCHED" || true)
+
+if [ -n "$STAGED" ]; then
+  echo "pre-commit: self-knowledge surface touched, running the coverage gate..."
+  echo "$STAGED" | sed 's/^/  /'
+
+  if ! npx tsx --test     test/app-map-coverage.test.js     test/app-index.test.js     test/app-index-tool.test.js     test/bootstrap-budget.test.js > /tmp/exsecai-precommit.log 2>&1; then
+    echo ""
+    echo "pre-commit FAILED. Commit blocked."
+    grep -E "^not ok|error:" /tmp/exsecai-precommit.log | head -20
+    echo ""
+    echo "Full output: /tmp/exsecai-precommit.log"
+    echo "Bypass deliberately with: git commit --no-verify"
+    exit 1
+  fi
+
+  echo "pre-commit: gate passed."
+fi
+
+# ---------------------------------------------------------------------------
+# Gate 2 -- the sync-IO ratchet (test/no-new-sync-io.test.js).
+#
+# A synchronous fs / child_process call freezes the dashboard's single main
+# thread, and every stall fixed so far was found by the stall log after it hurt.
+# The ratchet fails when a count rises above test/fixtures/sync-io-baseline.json
+# (or falls without the baseline being lowered). It runs ONLY when a staged file
+# is under scripts/dashboard/server or scripts/core (or is the scanner or the
+# baseline itself).
+# ---------------------------------------------------------------------------
+SYNC_STAGED=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^scripts/(dashboard/server|core)/|^scripts/sync-io-scan\.js$|^test/fixtures/sync-io-baseline\.json$' || true)
+
+if [ -n "$SYNC_STAGED" ]; then
+  echo "pre-commit: server/core touched, running the sync-IO ratchet..."
+  if ! npx tsx --test test/no-new-sync-io.test.js > /tmp/exsecai-precommit-syncio.log 2>&1; then
+    echo ""
+    echo "pre-commit FAILED. Commit blocked by the sync-IO ratchet."
+    grep -E "^not ok|baseline [0-9]+, now|error:" /tmp/exsecai-precommit-syncio.log | head -20
+    echo ""
+    echo "Use fs/promises on request paths. Boot, crash-path and CLI-only code may stay sync:"
+    echo "  node scripts/update-sync-io-baseline.js   (justify any increase in the commit message)"
+    echo "Full output: /tmp/exsecai-precommit-syncio.log"
+    echo "Bypass deliberately with: git commit --no-verify"
+    exit 1
+  fi
+  echo "pre-commit: sync-IO ratchet passed."
+fi
+
+# ---------------------------------------------------------------------------
+# Gate 3 -- the design-system STYLE ratchet
+# (scripts/dashboard/client/src/lib/style-ratchet.test.ts).
+#
+# Counts legacy style patterns per client file -- `[var(--x)]` colours that have
+# a semantic utility, `text-[Npx]`, raw z-index, raw hex, palette colours -- and
+# fails when a count rises above scripts/dashboard/client/scripts/style-baseline.json
+# (or falls without the baseline being lowered). It runs ONLY when a staged file
+# is under scripts/dashboard/client/src/ (deletions included, since removing a
+# file lowers its counts) or is the scanner or the baseline itself.
+# ---------------------------------------------------------------------------
+STYLE_STAGED=$(git diff --cached --name-only --diff-filter=ACMRD | grep -E '^scripts/dashboard/client/(src/|scripts/(style-scan\.mjs|style-baseline\.json)$)' || true)
+
+if [ -n "$STYLE_STAGED" ]; then
+  echo "pre-commit: client source touched, running the style ratchet..."
+  # Judge only the staged client SOURCE files (paths relative to the client
+  # folder), so an improvement elsewhere that is not committed yet cannot block
+  # this commit. A commit that stages only the scanner or the baseline gets the
+  # whole tree.
+  STYLE_RATCHET_FILES=$(echo "$STYLE_STAGED" | grep -E '^scripts/dashboard/client/src/' | sed 's#^scripts/dashboard/client/##' || true)
+  export STYLE_RATCHET_FILES
+  if ! (cd scripts/dashboard/client && npx vitest run src/lib/style-ratchet.test.ts) > /tmp/exsecai-precommit-style.log 2>&1; then
+    echo ""
+    echo "pre-commit FAILED. Commit blocked by the style ratchet."
+    grep -E "FAIL|baseline [0-9]+, now|Error" /tmp/exsecai-precommit-style.log | head -20
+    echo ""
+    echo "New code uses the design-system vocabulary (text-fg-2, text-cap, z-modal, text-err ...)."
+    echo "After migrating: node scripts/dashboard/client/scripts/update-style-baseline.mjs"
+    echo "Full output: /tmp/exsecai-precommit-style.log"
+    echo "Bypass deliberately with: git commit --no-verify"
+    exit 1
+  fi
+  echo "pre-commit: style ratchet passed."
+fi
+
+# ---------------------------------------------------------------------------
+# Gate 4 -- the LAYER ratchet (test/layer-boundaries.test.js).
+#
+# Core at the bottom, then automation and the supervisor, then the dashboard
+# server, then the client over HTTP. An import that crosses a boundary the
+# other way fails unless it is listed in test/fixtures/layer-baseline.json, and
+# a listed edge that is gone fails until the baseline is lowered. Rules:
+# scripts/layer-scan.js. Runs ONLY when a staged source file is under scripts/
+# (deletions included), or the test or the baseline itself. About 2 seconds.
+# ---------------------------------------------------------------------------
+LAYER_STAGED=$(git diff --cached --name-only --diff-filter=ACMRD | grep -E '^scripts/.*\.(c|m)?[jt]sx?$|^test/(layer-boundaries\.test\.js|fixtures/layer-baseline\.json)$' || true)
+
+if [ -n "$LAYER_STAGED" ]; then
+  echo "pre-commit: source touched, running the layer ratchet..."
+  if ! npx tsx --test test/layer-boundaries.test.js > /tmp/exsecai-precommit-layers.log 2>&1; then
+    echo ""
+    echo "pre-commit FAILED. Commit blocked by the layer ratchet."
+    grep -E "^not ok| -> " /tmp/exsecai-precommit-layers.log | head -20
+    echo ""
+    echo "Move shared code down a layer (usually scripts/core) instead of importing up."
+    echo "After REMOVING an edge: node scripts/layer-scan.js --write-baseline"
+    echo "Full output: /tmp/exsecai-precommit-layers.log"
+    echo "Bypass deliberately with: git commit --no-verify"
+    exit 1
+  fi
+  echo "pre-commit: layer ratchet passed."
+fi
+
+exit 0

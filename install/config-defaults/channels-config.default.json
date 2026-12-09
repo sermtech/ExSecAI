@@ -1,0 +1,40 @@
+{
+  "telegram": {
+    "enabled": false,
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "allowed_user_ids": [],
+    "send_typing_action": true,
+    "tts_enabled": false,
+    "groups": {
+      "allowlist": [],
+      "settings": {}
+    },
+    "notifications": {
+      "enabled": false,
+      "default_chat_id": null,
+      "notify_on_task_complete": false,
+      "notify_on_task_failure": true,
+      "notify_priorities": ["High"],
+      "rate_limit_per_minute": 30
+    }
+  },
+  "whatsapp": {
+    "enabled": false,
+    "session_path": "CONFIG/whatsapp-session",
+    "allowed_user_ids": [],
+    "send_typing_action": true,
+    "tts_enabled": false,
+    "groups": {
+      "allowlist": [],
+      "settings": {}
+    },
+    "notifications": {
+      "enabled": false,
+      "default_chat_id": null,
+      "notify_on_task_complete": false,
+      "notify_on_task_failure": false,
+      "notify_priorities": ["High"],
+      "rate_limit_per_minute": 30
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "thinking_delta with no preceding thinking_start opens one itself",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 5000
+  },
+  "events": [
+    { "type": "thinking_delta", "delta": "straight into it" },
+    { "type": "thinking_end" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      { "kind": "thinking", "text": "straight into it" }
+    ]
+  }
+}

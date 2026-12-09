@@ -1,0 +1,26 @@
+{
+  "council": {
+    "id": "council_fixture_complete",
+    "name": "Complete Fixture Council",
+    "question": "Should we ship the complete fixture?",
+    "brief": null,
+    "panel": [
+      { "id": "seat-0-abcde", "label": "Optimist", "persona": "You are Optimist.", "instructions": "", "backend": "pi", "model": null, "tools": "none", "context": "none", "skills": [], "canEnd": true, "temperature": 0.7 }
+    ],
+    "backend": null,
+    "model": null,
+    "workflow": "quick",
+    "rounds": 1,
+    "defaultMode": "transcript",
+    "status": "complete",
+    "currentRound": 1,
+    "createdAt": "2026-09-03T00:00:00.000Z",
+    "verdict": { "markdown": "## The call\nShip it.\n\n## Confidence\nHigh." },
+    "schedule": null,
+    "cost": { "total": { "turns": 1, "input": 10, "output": 20, "totalUsd": 0.001 } },
+    "costLogged": { "input": 10, "output": 20, "totalUsd": 0.001 }
+  },
+  "messages": [
+    { "id": "msg-1-ccccc", "speaker": "seat-0-abcde", "label": "Optimist", "round": 1, "content": "Ship it.", "ts": "2026-09-03T00:01:00.000Z" }
+  ]
+}

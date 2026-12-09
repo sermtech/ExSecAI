@@ -1,0 +1,231 @@
+{"key":"a|Appearance","selector":"main > div > div > nav > div > a:nth-of-type(1)"}
+{"key":"a|Budget and Operations","selector":"main > div > div > nav > div > a:nth-of-type(5)"}
+{"key":"a|Captures","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Context and Memory","selector":"main > div > div > nav > div > a:nth-of-type(4)"}
+{"key":"a|Councils","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Dashboard","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a"}
+{"key":"a|Evaluation","selector":"main > div > div > nav > div > a:nth-of-type(6)"}
+{"key":"a|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a"}
+{"key":"a|Files","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Live Assist","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Long-Running","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a"}
+{"key":"a|Memory","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|Models and Reasoning","selector":"main > div > div > nav > div > a:nth-of-type(3)"}
+{"key":"a|Navigation","selector":"main > div > div > nav > div > a:nth-of-type(2)"}
+{"key":"a|phase#-snapshot","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div > a"}
+{"key":"a|Projects","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a"}
+{"key":"a|Prompts","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a"}
+{"key":"a|Ralph Loops","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|Schedule","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Settings","selector":"aside > nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a"}
+{"key":"a|Tasks","selector":"aside > nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a"}
+{"key":"a|Workflows","selector":"aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a"}
+{"key":"a|Workspaces","selector":"aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a"}
+{"key":"a|YouTube","selector":"aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a"}
+{"key":"button|","selector":"div > div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(3) > button"}
+{"key":"button|","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(4) > button"}
+{"key":"button|","selector":"div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > button"}
+{"key":"button|","selector":"div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > div > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(3) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(5) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(10) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(11) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(12) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(13) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(14) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(15) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(16) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(17) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(3) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(4) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(5) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(6) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(7) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(8) > button"}
+{"key":"button|","selector":"div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(9) > button"}
+{"key":"button|","selector":"section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button"}
+{"key":"button|","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(1) > button"}
+{"key":"button|","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(2) > button"}
+{"key":"button|","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(3) > button"}
+{"key":"button|","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(4) > button"}
+{"key":"button|","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div > span > button"}
+{"key":"button|Add","selector":"div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > div > button"}
+{"key":"button|Auto-scroll","selector":"section:nth-of-type(18) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button"}
+{"key":"button|Channels","selector":"div > main > div > div > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Claude Code default","selector":"div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(1)"}
+{"key":"button|Collapse sidebar","selector":"#root > div > aside > div:nth-of-type(2) > button"}
+{"key":"button|Custom...","selector":"div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(5)"}
+{"key":"button|DawnWarm cream, coral accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Disable auto-sync","selector":"div > div > section:nth-of-type(10) > div:nth-of-type(2) > div:nth-of-type(1) > button"}
+{"key":"button|Disabled","selector":"div > div > section:nth-of-type(12) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Disabled","selector":"div > div > section:nth-of-type(15) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|EmberWarm charcoal, amber accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|Enabled","selector":"div > div > section:nth-of-type(11) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Enabled","selector":"div > div > section:nth-of-type(16) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Enabled","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Enabled","selector":"div > div > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Factory","selector":"div > main > div > div > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Fast mode OFF - click to enable app-wide brief, focused answers","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|General","selector":"div > main > div > div > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|haiku","selector":"div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(4)"}
+{"key":"button|Hey Phoenix is OFF - click to enable the hands-free voice agent","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|MidnightClassic dark, green accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Nord FrostMuted Nordic blue","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|OceanSlate-blue, cyan accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Off","selector":"main > div > div > section:nth-of-type(7) > div:nth-of-type(1) > button"}
+{"key":"button|Open Panel","selector":"#root > div > div:nth-of-type(1) > button"}
+{"key":"button|opus","selector":"div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(3)"}
+{"key":"button|PaperClassic light, green accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Pi SDK default","selector":"div > div > section:nth-of-type(4) > div:nth-of-type(2) > div > button"}
+{"key":"button|Quick favorites","selector":"#root > div > main > header > div:nth-of-type(1) > button:nth-of-type(2)"}
+{"key":"button|RoyalDeep indigo, violet accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(4)"}
+{"key":"button|Run Now - trigger a supervisor run","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)"}
+{"key":"button|Scheduler active - click to pause","selector":"#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(3)"}
+{"key":"button|SkyCrisp white, azure accent","selector":"section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(4)"}
+{"key":"button|sonnet","selector":"div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(2)"}
+{"key":"button|Switch to dark mode","selector":"div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)"}
+{"key":"button|Sync now","selector":"main > div > div > section:nth-of-type(10) > div:nth-of-type(2) > button"}
+{"key":"button|Voice settings","selector":"main > div > div > section:nth-of-type(2) > div:nth-of-type(2) > button"}
+{"key":"div|Captures","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Councils","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Dashboard","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a > div"}
+{"key":"div|ExSecAIDashboardProjectsTasksRalph Loops","selector":"#root"}
+{"key":"div|Files","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Live Assist","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Long-Running","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a > div"}
+{"key":"div|Memory","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|Projects","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a > div"}
+{"key":"div|Prompts","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a > div"}
+{"key":"div|Ralph Loops","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|Schedule","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Settings","selector":"nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a > div"}
+{"key":"div|Tasks","selector":"nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a > div"}
+{"key":"div|Workflows","selector":"nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a > div"}
+{"key":"div|Workspaces","selector":"nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a > div"}
+{"key":"div|YouTube","selector":"nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a > div"}
+{"key":"input|","selector":"div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > input"}
+{"key":"input|","selector":"div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(2) > input"}
+{"key":"input|","selector":"div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(3) > input"}
+{"key":"input|","selector":"div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(3) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(4) > input"}
+{"key":"input|","selector":"div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div > input:nth-of-type(1)"}
+{"key":"input|","selector":"div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div > input:nth-of-type(2)"}
+{"key":"input|","selector":"section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4) > input"}
+{"key":"input|","selector":"section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(1) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(2) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(3) > input"}
+{"key":"input|","selector":"section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(4) > input"}
+{"key":"input|#.#","selector":"div > section:nth-of-type(11) > div:nth-of-type(2) > div > div > input"}
+{"key":"input|Add file path...","selector":"div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > input"}
+{"key":"input|Add file path...","selector":"div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div > input"}
+{"key":"input|e.g., draft, test, demo","selector":"div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > div > input"}
+{"key":"input|Search logs...","selector":"div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input"}
+{"key":"label|Active Days","selector":"div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(3) > label"}
+{"key":"label|Active Hours","selector":"div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|Announcement Queue Retention (hours)","selector":"div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(3) > label"}
+{"key":"label|Auto-Inject Graph Context","selector":"div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|Auto-Inject Insights","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|Budget Amount (USD)","selector":"div > div > section:nth-of-type(11) > div:nth-of-type(2) > div > label"}
+{"key":"label|chat","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)"}
+{"key":"label|chat","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)"}
+{"key":"label|chat","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2)"}
+{"key":"label|chat","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)"}
+{"key":"label|chat","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2)"}
+{"key":"label|chat","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(2)"}
+{"key":"label|Check Every (minutes)","selector":"div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|Compact at % of context window","selector":"div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|council","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)"}
+{"key":"label|council","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)"}
+{"key":"label|council","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4)"}
+{"key":"label|council","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)"}
+{"key":"label|council","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4)"}
+{"key":"label|Default Profile per Session Type","selector":"div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > label"}
+{"key":"label|Environments","selector":"div > div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|Extraction on sync:Rule-based (free)LLM ","selector":"div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(2)"}
+{"key":"label|full Profile","selector":"div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|Graph Tools Available","selector":"div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|Injection Max Chars","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(3) > label"}
+{"key":"label|Insight Tools Available","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|Keep recent tokens after compaction","selector":"div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|light Profile","selector":"div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|Limit Parallel Tasks","selector":"div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > div > label"}
+{"key":"label|live assist","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)"}
+{"key":"label|live assist","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3)"}
+{"key":"label|live assist","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)"}
+{"key":"label|live assist","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3)"}
+{"key":"label|live assist","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(3)"}
+{"key":"label|LLM Enrichment (costs money)","selector":"div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(1)"}
+{"key":"label|Max Depth","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > label"}
+{"key":"label|Max Insight Age (days)","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > label"}
+{"key":"label|Max Insights","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > label"}
+{"key":"label|Max Steps/Subagent","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|Max Subagents","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > label"}
+{"key":"label|none Profile","selector":"div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(3) > label"}
+{"key":"label|Per-Task Lock TTL (seconds)","selector":"div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|ralph","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)"}
+{"key":"label|ralph","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(4)"}
+{"key":"label|Reflect Min Priority:LowMediumHigh","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(6) > label"}
+{"key":"label|Reflection Contexts","selector":"div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > label"}
+{"key":"label|Reflection Timeout (ms)","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(4) > label"}
+{"key":"label|Skip Evaluation Keywords","selector":"div > div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > label"}
+{"key":"label|subagent","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5)"}
+{"key":"label|subagent","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5)"}
+{"key":"label|subagent","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5)"}
+{"key":"label|subagent","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5)"}
+{"key":"label|task","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)"}
+{"key":"label|task","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1)"}
+{"key":"label|task","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)"}
+{"key":"label|task","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1)"}
+{"key":"label|task","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(1)"}
+{"key":"label|tasks","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)"}
+{"key":"label|Timeout (min)","selector":"div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > label"}
+{"key":"nav|DashboardProjectsTasksRalph LoopsWorkflo","selector":"#root > div > aside > nav"}
+{"key":"select|Default context profile for Chat","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(3) > select"}
+{"key":"select|Default context profile for Council","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(5) > select"}
+{"key":"select|Default context profile for Live Assist","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(4) > select"}
+{"key":"select|Default context profile for Ralph","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(6) > select"}
+{"key":"select|Default context profile for Subagent","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(7) > select"}
+{"key":"select|Default context profile for Task (regular)","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(1) > select"}
+{"key":"select|Default context profile for Task (SELF)","selector":"section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(2) > select"}
+{"key":"select|LowMediumHigh","selector":"div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(6) > label > select"}
+{"key":"select|OffMinimalLowMediumHighUnlimited (Model ","selector":"main > div > div > section:nth-of-type(6) > div:nth-of-type(2) > select"}
+{"key":"select|Rule-based (free)LLM (costs money)Both","selector":"div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(2) > select"}
+{"key":"select|Select task log...","selector":"section:nth-of-type(18) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > select"}
+{"key":"span|ExSecAI","selector":"#root > div > aside > div:nth-of-type(1) > a > span"}

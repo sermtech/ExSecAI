@@ -1,0 +1,39 @@
+{
+  "name": "two separate thinking blocks interleaved with two tool calls stay distinct items in order",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 6000
+  },
+  "events": [
+    { "type": "thinking_start" },
+    { "type": "thinking_delta", "delta": "Plan: check files" },
+    { "type": "thinking_end" },
+    { "type": "tool_start", "stepId": "t1", "tool": "ls", "input": null },
+    { "type": "tool_end", "stepId": "t1", "outcome": "ok", "output": "a.txt" },
+    { "type": "thinking_start" },
+    { "type": "thinking_delta", "delta": "Next, " },
+    { "type": "thinking_delta", "delta": "verify." },
+    { "type": "thinking_end" },
+    { "type": "tool_start", "stepId": "t2", "tool": "cat", "input": { "path": "a.txt" } },
+    { "type": "tool_update", "stepId": "t2", "output": "partial" },
+    { "type": "tool_end", "stepId": "t2", "outcome": "error", "output": "boom" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      { "kind": "thinking", "text": "Plan: check files" },
+      {
+        "kind": "tool", "stepId": "t1", "tool": "ls", "input": null,
+        "status": "done", "startedAt": 6000, "endedAt": 6000, "output": "a.txt"
+      },
+      { "kind": "thinking", "text": "Next, verify." },
+      {
+        "kind": "tool", "stepId": "t2", "tool": "cat", "input": { "path": "a.txt" },
+        "status": "error", "startedAt": 6000, "endedAt": 6000, "output": "boom"
+      }
+    ]
+  }
+}

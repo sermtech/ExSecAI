@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "credential-canary",
+  "label": "Credential canary",
+  "uses": ["google:auth-status", "notify", "state"],
+  "nodes": [
+    { "id": "wake", "kind": "trigger" },
+    { "id": "probe", "kind": "step", "canFail": true },
+    { "id": "probe-unreachable", "kind": "step" },
+    { "id": "verdict", "kind": "branch", "outputs": ["healthy", "broken"] },
+    { "id": "healthy", "kind": "step" },
+    { "id": "broken", "kind": "step" },
+    { "id": "record", "kind": "merge" }
+  ],
+  "edges": [
+    { "from": "wake", "to": "probe" },
+    { "from": "probe", "to": "probe-unreachable", "kind": "error", "port": 1 },
+    { "from": "probe", "to": "verdict" },
+    { "from": "probe-unreachable", "to": "verdict" },
+    { "from": "verdict", "to": "healthy", "port": 0 },
+    { "from": "verdict", "to": "broken", "port": 1 },
+    { "from": "healthy", "to": "record" },
+    { "from": "broken", "to": "record" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "wf_mm2x1sgqljf0ww",
+  "name": "E2E Topology Test",
+  "version": 2,
+  "createdAt": "2026-02-26T03:41:04.730Z",
+  "briefPath": "project-brief.md",
+  "context": {
+    "sharedDir": "context/",
+    "skills": []
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Discovery",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-1a",
+          "name": "Branch A",
+          "agent": "pi",
+          "agentPersona": null,
+          "prdFile": "branches/branch-1a/prd.md",
+          "contextDir": "branches/branch-1a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": null
+    },
+    {
+      "id": "phase-2",
+      "name": "Track A",
+      "dependsOn": [
+        "phase-1"
+      ],
+      "branches": [
+        {
+          "id": "branch-2a",
+          "name": "Branch A",
+          "agent": "pi",
+          "agentPersona": null,
+          "prdFile": "branches/branch-2a/prd.md",
+          "contextDir": "branches/branch-2a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": null
+    },
+    {
+      "id": "phase-3",
+      "name": "Track B",
+      "dependsOn": [
+        "phase-1"
+      ],
+      "branches": [
+        {
+          "id": "branch-3a",
+          "name": "Branch A",
+          "agent": "pi",
+          "agentPersona": null,
+          "prdFile": "branches/branch-3a/prd.md",
+          "contextDir": "branches/branch-3a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": null
+    },
+    {
+      "id": "phase-4",
+      "name": "Synthesis",
+      "dependsOn": [
+        "phase-2",
+        "phase-3"
+      ],
+      "branches": [
+        {
+          "id": "branch-4a",
+          "name": "Branch A",
+          "agent": "pi",
+          "agentPersona": null,
+          "prdFile": "branches/branch-4a/prd.md",
+          "contextDir": "branches/branch-4a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": null
+    }
+  ],
+  "parallelPhases": false
+}

@@ -1,0 +1,9 @@
+{
+  "compaction": {
+    "enabled": true
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3
+  }
+}

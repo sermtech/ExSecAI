@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>Interactive Test Page</title></head>
+<body>
+  <h1>Interactive Page</h1>
+  <button id="click-btn" onclick="document.getElementById('output').textContent='clicked'">Click Me</button>
+  <button id="dbl-btn" ondblclick="document.getElementById('output').textContent='double-clicked'">Double Click</button>
+  <div id="hover-target" onmouseenter="this.classList.add('hovered')" style="width:100px;height:100px;background:#eee;">
+    Hover Here
+    <span class="tooltip" style="display:none">Tooltip</span>
+  </div>
+  <div id="output"></div>
+
+  <div id="scroll-container" style="height:200px;overflow:auto;">
+    <div style="height:2000px;">
+      <div id="scroll-bottom" style="position:relative;top:1500px;">Bottom Element</div>
+    </div>
+  </div>
+
+  <div id="drag-source" draggable="true" style="width:50px;height:50px;background:red;">Drag</div>
+  <div id="drag-target" style="width:100px;height:100px;background:#ccc;"
+       ondragover="event.preventDefault()"
+       ondrop="this.textContent='dropped'">Drop Here</div>
+
+  <a id="new-tab-link" href="/basic.html" target="_blank">Open in new tab</a>
+
+  <div id="delayed-content"></div>
+  <script>
+    setTimeout(function() {
+      var el = document.createElement('div');
+      el.id = 'dynamic-element';
+      el.textContent = 'I appeared!';
+      document.getElementById('delayed-content').appendChild(el);
+    }, 1000);
+  </script>
+
+  <script>
+    window.ready = false;
+    setTimeout(function() { window.ready = true; }, 1500);
+  </script>
+
+  <script>
+    console.log('test-console-message');
+  </script>
+</body>
+</html>

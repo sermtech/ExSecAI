@@ -1,0 +1,34 @@
+{
+  "name": "ui envelopes in a tool_end output become record.ui (deduped by id; malformed ones ignored)",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 7000
+  },
+  "events": [
+    { "type": "tool_start", "stepId": "u1", "tool": "show_ui", "input": { "title": "Inbox" } },
+    { "type": "tool_end", "stepId": "u1", "outcome": "ok", "output": "Shown.\n<exsecai-ui>{\"v\":1,\"id\":\"ui-u1\",\"title\":\"Inbox\",\"source\":\"root = Stack([t])\\nt = Text(\\\"a \\u003c b\\\")\"}</exsecai-ui>" },
+    { "type": "tool_start", "stepId": "u2", "tool": "show_ui", "input": { "title": "Again" } },
+    { "type": "tool_end", "stepId": "u2", "outcome": "ok", "output": "repeat <exsecai-ui>{\"v\":1,\"id\":\"ui-u1\",\"title\":\"Inbox\",\"source\":\"x\"}</exsecai-ui> junk <exsecai-ui>{not json}</exsecai-ui> no source <exsecai-ui>{\"v\":1,\"id\":\"ui-z\",\"title\":\"Z\"}</exsecai-ui> wrong v <exsecai-ui>{\"v\":2,\"id\":\"ui-y\",\"title\":\"Y\",\"source\":\"y\"}</exsecai-ui>" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      {
+        "kind": "tool", "stepId": "u1", "tool": "show_ui", "input": { "title": "Inbox" },
+        "status": "done", "startedAt": 7000, "endedAt": 7000,
+        "output": "Shown.\n<exsecai-ui>{\"v\":1,\"id\":\"ui-u1\",\"title\":\"Inbox\",\"source\":\"root = Stack([t])\\nt = Text(\\\"a \\u003c b\\\")\"}</exsecai-ui>"
+      },
+      {
+        "kind": "tool", "stepId": "u2", "tool": "show_ui", "input": { "title": "Again" },
+        "status": "done", "startedAt": 7000, "endedAt": 7000,
+        "output": "repeat <exsecai-ui>{\"v\":1,\"id\":\"ui-u1\",\"title\":\"Inbox\",\"source\":\"x\"}</exsecai-ui> junk <exsecai-ui>{not json}</exsecai-ui> no source <exsecai-ui>{\"v\":1,\"id\":\"ui-z\",\"title\":\"Z\"}</exsecai-ui> wrong v <exsecai-ui>{\"v\":2,\"id\":\"ui-y\",\"title\":\"Y\",\"source\":\"y\"}</exsecai-ui>"
+      }
+    ],
+    "ui": [
+      { "v": 1, "id": "ui-u1", "title": "Inbox", "source": "root = Stack([t])\nt = Text(\"a < b\")" }
+    ]
+  }
+}

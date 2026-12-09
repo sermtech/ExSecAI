@@ -1,0 +1,66 @@
+{
+  "_comment": "Hand-written control map for /api/voice (CONFIG/voice.json), read by test/manual/dead-config-audit.mjs. Starts here per the plan (section 6): endpoint.mode, endpoint.threshold, and capture.echoCancellation are the three keys this repo's own history (CLAUDE.md 2026-07-29/07-31 entries) names as having been validated, stored, served, and read by NOTHING. capture.echoCancellation was since replaced by capture.audio.echoCancellation (2026-07-31, per-device); endpoint.threshold was wired to a real read on 2026-07-29 (10ee287f); endpoint.mode's DEFAULT is checked separately by this same audit run's console narrative, since a default is not a control-mapping fact -- see the script's own printed note.",
+  "apiGet": "/api/voice",
+  "route": "/settings",
+  "openSequence": [
+    { "action": "clickButtonByText", "text": "Voice settings" },
+    { "action": "clickDisclosureByLabel", "text": "Advanced" },
+    { "action": "clickDisclosureByLabel", "text": "Fine tuning" }
+  ],
+  "mappings": [
+    { "keyPath": "language", "control": { "kind": "selectByAriaLabel", "ariaLabel": "Language", "readAs": "value" } },
+    { "keyPath": "input.vadMode", "control": { "kind": "toggleGroup", "readAs": "activeClass", "options": [
+      { "value": "auto", "buttonText": "Auto" },
+      { "value": "push-to-talk", "buttonText": "Push-to-talk" }
+    ] } },
+    { "keyPath": "input.defaultMode", "control": { "kind": "toggleGroup", "readAs": "activeClass", "options": [
+      { "value": "dictation", "buttonText": "Dictation" },
+      { "value": "auto-send", "buttonText": "Auto-send" }
+    ] } },
+    { "keyPath": "input.preRecordingBufferMs", "control": { "kind": "sliderByLabel", "label": "Pre-recording buffer", "readAs": "value" } },
+    { "keyPath": "input.silenceAfterSpeechMs", "control": { "kind": "sliderByLabel", "label": "Silence after speech", "readAs": "value" } },
+    { "keyPath": "input.vadSensitivity", "control": { "kind": "sliderByLabel", "label": "VAD sensitivity", "readAs": "value" } },
+    { "keyPath": "input.noiseSuppression", "control": { "kind": "checkboxByLabel", "label": "Noise suppression", "readAs": "checked" } },
+    { "keyPath": "input.echoCancellation", "control": { "kind": "checkboxByLabel", "label": "Echo cancellation", "readAs": "checked" } },
+    { "keyPath": "input.autoGainControl", "control": { "kind": "checkboxByLabel", "label": "Auto gain control", "readAs": "checked" } },
+    { "keyPath": "wake.threshold", "control": { "kind": "sliderByLabel", "label": "Wake threshold", "readAs": "value" } },
+    { "keyPath": "endpoint.mode", "control": { "kind": "toggleGroup", "readAs": "activeClass", "options": [
+      { "value": "vad", "buttonText": "Silence timer" },
+      { "value": "smartturn", "buttonText": "Smart Turn" }
+    ] } },
+    { "keyPath": "endpoint.maxWaitMs", "control": { "kind": "sliderByLabel", "label": "Hard cap", "readAs": "value" } },
+    { "keyPath": "endpoint.threshold", "control": { "kind": "sliderByLabel", "label": "Decision threshold", "readAs": "value" } },
+    { "keyPath": "output.enabled", "control": { "kind": "checkboxByLabel", "label": "Enable speech output", "readAs": "checked" } },
+    { "keyPath": "output.autoplay", "control": { "kind": "checkboxByLabel", "label": "Auto-play agent replies", "readAs": "checked" } },
+    { "keyPath": "output.backend", "control": { "kind": "toggleGroup", "readAs": "activeClass", "options": [
+      { "value": "browser", "buttonText": "This device" },
+      { "value": "kokoro", "buttonText": "Kokoro" }
+    ] } },
+    { "keyPath": "output.voice", "control": { "kind": "selectByAriaLabel", "ariaLabel": "Voice", "readAs": "value",
+      "note": "weak check when opened outside a live chat socket: hasNoCatalog renders exactly one option (the saved value itself), so this comparison is trivially true in that state. Still a real, present control -- documented, not hidden." } },
+    { "keyPath": "output.speed", "control": { "kind": "sliderByLabel", "label": "Speed", "readAs": "value" } },
+    { "keyPath": "output.volume", "control": { "kind": "sliderByLabel", "label": "Volume", "readAs": "value" } }
+  ],
+  "serverOnly": [
+    { "keyPath": "model", "reason": "derived field (resolveSttModel(language)), not independently settable -- controlled indirectly through the language select, which IS mapped above." },
+    { "keyPath": "wake.listener", "reason": "the wake LEASE -- a capture device id naming the ONE device listening, or null (replaced the boolean `wake.enabled` on 2026-08-18, because a boolean is one copy per device and two armed devices destroyed each other's turns). The rendered checkbox (\"Listen for the wake word on this device\") shows whether the id EQUALS this browser's declared device, so its checked state legitimately differs from this shared GET on every device that is not the listener -- the same device-aware shape as wake.bargeIn below, and out of scope for this page-level map." },
+    { "keyPath": "wake.bargeIn", "reason": "shared DEFAULT for a per-device override (server capture-device registry; client hooks/useDeviceWakeSettings.ts). The rendered checkbox (\"Interrupt while speaking\") shows the RESOLVED per-device value, which legitimately differs from this shared GET whenever a device override is set -- mapping it here would false-positive check (a) on any device that has ever overridden it. A device-aware audit is out of scope for this page-level map." },
+    { "keyPath": "wake.quickRearm", "reason": "same per-device override shape as wake.bargeIn (\"Quick re-arm\" checkbox) -- see that entry." },
+    { "keyPath": "capture.sources", "reason": "read by the capture pipeline (CaptureRecorder/useCaptureRecorder); no settings-page control exists to change it -- CONFIG/voice.json must be hand-edited. Listed here on purpose so a control ADDED for this key later is caught by check (b) forcing this file to be updated, not a claim that the key is currently dead (the server does read it)." },
+    { "keyPath": "capture.model", "reason": "read by the capture transcription worker pool; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.device", "reason": "read by the capture transcription worker pool; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.windowSec", "reason": "read by the capture pipeline's measurement window; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.transcribePeriodMin", "reason": "read by capture-scheduler.js; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.retentionDays", "reason": "read by the capture retention sweep AND displayed as read-only text on CapturesPage (\"Audio expires after N days\"), but not editable from any control -- CapturesPage renders the value, it does not write it. Distinguishing a READ-ONLY display from a wired control matters here, so this is serverOnly rather than mapped." },
+    { "keyPath": "capture.maxLiveLanes", "reason": "read by the capture live-lane scheduler; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.diskCeilingGb", "reason": "read by the capture disk-ceiling sweep; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.organizeSchedule", "reason": "cron string read by capture-scheduler.js; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.digestSchedule", "reason": "cron string read by capture-scheduler.js; no settings-page control exists yet. Same reasoning as capture.sources." },
+    { "keyPath": "capture.audio.autoGainControl", "reason": "resolved through the per-device override registry (useCaptureAudioSettings / CONFIG/capture-devices.json) and rendered in this SAME panel's \"Recording\" section, but the checkbox reflects the resolved per-device value, not directly this shared GET -- same reasoning as wake.bargeIn." },
+    { "keyPath": "capture.audio.echoCancellation", "reason": "per-device override, same reasoning as capture.audio.autoGainControl." },
+    { "keyPath": "capture.audio.noiseSuppression", "reason": "per-device override, same reasoning as capture.audio.autoGainControl." },
+    { "keyPath": "capture.audio.bitsPerSecond", "reason": "per-device override, same reasoning as capture.audio.autoGainControl." },
+    { "keyPath": "capture.audio.gain", "reason": "per-device override, same reasoning as capture.audio.autoGainControl." },
+    { "keyPath": "capture.audio.levelMeter", "reason": "per-device override, same reasoning as capture.audio.autoGainControl." }
+  ]
+}

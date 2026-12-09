@@ -1,0 +1,76 @@
+/*
+ * React Flow's zoom / fit controls on a TOUCH screen (DESIGN-SYSTEM.md Rule H2).
+ * The library draws 26px buttons; on `pointer: coarse` each becomes a 44px box,
+ * at any width, while a mouse keeps the library's own density. Scoped to the
+ * class `CanvasControls` puts on its panel, so no other React Flow surface
+ * (the board spikes) changes.
+ */
+@media (pointer: coarse) {
+  /* A ROW on touch: a 4 x 44px column is 176px tall, and with the toolbar's More row
+     open a phone canvas is ~270px, so the column ran into the Tidy panel. */
+  .canvas-controls.react-flow__controls {
+    flex-direction: row;
+  }
+  .canvas-controls .react-flow__controls-button {
+    width: 44px;
+    height: 44px;
+  }
+  .canvas-controls .react-flow__controls-button svg {
+    max-width: 20px;
+    max-height: 20px;
+  }
+}
+
+/*
+ * A card's controls (the hover bar, the "+" on an output) live INSIDE the zoomed
+ * viewport, so at the phone's opening zoom of 0.65 a 44px key was 29px on the
+ * glass. On `pointer: coarse` they are drawn only on the selected card and these
+ * classes undo the zoom (`--flow-zoom`, written by FlowCanvas#ZoomVar), anchored
+ * at the edge that touches the card so they stay attached to it (an edge's hover
+ * bar, `-center`, stays centred on the edge). A mouse keeps the zoomed rendering.
+ */
+@media (pointer: coarse) {
+  .flow-touch-scale,
+  .flow-touch-scale-top,
+  .flow-touch-scale-left,
+  .flow-touch-scale-center {
+    transform: scale(calc(1 / var(--flow-zoom, 1)));
+  }
+  .flow-touch-scale { transform-origin: bottom right; }
+  .flow-touch-scale-top { transform-origin: top center; }
+  .flow-touch-scale-left { transform-origin: center left; }
+}
+
+/*
+ * WITH A MOUSE (BUILD-36): the same controls kept the zoomed rendering, so at the
+ * opening zoom of 0.65 a 24px key measured 15.6px. Below zoom 1 they are scaled back
+ * up to their own size on the glass (never shrunk above it), so a key is never under
+ * 24px (Rule H1). Same anchors as on touch, so they stay attached to the card.
+ */
+@media (pointer: fine) {
+  .flow-touch-scale,
+  .flow-touch-scale-top,
+  .flow-touch-scale-left,
+  .flow-touch-scale-center {
+    transform: scale(max(1, calc(1 / var(--flow-zoom, 1))));
+  }
+  .flow-touch-scale { transform-origin: bottom right; }
+  .flow-touch-scale-top { transform-origin: top center; }
+  .flow-touch-scale-left { transform-origin: center left; }
+}
+
+/*
+ * A PORT'S HIT AREA is 24px on the glass at any zoom (BUILD-36); the drawn dot stays
+ * 11px. A pseudo-element counts as the handle for React Flow's pointer events, and
+ * the handle's own transform (its centring) is left alone.
+ */
+.flow-port::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(24px / var(--flow-zoom, 1)));
+  height: max(100%, calc(24px / var(--flow-zoom, 1)));
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+}

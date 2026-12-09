@@ -1,0 +1,40 @@
+// Installed by `node scripts/dashboard/terminal-host/agent-session-hook.js --install`.
+// Tells the ExSecAI terminal host which OpenCode session runs in its terminal.
+// Does nothing outside an ExSecAI terminal (EXSECAI_TERMINAL_DIR unset).
+import { writeAgentSession } from __AGENT_SESSION_URL__;
+
+export const ExsecaiAgentSession = async () => {
+  const roots = new Map(); // root session id -> directory
+  let last = null;
+
+  async function record(id, directory, source) {
+    if (id === last) return;
+    await writeAgentSession(process.env.EXSECAI_TERMINAL_DIR, {
+      agent: 'opencode',
+      sessionId: id,
+      cwd: directory || process.cwd(),
+      source,
+    });
+    last = id;
+  }
+
+  return {
+    event: async ({ event }) => {
+      try {
+        if (!process.env.EXSECAI_TERMINAL_DIR) return;
+        const info = event.properties && event.properties.info;
+        if (!info) return;
+        if (event.type === 'session.created' || event.type === 'session.updated') {
+          if (info.parentID) return; // a subagent session
+          roots.set(info.id, info.directory);
+          await record(info.id, info.directory, event.type === 'session.created' ? 'created' : 'switch');
+        } else if (event.type === 'message.updated' && info.role === 'user') {
+          if (!roots.has(info.sessionID)) return;
+          await record(info.sessionID, roots.get(info.sessionID), 'switch');
+        }
+      } catch (err) {
+        console.error('exsecai-agent-session:', err);
+      }
+    },
+  };
+};

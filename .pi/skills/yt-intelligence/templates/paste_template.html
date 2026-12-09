@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Watch + Read Along</title>
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --panel: #14141a;
+    --panel-2: #1c1c25;
+    --panel-3: #24242f;
+    --border: #2a2a36;
+    --border-strong: #3a3a48;
+    --text: #ececf0;
+    --text-2: #b4b4c0;
+    --text-3: #7a7a8a;
+    --accent: #7aa2ff;
+    --accent-2: #a78bfa;
+    --accent-soft: rgba(122, 162, 255, 0.14);
+    --accent-glow: rgba(122, 162, 255, 0.35);
+    --good: #7eddb1;
+    --warn: #f5b95a;
+    --bad: #ff7a8a;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  body { line-height: 1.55; min-height: 100vh; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* ---------- Hero (paste form) ---------- */
+  .hero {
+    max-width: 920px; margin: 0 auto; padding: 56px 24px 24px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
+    margin: 0 0 6px; line-height: 1.2;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p { color: var(--text-2); margin: 0 0 22px; font-size: 14px; }
+  .hero form {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px; box-shadow: var(--shadow);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .hero form:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow);
+  }
+  .hero input[type="text"] {
+    flex: 1; min-width: 0;
+    background: transparent; border: 0; outline: none;
+    color: var(--text); font-size: 15px; padding: 12px 14px;
+    font-family: inherit;
+  }
+  .hero input[type="text"]::placeholder { color: var(--text-3); }
+  .hero select {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 0 12px; border-radius: 10px; font-size: 13px; outline: none;
+    height: 40px; align-self: center;
+  }
+  .hero select:focus { border-color: var(--accent); }
+  .hero button.primary {
+    background: var(--accent); color: #0a0a0c; border: 0;
+    padding: 0 20px; height: 40px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; align-self: center;
+    transition: background 0.15s;
+  }
+  .hero button.primary:hover:not(:disabled) { background: var(--accent-2); }
+  .hero button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .status-bar { margin-top: 14px; min-height: 24px; font-size: 13px; }
+  .status-bar.loading { color: var(--accent); }
+  .status-bar.error { color: var(--bad); }
+  .status-bar.success { color: var(--good); }
+  .spinner {
+    display: inline-block; width: 12px; height: 12px;
+    border: 2px solid currentColor; border-top-color: transparent;
+    border-radius: 50%; margin-right: 8px; vertical-align: -2px;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .examples { margin-top: 16px; font-size: 12px; color: var(--text-3); }
+  .examples b { color: var(--text-2); font-weight: 500; }
+  .ex-link {
+    color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    margin: 0 4px;
+  }
+  .ex-link:hover { color: var(--accent-2); }
+
+  /* ---------- Loaded video header (compact) ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    display: none;
+  }
+  .topbar.show { display: block; }
+  .topbar-inner { max-width: 1480px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .title-block { flex: 1 1 auto; min-width: 240px; }
+  .title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin: 0 0 2px 0; }
+  .subtitle { font-size: 12px; color: var(--text-3); }
+  .subtitle .dot { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--text-3); margin: 0 7px; vertical-align: middle; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ctrl-group { display: inline-flex; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 2px; }
+  .seg-btn { background: transparent; border: 0; padding: 6px 11px; border-radius: 8px; color: var(--text-2); font-size: 12px; transition: all 0.15s; }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--panel-3); color: var(--text); box-shadow: 0 0 0 1px var(--border-strong) inset; }
+  .toggle-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text-2); padding: 7px 11px; border-radius: 10px; font-size: 12px; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+  .toggle-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .toggle-btn.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .icon { width: 14px; height: 14px; flex: none; }
+  .lang-select-mini {
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 10px; border-radius: 10px; font-size: 12px; outline: none;
+  }
+  .lang-select-mini:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .new-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text-2);
+    padding: 7px 11px; border-radius: 10px; font-size: 12px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .new-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* ---------- Stage (player + transcript) ---------- */
+  .stage { max-width: 1480px; margin: 0 auto; padding: 22px; display: none; }
+  .stage.show { display: grid; }
+  .stage.layout-side { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .stage.layout-stack { display: block; }
+  .stage.layout-stack.show { display: block; }
+  .stage.layout-stack .video-wrap { margin-bottom: 22px; }
+
+  .video-wrap { position: relative; }
+  .video-frame {
+    position: relative; width: 100%; aspect-ratio: 16/9;
+    border-radius: 14px; overflow: hidden; background: #000;
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .transcript-shell {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+  }
+  .stage.layout-side .transcript-shell { max-height: calc(100vh - 140px); position: sticky; top: 90px; }
+  .stage.layout-stack .transcript-shell { max-height: 70vh; }
+
+  .transcript-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .transcript-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .transcript-meta { font-size: 11px; color: var(--text-3); }
+  .transcript-search {
+    flex: 1; min-width: 0;
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; outline: none;
+  }
+  .transcript-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .transcript-body { overflow-y: auto; padding: 6px 0; scroll-behavior: smooth; flex: 1; }
+  .transcript-body::-webkit-scrollbar { width: 10px; }
+  .transcript-body::-webkit-scrollbar-track { background: transparent; }
+  .transcript-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; border: 2px solid var(--panel); }
+  .transcript-body::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+  .line {
+    display: grid; grid-template-columns: 56px 1fr; gap: 10px;
+    padding: 8px 16px; cursor: pointer; border-left: 2px solid transparent;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    font-size: 14px; color: var(--text-2);
+  }
+  .line:hover { background: var(--panel-2); color: var(--text); }
+  .line .ts {
+    color: var(--text-3); font-variant-numeric: tabular-nums; font-size: 11px;
+    padding-top: 3px; user-select: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .line.active {
+    background: linear-gradient(90deg, var(--accent-soft), transparent 90%);
+    border-left-color: var(--accent);
+    color: var(--text);
+  }
+  .line.active .ts { color: var(--accent); font-weight: 600; }
+  .line.active .text { font-weight: 500; }
+  .line.dim { opacity: 0.35; }
+  .line .hl { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--panel-3); color: var(--text); padding: 10px 18px;
+    border: 1px solid var(--border-strong); border-radius: 10px; font-size: 13px;
+    opacity: 0; transition: opacity 0.2s, transform 0.2s; z-index: 200; box-shadow: var(--shadow);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 880px) {
+    .hero { padding: 32px 16px 16px; }
+    .hero h1 { font-size: 22px; }
+    .stage.layout-side { grid-template-columns: 1fr; }
+    .stage.layout-side .transcript-shell { position: static; max-height: 60vh; }
+    .topbar { padding: 12px 16px; }
+    .title { font-size: 14px; }
+    .stage { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="topbar" class="topbar">
+  <div class="topbar-inner">
+    <div class="title-block">
+      <h1 class="title" id="metaTitle">-</h1>
+      <div class="subtitle">
+        <span id="metaChannel">-</span>
+        <span class="dot"></span> <span id="metaDuration">-</span>
+        <span class="dot"></span> <span id="metaSegments">0</span> segments
+        <span class="dot"></span> <a id="metaYTLink" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="new-btn" id="loadAnotherBtn" title="Load another video">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        New
+      </button>
+      <div class="ctrl-group" role="tablist" aria-label="Layout">
+        <button class="seg-btn active" data-layout="side" aria-pressed="true">Side-by-side</button>
+        <button class="seg-btn" data-layout="stack" aria-pressed="false">Stacked</button>
+      </div>
+      <button id="autoscrollBtn" class="toggle-btn on" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        Auto-scroll
+      </button>
+      <select id="langMini" class="lang-select-mini" title="Reload transcript in a different language">
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="pt">Portuguese</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="it">Italian</option>
+        <option value="nl">Dutch</option>
+        <option value="pl">Polish</option>
+        <option value="ru">Russian</option>
+        <option value="tr">Turkish</option>
+        <option value="ar">Arabic</option>
+        <option value="hi">Hindi</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="zh-Hans">Chinese (Simplified)</option>
+        <option value="zh-Hant">Chinese (Traditional)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<section id="hero" class="hero">
+  <h1>YouTube <span class="accent">Watch + Read Along</span></h1>
+  <p>Paste any YouTube URL. The page will load the player and the synced transcript, with click-to-seek.</p>
+  <form id="pasteForm" autocomplete="off">
+    <input id="pasteInput" type="text" placeholder="https://www.youtube.com/watch?v=..." autofocus>
+    <select id="langInput" title="Transcript language" aria-label="Transcript language">
+      <option value="en" selected>English</option>
+      <option value="es">Spanish</option>
+      <option value="pt">Portuguese</option>
+      <option value="fr">French</option>
+      <option value="de">German</option>
+      <option value="it">Italian</option>
+      <option value="nl">Dutch</option>
+      <option value="pl">Polish</option>
+      <option value="ru">Russian</option>
+      <option value="tr">Turkish</option>
+      <option value="ar">Arabic</option>
+      <option value="hi">Hindi</option>
+      <option value="ja">Japanese</option>
+      <option value="ko">Korean</option>
+      <option value="zh-Hans">Chinese (Simplified)</option>
+      <option value="zh-Hant">Chinese (Traditional)</option>
+    </select>
+    <button type="submit" class="primary" id="loadBtn">Load video</button>
+  </form>
+  <div id="status" class="status-bar" aria-live="polite"></div>
+  <div class="examples"><b>Tip:</b> works with full URLs, <code>youtu.be/&lt;id&gt;</code>, or just the 11-character video ID. Press Enter to load.</div>
+</section>
+
+<main>
+  <div id="stage" class="stage layout-side">
+    <div class="video-wrap">
+      <div class="video-frame">
+        <div id="player"></div>
+      </div>
+    </div>
+
+    <div class="transcript-shell">
+      <div class="transcript-head">
+        <span class="transcript-title">Transcript</span>
+        <span class="transcript-meta" id="lineCountMeta"></span>
+        <input id="searchInput" class="transcript-search" type="search" placeholder="Search transcript..." aria-label="Search transcript">
+      </div>
+      <div id="transcriptBody" class="transcript-body" tabindex="0"></div>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+(function() {
+  "use strict";
+
+  // ---------- helpers ----------
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var ss = (s % 60).toString().padStart(2, "0");
+    if (h > 0) return h + ":" + m.toString().padStart(2, "0") + ":" + ss;
+    return m + ":" + ss;
+  }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function extractVideoId(input) {
+    if (!input) return null;
+    var s = input.trim();
+    // Already an 11-char id?
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:v=|\/embed\/|\/v\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  // ---------- state ----------
+  var STATE = {
+    videoId: null,
+    title: "",
+    channel: "",
+    duration: 0,
+    language: "en",
+    segments: [],
+    lines: [],
+    activeIdx: -1,
+    autoScroll: true,
+    userScrolledAt: 0,
+    pollHandle: null,
+    player: null,
+    apiReady: false,
+    pendingLoad: null,  // {videoId, lang} queued before YT API ready
+  };
+
+  // ---------- DOM ----------
+  var $ = function(id) { return document.getElementById(id); };
+  var els = {};
+  function cacheEls() {
+    els.form = $("pasteForm");
+    els.input = $("pasteInput");
+    els.langInput = $("langInput");
+    els.loadBtn = $("loadBtn");
+    els.status = $("status");
+    els.hero = $("hero");
+    els.topbar = $("topbar");
+    els.stage = $("stage");
+    els.metaTitle = $("metaTitle");
+    els.metaChannel = $("metaChannel");
+    els.metaDuration = $("metaDuration");
+    els.metaSegments = $("metaSegments");
+    els.metaYTLink = $("metaYTLink");
+    els.transcriptBody = $("transcriptBody");
+    els.lineCountMeta = $("lineCountMeta");
+    els.langMini = $("langMini");
+    els.newBtn = $("loadAnotherBtn");
+    els.searchInput = $("searchInput");
+    els.autoscrollBtn = $("autoscrollBtn");
+  }
+
+  // ---------- status ----------
+  function setStatus(msg, kind) {
+    els.status.className = "status-bar " + (kind || "");
+    if (!msg) {
+      els.status.textContent = "";
+      return;
+    }
+    if (kind === "loading") {
+      els.status.innerHTML = '<span class="spinner"></span>' + escapeHtml(msg);
+    } else {
+      els.status.textContent = msg;
+    }
+  }
+
+  // ---------- transcript fetch ----------
+  function fetchTranscript(videoId, lang) {
+    var url = "/api/transcript?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId)
+              + "&lang=" + encodeURIComponent(lang || "en");
+    return fetch(url, { cache: "no-store" }).then(function(r) {
+      return r.json().then(function(body) {
+        if (!r.ok) {
+          var err = (body && body.error) || ("HTTP " + r.status);
+          throw new Error(err);
+        }
+        return body;
+      });
+    });
+  }
+
+  // ---------- line grouping ----------
+  function groupIntoLines(segments, duration) {
+    var lines = [];
+    var buf = "";
+    var start = null;
+    var MIN = 30, MAX = 180;
+    var endRe = /[.!?][\")\]]?$/;
+    for (var i = 0; i < segments.length; i++) {
+      var seg = segments[i];
+      if (start === null) start = seg.t;
+      buf = buf ? buf + " " + seg.x : seg.x;
+      var trimmed = buf.trim();
+      var ends = endRe.test(trimmed);
+      var tooLong = buf.length > MAX;
+      var longEnough = buf.length >= MIN;
+      if ((ends && longEnough) || tooLong) {
+        lines.push({ start: start, text: trimmed });
+        buf = "";
+        start = null;
+      }
+    }
+    if (buf) lines.push({ start: start, text: buf.trim() });
+    var endTime = duration || (lines.length ? lines[lines.length - 1].start + 10 : 0);
+    for (var j = 0; j < lines.length; j++) {
+      lines[j].end = j + 1 < lines.length ? lines[j + 1].start : endTime;
+    }
+    return lines;
+  }
+
+  // ---------- transcript render ----------
+  function buildTranscript() {
+    var html = "";
+    for (var i = 0; i < STATE.lines.length; i++) {
+      html += '<div class="line" data-idx="' + i + '" data-start="' + STATE.lines[i].start + '">' +
+              '<span class="ts">' + fmt(STATE.lines[i].start) + "</span>" +
+              '<span class="text">' + escapeHtml(STATE.lines[i].text) + "</span>" +
+              "</div>";
+    }
+    els.transcriptBody.innerHTML = html;
+    els.lineCountMeta.textContent = STATE.lines.length + " lines";
+  }
+
+  function setActive(idx) {
+    if (idx === STATE.activeIdx) return;
+    var prev = STATE.activeIdx >= 0 ? els.transcriptBody.querySelector('.line[data-idx="' + STATE.activeIdx + '"]') : null;
+    if (prev) prev.classList.remove("active");
+    STATE.activeIdx = idx;
+    var next = idx >= 0 ? els.transcriptBody.querySelector('.line[data-idx="' + idx + '"]') : null;
+    if (next) {
+      next.classList.add("active");
+      if (STATE.autoScroll && Date.now() - STATE.userScrolledAt > 2500) {
+        next.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  }
+
+  function findLineForTime(t) {
+    var lo = 0, hi = STATE.lines.length - 1, lines = STATE.lines;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (t < lines[mid].start) hi = mid - 1;
+      else if (t >= lines[mid].end) lo = mid + 1;
+      else return mid;
+    }
+    return Math.max(0, Math.min(lines.length - 1, lo));
+  }
+
+  // ---------- player ----------
+  function tick() {
+    if (!STATE.player || typeof STATE.player.getCurrentTime !== "function") return;
+    var t;
+    try { t = STATE.player.getCurrentTime(); } catch (e) { return; }
+    if (typeof t !== "number" || isNaN(t)) return;
+    setActive(findLineForTime(t));
+  }
+
+  function seekTo(s) {
+    if (!STATE.player) return;
+    try { STATE.player.seekTo(s, true); STATE.player.playVideo(); }
+    catch (e) { /* ignore */ }
+  }
+
+  function destroyPlayer() {
+    if (STATE.pollHandle) { clearInterval(STATE.pollHandle); STATE.pollHandle = null; }
+    if (STATE.player && typeof STATE.player.destroy === "function") {
+      try { STATE.player.destroy(); } catch (e) { /* ignore */ }
+    }
+    STATE.player = null;
+    var slot = $("player");
+    if (slot) slot.innerHTML = "";
+  }
+
+  function createPlayer(videoId) {
+    destroyPlayer();
+    // Re-create the player div (replaceWith may have been called previously
+    // for a file:// fallback iframe).
+    var wrap = document.querySelector(".video-frame");
+    wrap.innerHTML = '<div id="player"></div>';
+    STATE.player = new YT.Player("player", {
+      videoId: videoId,
+      playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: function() {
+          if (STATE.pollHandle) clearInterval(STATE.pollHandle);
+          STATE.pollHandle = setInterval(tick, 250);
+        },
+        onStateChange: function(e) {
+          if (e.data === YT.PlayerState.PLAYING) {
+            if (!STATE.pollHandle) STATE.pollHandle = setInterval(tick, 250);
+          }
+        }
+      }
+    });
+  }
+
+  // ---------- main load flow ----------
+  function loadVideo(rawInput, lang) {
+    var videoId = extractVideoId(rawInput);
+    if (!videoId) {
+      setStatus("That doesn't look like a YouTube URL. Paste a full URL or an 11-character video ID.", "error");
+      return;
+    }
+
+    if (!STATE.apiReady) {
+      STATE.pendingLoad = { videoId: videoId, lang: lang };
+      setStatus("Waiting for YouTube player to initialize...", "loading");
+      return;
+    }
+
+    els.loadBtn.disabled = true;
+    setStatus("Fetching transcript and metadata...", "loading");
+
+    fetchTranscript(videoId, lang).then(function(data) {
+      STATE.videoId = data.video_id;
+      STATE.title = data.title || "Untitled";
+      STATE.channel = data.channel || "";
+      STATE.duration = data.duration_seconds || 0;
+      STATE.language = data.language || lang || "en";
+      STATE.segments = data.segments || [];
+      STATE.lines = groupIntoLines(STATE.segments, STATE.duration);
+      STATE.activeIdx = -1;
+
+      // Update meta
+      els.metaTitle.textContent = STATE.title;
+      els.metaChannel.textContent = STATE.channel || "(unknown channel)";
+      els.metaDuration.textContent = STATE.duration ? fmt(STATE.duration) : "?";
+      els.metaSegments.textContent = STATE.lines.length;
+      els.metaYTLink.href = "https://www.youtube.com/watch?v=" + STATE.videoId;
+      document.title = STATE.title + " - Watch + Read Along";
+
+      // Sync the sticky language dropdown
+      els.langMini.value = STATE.language;
+
+      // Render
+      buildTranscript();
+      createPlayer(STATE.videoId);
+
+      // Show stage, hide hero
+      els.hero.style.display = "none";
+      els.topbar.classList.add("show");
+      els.stage.classList.add("show");
+
+      // Update URL hash so refresh / share works
+      try {
+        window.location.hash = "v=" + STATE.videoId + (STATE.language && STATE.language !== "en" ? "&lang=" + STATE.language : "");
+      } catch (e) { /* ignore */ }
+
+      setStatus("", "");
+      els.loadBtn.disabled = false;
+    }).catch(function(err) {
+      els.loadBtn.disabled = false;
+      setStatus("Failed: " + err.message, "error");
+    });
+  }
+
+  function reset() {
+    destroyPlayer();
+    STATE.videoId = null;
+    STATE.segments = [];
+    STATE.lines = [];
+    STATE.activeIdx = -1;
+    els.transcriptBody.innerHTML = "";
+    els.searchInput.value = "";
+    els.topbar.classList.remove("show");
+    els.stage.classList.remove("show");
+    els.hero.style.display = "";
+    els.input.value = "";
+    els.input.focus();
+    setStatus("", "");
+    document.title = "YouTube Watch + Read Along";
+    try { window.location.hash = ""; } catch (e) { /* ignore */ }
+  }
+
+  // ---------- search ----------
+  function applySearch(q) {
+    q = (q || "").trim().toLowerCase();
+    var any = q.length > 0;
+    var nodes = els.transcriptBody.querySelectorAll(".line");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var textEl = el.querySelector(".text");
+      var raw = STATE.lines[i].text;
+      if (!any) {
+        textEl.textContent = raw;
+        el.classList.remove("dim");
+        continue;
+      }
+      var lower = raw.toLowerCase();
+      var pos = lower.indexOf(q);
+      if (pos >= 0) {
+        el.classList.remove("dim");
+        var before = escapeHtml(raw.slice(0, pos));
+        var match = escapeHtml(raw.slice(pos, pos + q.length));
+        var after = escapeHtml(raw.slice(pos + q.length));
+        textEl.innerHTML = before + '<span class="hl">' + match + "</span>" + after;
+      } else {
+        el.classList.add("dim");
+        textEl.textContent = raw;
+      }
+    }
+  }
+
+  // ---------- toast ----------
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.classList.remove("show"); }, 1800);
+  }
+
+  // ---------- bindings ----------
+  function bindEvents() {
+    els.form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      loadVideo(els.input.value, els.langInput.value || "en");
+    });
+
+    els.transcriptBody.addEventListener("click", function(e) {
+      var item = e.target.closest(".line");
+      if (!item) return;
+      var s = parseFloat(item.dataset.start);
+      seekTo(s);
+    });
+    var markScroll = function() { STATE.userScrolledAt = Date.now(); };
+    els.transcriptBody.addEventListener("wheel", markScroll, { passive: true });
+    els.transcriptBody.addEventListener("touchmove", markScroll, { passive: true });
+    els.transcriptBody.addEventListener("keydown", function(e) {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp"].indexOf(e.key) !== -1) markScroll();
+    });
+
+    document.querySelectorAll("[data-layout]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("[data-layout]").forEach(function(b) {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        els.stage.classList.toggle("layout-side", btn.dataset.layout === "side");
+        els.stage.classList.toggle("layout-stack", btn.dataset.layout === "stack");
+      });
+    });
+
+    els.autoscrollBtn.addEventListener("click", function() {
+      STATE.autoScroll = !STATE.autoScroll;
+      els.autoscrollBtn.classList.toggle("on", STATE.autoScroll);
+      els.autoscrollBtn.setAttribute("aria-pressed", STATE.autoScroll ? "true" : "false");
+      showToast(STATE.autoScroll ? "Auto-scroll on" : "Auto-scroll off");
+      if (STATE.autoScroll && STATE.activeIdx >= 0) {
+        STATE.userScrolledAt = 0;
+        var el = els.transcriptBody.querySelector('.line[data-idx="' + STATE.activeIdx + '"]');
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    var searchTimer = null;
+    els.searchInput.addEventListener("input", function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function() { applySearch(els.searchInput.value); }, 80);
+    });
+
+    els.langMini.addEventListener("change", function() {
+      if (!STATE.videoId) return;
+      var newLang = els.langMini.value;
+      if (newLang === STATE.language) return;
+      // Re-fetch in new language; keep same video.
+      els.langInput.value = newLang;
+      loadVideo(STATE.videoId, newLang);
+    });
+
+    els.newBtn.addEventListener("click", reset);
+
+    // Keyboard: space toggle play, arrows step lines (skip when typing)
+    document.addEventListener("keydown", function(e) {
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      if (!STATE.player) return;
+      if (e.key === " ") {
+        e.preventDefault();
+        try {
+          var st = STATE.player.getPlayerState();
+          if (st === YT.PlayerState.PLAYING) STATE.player.pauseVideo();
+          else STATE.player.playVideo();
+        } catch (err) { /* ignore */ }
+      } else if (e.key === "ArrowRight" && !e.shiftKey && STATE.activeIdx < STATE.lines.length - 1) {
+        seekTo(STATE.lines[STATE.activeIdx + 1].start);
+      } else if (e.key === "ArrowLeft" && !e.shiftKey && STATE.activeIdx > 0) {
+        seekTo(STATE.lines[STATE.activeIdx - 1].start);
+      }
+    });
+
+    // Hash auto-load: #v=ID&lang=es
+    window.addEventListener("hashchange", maybeAutoLoadFromHash);
+  }
+
+  function maybeAutoLoadFromHash() {
+    var h = (window.location.hash || "").replace(/^#/, "");
+    if (!h) return;
+    var parts = h.split("&");
+    var v = null, lang = "en";
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split("=");
+      if (kv[0] === "v") v = decodeURIComponent(kv[1] || "");
+      else if (kv[0] === "lang") lang = decodeURIComponent(kv[1] || "en");
+      else if (kv[0] === "url") v = extractVideoId(decodeURIComponent(kv[1] || ""));
+    }
+    if (v && (!STATE.videoId || v !== STATE.videoId || lang !== STATE.language)) {
+      els.input.value = v;
+      els.langInput.value = lang;
+      loadVideo(v, lang);
+    }
+  }
+
+  // ---------- YT API ready ----------
+  window.onYouTubeIframeAPIReady = function() {
+    STATE.apiReady = true;
+    if (STATE.pendingLoad) {
+      var p = STATE.pendingLoad;
+      STATE.pendingLoad = null;
+      loadVideo(p.videoId, p.lang);
+    }
+  };
+
+  // ---------- init ----------
+  document.addEventListener("DOMContentLoaded", function() {
+    cacheEls();
+    bindEvents();
+    maybeAutoLoadFromHash();
+  });
+})();
+</script>
+
+</body>
+</html>

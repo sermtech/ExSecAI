@@ -1,0 +1,224 @@
+{
+  "id": "wf_mm2lydiyw11vp1",
+  "name": "Lumen Scented Candle Business Plan",
+  "version": 3,
+  "createdAt": "2026-02-25T22:30:29.626Z",
+  "briefPath": "project-brief.md",
+  "context": {
+    "sharedDir": "context/",
+    "skills": [
+      "research-master",
+      "pdf-master",
+      "excel-master",
+      "presentation-designer",
+      "data-visualizer",
+      "financial-analyst"
+    ]
+  },
+  "budget": null,
+  "budgetAction": "halt",
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Research & Foundations",
+      "dependsOn": [],
+      "branches": [
+        {
+          "id": "branch-1a",
+          "name": "Competitor Analysis",
+          "agent": "pi",
+          "agentPersona": "agents/market-researcher.md",
+          "prdFile": "branches/branch-1a/prd.md",
+          "contextDir": "branches/branch-1a/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1b",
+          "name": "Customer & Market Trends",
+          "agent": "pi",
+          "agentPersona": "agents/market-researcher.md",
+          "prdFile": "branches/branch-1b/prd.md",
+          "contextDir": "branches/branch-1b/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-1c",
+          "name": "Regulatory & Location Research",
+          "agent": "pi",
+          "agentPersona": "agents/regulatory-researcher.md",
+          "prdFile": "branches/branch-1c/prd.md",
+          "contextDir": "branches/branch-1c/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-1",
+        "evaluator": "agents/gate-evaluator-phase1.md",
+        "criteria": [
+          "All competitors within 50-mile radius of Springfield identified with pricing and positioning",
+          "Customer segments defined with specific demographics and purchasing behaviors",
+          "Federal and MA state candle regulations fully documented with compliance checklist",
+          "Springfield home business zoning and permit requirements confirmed"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "Strategy & Financials",
+      "dependsOn": [
+        "phase-1"
+      ],
+      "branches": [
+        {
+          "id": "branch-2a",
+          "name": "Product & Operations Strategy",
+          "agent": "pi",
+          "agentPersona": "agents/product-operations-strategist.md",
+          "prdFile": "branches/branch-2a/prd.md",
+          "contextDir": "branches/branch-2a/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2b",
+          "name": "Brand & Marketing Strategy",
+          "agent": "pi",
+          "agentPersona": "agents/brand-marketing-strategist.md",
+          "prdFile": "branches/branch-2b/prd.md",
+          "contextDir": "branches/branch-2b/context/",
+          "maxIterations": 8,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-2c",
+          "name": "Financial Planning",
+          "agent": "pi",
+          "agentPersona": "agents/financial-analyst.md",
+          "prdFile": "branches/branch-2c/prd.md",
+          "contextDir": "branches/branch-2c/context/",
+          "maxIterations": 10,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-2",
+        "evaluator": "agents/gate-evaluator-phase2.md",
+        "criteria": [
+          "Product strategy includes specific suppliers or sourcing methods",
+          "Operations plan addresses home production scaling to at least 100 candles/month",
+          "Brand positioning differentiates from identified competitors",
+          "Marketing strategy includes specific channels with actionable tactics",
+          "Financial projections include realistic assumptions with supporting data",
+          "Break-even analysis shows clear path to profitability within 12 months"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 2,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    },
+    {
+      "id": "phase-3",
+      "name": "Deliverables Compilation",
+      "dependsOn": [
+        "phase-2"
+      ],
+      "branches": [
+        {
+          "id": "branch-3a",
+          "name": "Written Business Plan",
+          "agent": "pi",
+          "agentPersona": "agents/content-compiler.md",
+          "prdFile": "branches/branch-3a/prd.md",
+          "contextDir": "branches/branch-3a/context/",
+          "maxIterations": 6,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3b",
+          "name": "PDF Generation",
+          "agent": "pi",
+          "agentPersona": "agents/content-compiler.md",
+          "prdFile": "branches/branch-3b/prd.md",
+          "contextDir": "branches/branch-3b/context/",
+          "maxIterations": 5,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3c",
+          "name": "Visual Graphs & Charts",
+          "agent": "pi",
+          "agentPersona": "agents/data-visualizer.md",
+          "prdFile": "branches/branch-3c/prd.md",
+          "contextDir": "branches/branch-3c/context/",
+          "maxIterations": 5,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3d",
+          "name": "HTML Presentation",
+          "agent": "pi",
+          "agentPersona": "agents/presentation-designer.md",
+          "prdFile": "branches/branch-3d/prd.md",
+          "contextDir": "branches/branch-3d/context/",
+          "maxIterations": 5,
+          "timeout": 1800000,
+          "delay": 2000
+        },
+        {
+          "id": "branch-3e",
+          "name": "Action Roadmap",
+          "agent": "pi",
+          "agentPersona": "agents/content-compiler.md",
+          "prdFile": "branches/branch-3e/prd.md",
+          "contextDir": "branches/branch-3e/context/",
+          "maxIterations": 4,
+          "timeout": 1800000,
+          "delay": 2000
+        }
+      ],
+      "gate": {
+        "id": "gate-3",
+        "evaluator": "agents/gate-evaluator-phase3.md",
+        "criteria": [
+          "Business plan document is comprehensive (15+ pages) and professionally written",
+          "PDF is formatted and ready for sharing with potential investors/lenders",
+          "Visuals clearly communicate key data points and market insights",
+          "Presentation effectively summarizes the business for stakeholder review",
+          "Action roadmap provides clear, achievable tasks for immediate execution"
+        ],
+        "actionOnFail": "retry_branch",
+        "maxRetries": 1,
+        "synthesis": {
+          "enabled": false,
+          "agent": null,
+          "outputFile": null
+        }
+      }
+    }
+  ],
+  "maxParallelBranches": 1,
+  "parallelPhases": false
+}

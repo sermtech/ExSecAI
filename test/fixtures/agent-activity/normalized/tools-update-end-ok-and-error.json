@@ -1,0 +1,31 @@
+{
+  "name": "two tools: one updates then ends ok, the other ends in error with no update",
+  "ctx": {
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "now": 3000
+  },
+  "events": [
+    { "type": "tool_start", "stepId": "t1", "tool": "bash", "input": { "command": "ls" } },
+    { "type": "tool_update", "stepId": "t1", "output": "file1\n" },
+    { "type": "tool_update", "stepId": "t1", "output": "totally different snapshot\n" },
+    { "type": "tool_end", "stepId": "t1", "outcome": "ok" },
+    { "type": "tool_start", "stepId": "t2", "tool": "read", "input": { "path": "missing.txt" } },
+    { "type": "tool_end", "stepId": "t2", "outcome": "error", "output": "ENOENT: no such file" }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "pi",
+    "reported": { "thinking": "text", "toolInput": true, "toolOutput": true, "toolProgress": true },
+    "items": [
+      {
+        "kind": "tool", "stepId": "t1", "tool": "bash", "input": { "command": "ls" },
+        "status": "done", "startedAt": 3000, "endedAt": 3000, "output": "totally different snapshot\n"
+      },
+      {
+        "kind": "tool", "stepId": "t2", "tool": "read", "input": { "path": "missing.txt" },
+        "status": "error", "startedAt": 3000, "endedAt": 3000, "output": "ENOENT: no such file"
+      }
+    ]
+  }
+}

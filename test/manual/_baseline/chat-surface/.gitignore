@@ -1,0 +1,4 @@
+# The .json manifests ARE the gate and are tracked. The .png screenshots are
+# for human eyes only, rewrite on every capture run, and are ~100KB each --
+# tracking them would churn the repo without making any check stronger.
+*.png

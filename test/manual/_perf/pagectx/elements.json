@@ -1,0 +1,2330 @@
+[
+  {
+    "index": 0,
+    "tag": "div",
+    "id": "root",
+    "text": "ExSecAIDashboardProjectsTasksRalph Loops",
+    "selector": "#root",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 1,
+    "tag": "a",
+    "text": "ExSecAI",
+    "selector": "#root > div > aside > div:nth-of-type(1) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 2,
+    "tag": "span",
+    "text": "ExSecAI",
+    "selector": "#root > div > aside > div:nth-of-type(1) > a > span",
+    "state": {
+      "resolved": true,
+      "tag": "span"
+    }
+  },
+  {
+    "index": 3,
+    "tag": "a",
+    "text": "Dashboard",
+    "selector": "aside > nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 4,
+    "tag": "div",
+    "text": "Dashboard",
+    "selector": "nav > div:nth-of-type(1) > div > div:nth-of-type(1) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 5,
+    "tag": "a",
+    "text": "Projects",
+    "selector": "aside > nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 6,
+    "tag": "div",
+    "text": "Projects",
+    "selector": "nav > div:nth-of-type(1) > div > div:nth-of-type(2) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 7,
+    "tag": "a",
+    "text": "Tasks",
+    "selector": "aside > nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 8,
+    "tag": "div",
+    "text": "Tasks",
+    "selector": "nav > div:nth-of-type(1) > div > div:nth-of-type(3) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 9,
+    "tag": "a",
+    "text": "Ralph Loops",
+    "selector": "aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 10,
+    "tag": "div",
+    "text": "Ralph Loops",
+    "selector": "nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 11,
+    "tag": "a",
+    "text": "Workflows",
+    "selector": "aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 12,
+    "tag": "div",
+    "text": "Workflows",
+    "selector": "nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 13,
+    "tag": "a",
+    "text": "Councils",
+    "selector": "aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 14,
+    "tag": "div",
+    "text": "Councils",
+    "selector": "nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 15,
+    "tag": "a",
+    "text": "Long-Running",
+    "selector": "aside > nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 16,
+    "tag": "div",
+    "text": "Long-Running",
+    "selector": "nav > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 17,
+    "tag": "a",
+    "text": "Memory",
+    "selector": "aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 18,
+    "tag": "div",
+    "text": "Memory",
+    "selector": "nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 19,
+    "tag": "a",
+    "text": "Schedule",
+    "selector": "aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 20,
+    "tag": "div",
+    "text": "Schedule",
+    "selector": "nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 21,
+    "tag": "a",
+    "text": "Prompts",
+    "selector": "aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 22,
+    "tag": "div",
+    "text": "Prompts",
+    "selector": "nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 23,
+    "tag": "a",
+    "text": "Captures",
+    "selector": "aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 24,
+    "tag": "div",
+    "text": "Captures",
+    "selector": "nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 25,
+    "tag": "a",
+    "text": "YouTube",
+    "selector": "aside > nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 26,
+    "tag": "div",
+    "text": "YouTube",
+    "selector": "nav > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(5) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 27,
+    "tag": "a",
+    "text": "Workspaces",
+    "selector": "aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 28,
+    "tag": "div",
+    "text": "Workspaces",
+    "selector": "nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 29,
+    "tag": "a",
+    "text": "Files",
+    "selector": "aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 30,
+    "tag": "div",
+    "text": "Files",
+    "selector": "nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 31,
+    "tag": "a",
+    "text": "Live Assist",
+    "selector": "aside > nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 32,
+    "tag": "div",
+    "text": "Live Assist",
+    "selector": "nav > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 33,
+    "tag": "a",
+    "text": "Settings",
+    "selector": "aside > nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 34,
+    "tag": "div",
+    "text": "Settings",
+    "selector": "nav > div:nth-of-type(5) > div:nth-of-type(2) > div > a > div",
+    "state": {
+      "resolved": true,
+      "tag": "div"
+    }
+  },
+  {
+    "index": 35,
+    "tag": "button",
+    "label": "Collapse sidebar",
+    "text": "Collapse",
+    "selector": "#root > div > aside > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 36,
+    "tag": "button",
+    "label": "Quick favorites",
+    "text": "Quick",
+    "selector": "#root > div > main > header > div:nth-of-type(1) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "expanded": "false"
+    }
+  },
+  {
+    "index": 37,
+    "tag": "button",
+    "label": "Fast mode OFF - click to enable app-wide brief, focused answers",
+    "text": "Fast OFF",
+    "selector": "#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 38,
+    "tag": "button",
+    "label": "Hey Phoenix is OFF - click to enable the hands-free voice agent",
+    "text": "Phoenix OFF",
+    "selector": "#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 39,
+    "tag": "button",
+    "label": "Scheduler active - click to pause",
+    "text": "Auto ON",
+    "selector": "#root > div > main > header > div:nth-of-type(2) > button:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 40,
+    "tag": "button",
+    "label": "Switch to dark mode",
+    "selector": "div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 41,
+    "tag": "button",
+    "label": "Run Now - trigger a supervisor run",
+    "text": "Run Now",
+    "selector": "div > main > header > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 42,
+    "tag": "button",
+    "text": "General",
+    "selector": "div > main > div > div > div:nth-of-type(2) > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 43,
+    "tag": "button",
+    "text": "Factory",
+    "selector": "div > main > div > div > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 44,
+    "tag": "button",
+    "text": "Channels",
+    "selector": "div > main > div > div > div:nth-of-type(2) > button:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 45,
+    "tag": "a",
+    "text": "Appearance",
+    "selector": "main > div > div > nav > div > a:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 46,
+    "tag": "a",
+    "text": "Navigation",
+    "selector": "main > div > div > nav > div > a:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 47,
+    "tag": "a",
+    "text": "Models and Reasoning",
+    "selector": "main > div > div > nav > div > a:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 48,
+    "tag": "a",
+    "text": "Context and Memory",
+    "selector": "main > div > div > nav > div > a:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 49,
+    "tag": "a",
+    "text": "Budget and Operations",
+    "selector": "main > div > div > nav > div > a:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 50,
+    "tag": "a",
+    "text": "Evaluation",
+    "selector": "main > div > div > nav > div > a:nth-of-type(6)",
+    "state": {
+      "resolved": true,
+      "tag": "a"
+    }
+  },
+  {
+    "index": 51,
+    "tag": "button",
+    "text": "MidnightClassic dark, green accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 52,
+    "tag": "button",
+    "text": "OceanSlate-blue, cyan accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 53,
+    "tag": "button",
+    "text": "EmberWarm charcoal, amber accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 54,
+    "tag": "button",
+    "text": "RoyalDeep indigo, violet accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 55,
+    "tag": "button",
+    "text": "PaperClassic light, green accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "true"
+    }
+  },
+  {
+    "index": 56,
+    "tag": "button",
+    "text": "Nord FrostMuted Nordic blue",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 57,
+    "tag": "button",
+    "text": "DawnWarm cream, coral accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 58,
+    "tag": "button",
+    "text": "SkyCrisp white, azure accent",
+    "selector": "section:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "button",
+      "pressed": "false"
+    }
+  },
+  {
+    "index": 59,
+    "tag": "button",
+    "text": "Voice settings",
+    "selector": "main > div > div > section:nth-of-type(2) > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 60,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 61,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 62,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(3) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 63,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(4) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 64,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(5) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 65,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(6) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 66,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(7) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 67,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(8) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 68,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(9) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 69,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(10) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 70,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(11) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 71,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(12) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 72,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(13) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 73,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(14) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 74,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(15) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 75,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(16) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 76,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(17) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 77,
+    "tag": "button",
+    "text": "Pi SDK default",
+    "selector": "div > div > section:nth-of-type(4) > div:nth-of-type(2) > div > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 78,
+    "tag": "button",
+    "text": "Claude Code default",
+    "selector": "div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 79,
+    "tag": "button",
+    "text": "sonnet",
+    "selector": "div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 80,
+    "tag": "button",
+    "text": "opus",
+    "selector": "div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 81,
+    "tag": "button",
+    "text": "haiku",
+    "selector": "div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 82,
+    "tag": "button",
+    "text": "Custom...",
+    "selector": "div > section:nth-of-type(5) > div:nth-of-type(2) > div > div > button:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 83,
+    "tag": "select",
+    "text": "OffMinimalLowMediumHighUnlimited (Model ",
+    "selector": "main > div > div > section:nth-of-type(6) > div:nth-of-type(2) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "High"
+    }
+  },
+  {
+    "index": 84,
+    "tag": "button",
+    "text": "Off",
+    "selector": "main > div > div > section:nth-of-type(7) > div:nth-of-type(1) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 85,
+    "tag": "button",
+    "text": "Enabled",
+    "selector": "div > div > section:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 86,
+    "tag": "label",
+    "text": "Compact at % of context window",
+    "selector": "div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 87,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div > input:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "range",
+      "value": "85"
+    }
+  },
+  {
+    "index": 88,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div > input:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "85"
+    }
+  },
+  {
+    "index": 89,
+    "tag": "label",
+    "text": "Keep recent tokens after compaction",
+    "selector": "div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 90,
+    "tag": "input",
+    "selector": "div > div > section:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "20000"
+    }
+  },
+  {
+    "index": 91,
+    "tag": "label",
+    "text": "full Profile",
+    "selector": "div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 92,
+    "tag": "button",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(1) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 93,
+    "tag": "button",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 94,
+    "tag": "button",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(3) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 95,
+    "tag": "button",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > span:nth-of-type(4) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 96,
+    "tag": "input",
+    "label": "Add file path...",
+    "selector": "div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(1) > div > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "text",
+      "value": ""
+    }
+  },
+  {
+    "index": 97,
+    "tag": "label",
+    "text": "light Profile",
+    "selector": "div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 98,
+    "tag": "button",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div > span > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 99,
+    "tag": "input",
+    "label": "Add file path...",
+    "selector": "div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(2) > div > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "text",
+      "value": ""
+    }
+  },
+  {
+    "index": 100,
+    "tag": "label",
+    "text": "none Profile",
+    "selector": "div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 101,
+    "tag": "label",
+    "text": "Default Profile per Session Type",
+    "selector": "div > div > section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 102,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(1) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Full"
+    }
+  },
+  {
+    "index": 103,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(2) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Light"
+    }
+  },
+  {
+    "index": 104,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(3) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Full"
+    }
+  },
+  {
+    "index": 105,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(4) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Light"
+    }
+  },
+  {
+    "index": 106,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(5) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "None"
+    }
+  },
+  {
+    "index": 107,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(6) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "None"
+    }
+  },
+  {
+    "index": 108,
+    "tag": "select",
+    "text": "FullLightNone",
+    "selector": "section:nth-of-type(9) > div:nth-of-type(2) > div:nth-of-type(4) > div > div:nth-of-type(7) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Light"
+    }
+  },
+  {
+    "index": 109,
+    "tag": "button",
+    "label": "Disable auto-sync",
+    "selector": "div > div > section:nth-of-type(10) > div:nth-of-type(2) > div:nth-of-type(1) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 110,
+    "tag": "button",
+    "text": "Sync now",
+    "selector": "main > div > div > section:nth-of-type(10) > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 111,
+    "tag": "button",
+    "text": "Enabled",
+    "selector": "div > div > section:nth-of-type(11) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 112,
+    "tag": "label",
+    "text": "Budget Amount (USD)",
+    "selector": "div > div > section:nth-of-type(11) > div:nth-of-type(2) > div > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 113,
+    "tag": "input",
+    "label": "5.00",
+    "selector": "div > section:nth-of-type(11) > div:nth-of-type(2) > div > div > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "10"
+    }
+  },
+  {
+    "index": 114,
+    "tag": "button",
+    "text": "Disabled",
+    "selector": "div > div > section:nth-of-type(12) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 115,
+    "tag": "label",
+    "text": "Check Every (minutes)",
+    "selector": "div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 116,
+    "tag": "label",
+    "text": "Active Hours",
+    "selector": "div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 117,
+    "tag": "label",
+    "text": "Active Days",
+    "selector": "div > div > section:nth-of-type(12) > div:nth-of-type(2) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 118,
+    "tag": "label",
+    "text": "Limit Parallel Tasks",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > div > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 119,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > div > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 120,
+    "tag": "input",
+    "selector": "div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "1"
+    }
+  },
+  {
+    "index": 121,
+    "tag": "label",
+    "text": "Per-Task Lock TTL (seconds)",
+    "selector": "div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 122,
+    "tag": "input",
+    "selector": "div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "300"
+    }
+  },
+  {
+    "index": 123,
+    "tag": "label",
+    "text": "Announcement Queue Retention (hours)",
+    "selector": "div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 124,
+    "tag": "input",
+    "selector": "div > div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "24"
+    }
+  },
+  {
+    "index": 125,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 126,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 127,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(3) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 128,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 129,
+    "tag": "button",
+    "selector": "div > section:nth-of-type(13) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(5) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 130,
+    "tag": "button",
+    "selector": "section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 131,
+    "tag": "label",
+    "text": "Skip Evaluation Keywords",
+    "selector": "div > div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 132,
+    "tag": "input",
+    "label": "e.g., draft, test, demo",
+    "selector": "div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > div > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "text",
+      "value": ""
+    }
+  },
+  {
+    "index": 133,
+    "tag": "button",
+    "text": "Add",
+    "selector": "div > section:nth-of-type(14) > div:nth-of-type(2) > div:nth-of-type(2) > div > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 134,
+    "tag": "button",
+    "text": "Disabled",
+    "selector": "div > div > section:nth-of-type(15) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 135,
+    "tag": "label",
+    "text": "Environments",
+    "selector": "div > div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 136,
+    "tag": "label",
+    "text": "tasks",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 137,
+    "tag": "input",
+    "selector": "section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 138,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 139,
+    "tag": "input",
+    "selector": "section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 140,
+    "tag": "label",
+    "text": "ralph",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 141,
+    "tag": "input",
+    "selector": "section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 142,
+    "tag": "label",
+    "text": "council",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 143,
+    "tag": "input",
+    "selector": "section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 144,
+    "tag": "label",
+    "text": "Max Subagents",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 145,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "3"
+    }
+  },
+  {
+    "index": 146,
+    "tag": "label",
+    "text": "Max Steps/Subagent",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 147,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "15"
+    }
+  },
+  {
+    "index": 148,
+    "tag": "label",
+    "text": "Timeout (min)",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 149,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "15"
+    }
+  },
+  {
+    "index": 150,
+    "tag": "label",
+    "text": "Max Depth",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 151,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "2"
+    }
+  },
+  {
+    "index": 152,
+    "tag": "button",
+    "selector": "div > div > section:nth-of-type(15) > div:nth-of-type(2) > div:nth-of-type(3) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 153,
+    "tag": "button",
+    "text": "Enabled",
+    "selector": "div > div > section:nth-of-type(16) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 154,
+    "tag": "label",
+    "text": "Auto-Inject Graph Context",
+    "selector": "div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 155,
+    "tag": "label",
+    "text": "task",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 156,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 157,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 158,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 159,
+    "tag": "label",
+    "text": "live assist",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 160,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 161,
+    "tag": "label",
+    "text": "council",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 162,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 163,
+    "tag": "label",
+    "text": "subagent",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 164,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 165,
+    "tag": "label",
+    "text": "Graph Tools Available",
+    "selector": "div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 166,
+    "tag": "label",
+    "text": "task",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 167,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 168,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 169,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 170,
+    "tag": "label",
+    "text": "live assist",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 171,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 172,
+    "tag": "label",
+    "text": "council",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 173,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 174,
+    "tag": "label",
+    "text": "subagent",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 175,
+    "tag": "input",
+    "selector": "section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 176,
+    "tag": "label",
+    "text": "LLM Enrichment (costs money)",
+    "selector": "div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 177,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 178,
+    "tag": "label",
+    "text": "Extraction on sync:Rule-based (free)LLM ",
+    "selector": "div > div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 179,
+    "tag": "select",
+    "text": "Rule-based (free)LLM (costs money)Both",
+    "selector": "div > section:nth-of-type(16) > div:nth-of-type(2) > div:nth-of-type(3) > label:nth-of-type(2) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Rule-based (free)"
+    }
+  },
+  {
+    "index": 180,
+    "tag": "button",
+    "text": "Enabled",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 181,
+    "tag": "label",
+    "text": "Auto-Inject Insights",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 182,
+    "tag": "label",
+    "text": "task",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 183,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 184,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 185,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 186,
+    "tag": "label",
+    "text": "live assist",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 187,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 188,
+    "tag": "label",
+    "text": "council",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 189,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 190,
+    "tag": "label",
+    "text": "subagent",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 191,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(5) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 192,
+    "tag": "label",
+    "text": "Insight Tools Available",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 193,
+    "tag": "label",
+    "text": "task",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 194,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 195,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 196,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 197,
+    "tag": "label",
+    "text": "live assist",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 198,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 199,
+    "tag": "label",
+    "text": "council",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 200,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 201,
+    "tag": "label",
+    "text": "subagent",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 202,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(2) > div > label:nth-of-type(5) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 203,
+    "tag": "label",
+    "text": "Reflection Contexts",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 204,
+    "tag": "label",
+    "text": "task",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(1)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 205,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": true
+    }
+  },
+  {
+    "index": 206,
+    "tag": "label",
+    "text": "chat",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(2)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 207,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 208,
+    "tag": "label",
+    "text": "live assist",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(3)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 209,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 210,
+    "tag": "label",
+    "text": "ralph",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(4)",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 211,
+    "tag": "input",
+    "selector": "section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(3) > div > label:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "checkbox",
+      "checked": false
+    }
+  },
+  {
+    "index": 212,
+    "tag": "button",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(4) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 213,
+    "tag": "label",
+    "text": "Max Insights",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 214,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(1) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "50"
+    }
+  },
+  {
+    "index": 215,
+    "tag": "label",
+    "text": "Max Insight Age (days)",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 216,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(2) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "90"
+    }
+  },
+  {
+    "index": 217,
+    "tag": "label",
+    "text": "Injection Max Chars",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(3) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 218,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(3) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "1500"
+    }
+  },
+  {
+    "index": 219,
+    "tag": "label",
+    "text": "Reflection Timeout (ms)",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(4) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 220,
+    "tag": "input",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(5) > div:nth-of-type(4) > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "number",
+      "value": "180000"
+    }
+  },
+  {
+    "index": 221,
+    "tag": "label",
+    "text": "Reflect Min Priority:LowMediumHigh",
+    "selector": "div > div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(6) > label",
+    "state": {
+      "resolved": true,
+      "tag": "label"
+    }
+  },
+  {
+    "index": 222,
+    "tag": "select",
+    "text": "LowMediumHigh",
+    "selector": "div > section:nth-of-type(17) > div:nth-of-type(2) > div:nth-of-type(6) > label > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Medium"
+    }
+  },
+  {
+    "index": 223,
+    "tag": "input",
+    "label": "Search logs...",
+    "selector": "div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > div > input",
+    "state": {
+      "resolved": true,
+      "tag": "input",
+      "inputType": "text",
+      "value": ""
+    }
+  },
+  {
+    "index": 224,
+    "tag": "select",
+    "text": "Select task log...",
+    "selector": "section:nth-of-type(18) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > select",
+    "state": {
+      "resolved": true,
+      "tag": "select",
+      "selected": "Select task log..."
+    }
+  },
+  {
+    "index": 225,
+    "tag": "button",
+    "text": "Auto-scroll",
+    "selector": "section:nth-of-type(18) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2) > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 226,
+    "tag": "button",
+    "selector": "div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  },
+  {
+    "index": 227,
+    "tag": "button",
+    "selector": "div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div > button",
+    "state": {
+      "resolved": true,
+      "tag": "button"
+    }
+  }
+]

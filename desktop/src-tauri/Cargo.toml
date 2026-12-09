@@ -1,0 +1,27 @@
+# ExSecAI's desktop shell (docs/plans/2026-10-11-desktop-shell.md, option B).
+# desktop/AGENTS.md is the local contract. Decisions live in src/logic.rs and
+# are what `cargo test` covers. Tauri 2.12.
+[package]
+name = "exsecai-desktop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "exsecai"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.6", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon"] }
+tauri-plugin-single-instance = "~2.4"
+tauri-plugin-autostart = "~2.5"
+tauri-plugin-opener = "2.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The SAME versions wry 0.57 uses, so the controller Tauri hands over is the
+# type these bindings call (the permission gate, src/guard.rs).
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation"] }

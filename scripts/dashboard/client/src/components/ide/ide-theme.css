@@ -1,0 +1,66 @@
+/*
+ * Scoped VSCode Dark+ variable set for the /ide page.
+ *
+ * DOCUMENTED EXCEPTION to the app's no-raw-hex rule: the IDE page reproduces
+ * the VSCode Dark+ look (docs/mockups/terminal-ide-2026-08-04/mock-a-classic.html)
+ * and its palette is fixed, independent of the app theme. All IDE components
+ * use ONLY var(--ide-*) tokens; embedded app components (FileTreePanel,
+ * FileViewerPanel) keep their app-token styling for phase 1.
+ */
+.ide-root {
+  --ide-titlebar-bg: #323233;
+  --ide-titlebar-tab-bg: #2a2a2b;
+  --ide-titlebar-tab-hover: #303031;
+  --ide-sidebar-bg: #252526;
+  --ide-editor-bg: #1e1e1e;
+  --ide-statusbar-bg: #007acc;
+  --ide-statusbar-fg: #ffffff;
+  --ide-statusbar-remote: #16825d;
+  --ide-statusbar-hover: #ffffff2e;
+  --ide-border: #3c3c3c;
+  --ide-border-strong: #454545;
+  --ide-text: #cccccc;
+  --ide-text-bright: #ffffff;
+  --ide-text-dim: #969696;
+  --ide-text-faint: #6f6f6f;
+  --ide-accent: #007acc;
+  --ide-accent-hover: #1177bb;
+  --ide-accent-wash: #007acc14;
+  --ide-accent-text: #7fc3ef;
+  --ide-list-hover: #2a2d2e;
+  --ide-list-active: #094771;
+  --ide-list-inactive-sel: #37373d;
+  --ide-input-bg: #3c3c3c;
+  --ide-tab-inactive: #2d2d2d;
+  --ide-dot-running: #89d185;
+  --ide-dot-attention: #cca700;
+  --ide-dot-idle: #6f6f6f;
+  --ide-error: #f14c4c;
+  --ide-row-hover: #ffffff12;
+  --ide-font-ui: "Segoe UI", "Segoe UI Variable", sans-serif;
+  --ide-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  font-family: var(--ide-font-ui);
+  color: var(--ide-text);
+  background: var(--ide-editor-bg);
+}
+
+/* ProjectTerminals (components/terminals/) in the IDE: its --pt-* tokens
+   mapped onto this palette. The app twin, .pt-theme-app, is in index.css. */
+.pt-theme-ide {
+  --pt-bg: var(--ide-editor-bg);
+  --pt-strip: var(--ide-editor-bg);
+  --pt-text: var(--ide-text);
+  --pt-dim: var(--ide-text-dim);
+  --pt-faint: var(--ide-text-faint);
+  --pt-border: var(--ide-border);
+  --pt-accent: var(--ide-accent);
+  --pt-hover: var(--ide-row-hover);
+  --pt-error: var(--ide-error);
+  --pt-wash: var(--ide-accent-wash);
+}
+
+/* Narrow VSCode-style scrollbars inside the IDE surface only. */
+.ide-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+.ide-root ::-webkit-scrollbar-thumb { background: #79797966; }
+.ide-root ::-webkit-scrollbar-thumb:hover { background: #797979aa; }

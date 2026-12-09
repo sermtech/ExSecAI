@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "desk-check",
+  "label": "Desk check",
+  "uses": ["google:calendar-list", "google:gmail-search", "google:tasks-lists", "google:tasks-list", "llm:pi", "notify", "state"],
+  "nodes": [
+    { "id": "wake", "kind": "trigger" },
+    {
+      "id": "gather-1",
+      "kind": "step",
+      "label": "Personal account",
+      "canFail": true,
+      "config": {
+        "account": "owner@example.com",
+        "windowHours": 168,
+        "maxEvents": 50,
+        "emailQuery": "newer_than:1d",
+        "maxEmails": 10,
+        "taskLists": ["NOW", "exsecAI", "thoughts26"],
+        "maxTasksPerList": 5
+      }
+    },
+    { "id": "gather-1-down", "kind": "step", "label": "Personal account unavailable" },
+    {
+      "id": "gather-2",
+      "kind": "step",
+      "label": "Work account",
+      "canFail": true,
+      "config": {
+        "account": "professor@example.org",
+        "windowHours": 168,
+        "maxEvents": 50,
+        "emailQuery": "newer_than:1d",
+        "maxEmails": 10,
+        "taskLists": [],
+        "maxTasksPerList": 5
+      }
+    },
+    { "id": "gather-2-down", "kind": "step", "label": "Work account unavailable" },
+    { "id": "select", "kind": "merge", "label": "What is new since last time", "config": { "cursorCap": 400 } },
+    { "id": "worth-saying", "kind": "branch", "outputs": ["report", "quiet"] },
+    { "id": "report", "kind": "step", "label": "Write the desk check", "config": { "leadHours": 12 } },
+    { "id": "quiet", "kind": "step", "label": "Nothing to say" },
+    { "id": "deliver", "kind": "step", "label": "Send once, then advance the cursor" }
+  ],
+  "edges": [
+    { "from": "wake", "to": "gather-1" },
+    { "from": "wake", "to": "gather-2" },
+    { "from": "gather-1", "to": "gather-1-down", "kind": "error", "port": 1 },
+    { "from": "gather-2", "to": "gather-2-down", "kind": "error", "port": 1 },
+    { "from": "gather-1", "to": "select" },
+    { "from": "gather-1-down", "to": "select" },
+    { "from": "gather-2", "to": "select" },
+    { "from": "gather-2-down", "to": "select" },
+    { "from": "select", "to": "worth-saying" },
+    { "from": "worth-saying", "to": "report", "port": 0 },
+    { "from": "worth-saying", "to": "quiet", "port": 1 },
+    { "from": "report", "to": "deliver" }
+  ]
+}

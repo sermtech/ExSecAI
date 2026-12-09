@@ -1,0 +1,22 @@
+{
+  "name": "redacted thinking carries no text but reports a token estimate",
+  "ctx": {
+    "harness": "claude-code",
+    "reported": { "thinking": "redacted", "toolInput": true, "toolOutput": true, "toolProgress": false },
+    "now": 2000
+  },
+  "events": [
+    { "type": "thinking_start" },
+    { "type": "thinking_delta", "delta": "" },
+    { "type": "thinking_delta", "delta": "" },
+    { "type": "thinking_end", "redacted": true, "tokens": 150 }
+  ],
+  "expected": {
+    "v": 1,
+    "harness": "claude-code",
+    "reported": { "thinking": "redacted", "toolInput": true, "toolOutput": true, "toolProgress": false },
+    "items": [
+      { "kind": "thinking", "text": "", "redacted": true, "tokens": 150 }
+    ]
+  }
+}

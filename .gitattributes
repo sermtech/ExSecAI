@@ -1,0 +1,34 @@
+# Every text file is LF in the repo and on checkout: several tests compare exact bytes,
+# and Windows git defaults to core.autocrlf=true.
+* text=auto eol=lf
+
+# Git hooks must keep LF line endings.
+#
+# core.autocrlf is true on this machine, so without this rule git hands
+# githooks/pre-commit back with CRLF on every checkout and the shebang fails as
+# "bad interpreter: /bin/sh^M" -- the hook stops running, silently, which is the
+# worst possible failure for a gate. Scoped to githooks/ on purpose: the repo's
+# other .sh files (setup.sh, build-package.sh) work today and normalising them
+# here would churn files unrelated to this.
+githooks/** text eol=lf
+
+# Sourced by bash on Linux (terminal shell integration): LF on every checkout.
+scripts/dashboard/server/lib/shell-integration/** text eol=lf
+
+# scripts/core/memory-index.js carries a DELIBERATE NUL byte -- a literal NUL
+# separator inside a template-literal composite key (`${source}<NUL>${target}`).
+# Git and ripgrep both sniff that byte and classify the whole file as BINARY,
+# which costs two things silently:
+#   - `git diff` prints "Bin 100881 -> 101960 bytes" instead of a diff, so a
+#     2,371-line file reviews as an opaque blob;
+#   - a repo-wide `grep`/`rg` SKIPS it without saying so. On 2026-09-17 that is
+#     exactly how an audit concluded "no compaction call exists anywhere in
+#     scripts/" while compactIfDue sat at line 1676.
+# `diff` forces a textual diff; `-text` keeps the bytes exactly as they are, so
+# this does NOT rewrite the file's CRLF endings under core.autocrlf.
+# (ripgrep still needs --text / -a on this file; there is no attribute for that.)
+scripts/core/memory-index.js -text diff
+
+# CSV is CRLF on every checkout: scripts/core/csv.js writes RFC 4180 CRLF rows, and the
+# automation tests compare a shipped CSV, unchanged after a run, with what csv.js writes.
+*.csv text eol=crlf

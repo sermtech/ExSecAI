@@ -1,0 +1,980 @@
+{
+  "types": [
+    {
+      "type": "set",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Set fields",
+      "description": "Build an object from named fields. Each value may be text with {{ references }} to earlier nodes.",
+      "settings": {
+        "fields": {
+          "kind": "fields",
+          "required": true,
+          "label": "Fields",
+          "description": "Name -> value. A value that is exactly one {{ reference }} keeps its type (a list stays a list)."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "fields": {
+            "value": "{{ trigger }}"
+          }
+        }
+      }
+    },
+    {
+      "type": "if",
+      "kinds": [
+        "branch"
+      ],
+      "group": "logic",
+      "label": "If",
+      "description": "Choose a path: the \"true\" port when the conditions hold, otherwise \"false\".",
+      "settings": {
+        "combinator": {
+          "kind": "choice",
+          "required": true,
+          "label": "Combine with",
+          "description": "\"and\" needs every condition to hold, \"or\" needs one. All conditions are evaluated either way.",
+          "choices": [
+            "and",
+            "or"
+          ]
+        },
+        "conditions": {
+          "kind": "conditions",
+          "required": true,
+          "label": "Conditions",
+          "description": "Each is {left, op, right}; left and right may hold {{ references }}."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "fixed",
+        "fixed": [
+          "true",
+          "false"
+        ]
+      },
+      "starter": {
+        "kind": "branch",
+        "outputs": [
+          "true",
+          "false"
+        ],
+        "config": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "left": "",
+              "op": "exists"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "filter",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Filter",
+      "description": "Keep only the list items that match the conditions. Write {{ item.field }} to test an item.",
+      "settings": {
+        "list": {
+          "kind": "template",
+          "required": true,
+          "label": "List",
+          "description": "A reference to the list to filter, e.g. {{ read-members.rows }}."
+        },
+        "combinator": {
+          "kind": "choice",
+          "required": true,
+          "label": "Combine with",
+          "description": "\"and\" needs every condition to hold for an item, \"or\" needs one.",
+          "choices": [
+            "and",
+            "or"
+          ]
+        },
+        "conditions": {
+          "kind": "conditions",
+          "required": true,
+          "label": "Conditions",
+          "description": "Each is {left, op, right}; {{ item }} is the element being tested."
+        }
+      },
+      "itemSettings": [
+        "conditions"
+      ],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "list": "{{ trigger }}",
+          "combinator": "and",
+          "conditions": [
+            {
+              "left": "{{ item }}",
+              "op": "exists"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "for-each",
+      "kinds": [
+        "loop"
+      ],
+      "group": "logic",
+      "label": "For each",
+      "description": "Run the connected nodes once for every item of a list; then continue from \"done\".",
+      "settings": {
+        "list": {
+          "kind": "template",
+          "required": true,
+          "label": "List",
+          "description": "A reference to the list to walk, e.g. {{ trigger.mails }}. Inside the loop, {{ item }} is the current element."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "fixed",
+        "fixed": [
+          "done",
+          "each"
+        ]
+      },
+      "starter": {
+        "kind": "loop",
+        "outputs": [
+          "done",
+          "each"
+        ],
+        "config": {
+          "list": "{{ trigger }}"
+        }
+      }
+    },
+    {
+      "type": "google",
+      "kinds": [
+        "step"
+      ],
+      "group": "act",
+      "label": "Google",
+      "description": "Run one Google Workspace command (Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube). Commands that write happen at most once per trigger.",
+      "settings": {
+        "command": {
+          "kind": "text",
+          "required": true,
+          "label": "Command",
+          "description": "The google-all command, e.g. gmail-search or calendar-create."
+        },
+        "args": {
+          "kind": "fields",
+          "required": false,
+          "label": "Arguments",
+          "description": "Flag -> value. true is a bare flag, false leaves it out, a list repeats the flag. Values may use {{ references }}."
+        },
+        "attach": {
+          "kind": "template",
+          "required": false,
+          "label": "Attachments",
+          "description": "A file path, or a list of them, inside this automation or its run folder (e.g. {{ run.folder }}/report.pdf)."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "command": "gmail-search"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "kinds": [
+        "step"
+      ],
+      "group": "read",
+      "label": "File",
+      "description": "Read a file, write a file, or list a folder. Paths are inside this automation ({{ run.folder }} for this run's folder).",
+      "settings": {
+        "op": {
+          "kind": "choice",
+          "required": true,
+          "label": "Operation",
+          "description": "read returns the text, write saves the content, list returns the file names.",
+          "choices": [
+            "read",
+            "write",
+            "list"
+          ]
+        },
+        "path": {
+          "kind": "template",
+          "required": true,
+          "label": "Path",
+          "description": "Relative to the automation folder, or {{ run.folder }}/name for this run's folder. To read or list (never write) shared data, start with \"/\" for the data root, e.g. /MEMORY/voice/email-voice.md."
+        },
+        "content": {
+          "kind": "template",
+          "required": false,
+          "label": "Content",
+          "description": "The text to write (write only). Use {{ x | json }} to write a value as JSON."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "op": "read",
+          "path": ""
+        }
+      }
+    },
+    {
+      "type": "notify",
+      "kinds": [
+        "step"
+      ],
+      "group": "report",
+      "label": "Notify me",
+      "description": "Send the owner one Telegram message, at most once per key.",
+      "settings": {
+        "text": {
+          "kind": "template",
+          "required": true,
+          "label": "Message",
+          "description": "The message text. May use {{ references }}."
+        },
+        "key": {
+          "kind": "template",
+          "required": false,
+          "label": "Once-per key",
+          "description": "What makes two messages \"the same\". Default: the message text itself."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "text": ""
+        }
+      }
+    },
+    {
+      "type": "new-only",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Only new items",
+      "description": "Keep only the list items not seen in an earlier run. Write {{ item.id }} to say what identifies an item.",
+      "settings": {
+        "list": {
+          "kind": "template",
+          "required": true,
+          "label": "List",
+          "description": "A reference to the list, e.g. {{ read-mail.messages }}."
+        },
+        "key": {
+          "kind": "template",
+          "required": true,
+          "label": "Identity of an item",
+          "description": "What makes two items the same, e.g. {{ item.id }}. Must resolve to text or a number."
+        }
+      },
+      "itemSettings": [
+        "key"
+      ],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "list": "{{ trigger }}",
+          "key": "{{ item }}"
+        }
+      }
+    },
+    {
+      "type": "decide",
+      "kinds": [
+        "branch"
+      ],
+      "group": "think",
+      "label": "Decide with AI",
+      "description": "Let the model choose one of this node's outputs. The choice and its reason are recorded.",
+      "settings": {
+        "prompt": {
+          "kind": "template",
+          "required": true,
+          "label": "Question",
+          "description": "What to decide. May hold {{ references }}; the choices are added for the model."
+        },
+        "model": {
+          "kind": "text",
+          "required": false,
+          "label": "Model",
+          "description": "provider/id. Leave out for the app default."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "choices"
+      },
+      "starter": {
+        "kind": "branch",
+        "outputs": [
+          "yes",
+          "no"
+        ],
+        "config": {
+          "prompt": ""
+        }
+      }
+    },
+    {
+      "type": "write",
+      "kinds": [
+        "step"
+      ],
+      "group": "think",
+      "label": "Write with AI",
+      "description": "Ask the model once and use its answer, as plain text or as JSON that must match a schema.",
+      "settings": {
+        "prompt": {
+          "kind": "template",
+          "required": true,
+          "label": "Prompt",
+          "description": "What to ask. May hold {{ references }} to earlier nodes."
+        },
+        "output": {
+          "kind": "choice",
+          "required": true,
+          "label": "Answer as",
+          "description": "\"text\" returns the answer as a string; \"json\" returns a parsed value that matches the schema.",
+          "choices": [
+            "text",
+            "json"
+          ]
+        },
+        "schema": {
+          "kind": "json-schema",
+          "required": false,
+          "label": "JSON schema",
+          "description": "Required when the answer is json; the shape the answer must have."
+        },
+        "model": {
+          "kind": "text",
+          "required": false,
+          "label": "Model",
+          "description": "provider/id. Leave out for the app default."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "prompt": "",
+          "output": "text"
+        }
+      }
+    },
+    {
+      "type": "guard",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Guard",
+      "description": "Stop the run with a message unless the conditions hold. Use it to refuse a setting that is still a placeholder before anything is sent.",
+      "settings": {
+        "combinator": {
+          "kind": "choice",
+          "required": true,
+          "label": "Combine with",
+          "description": "\"and\" needs every condition to hold, \"or\" needs one. All conditions are evaluated either way.",
+          "choices": [
+            "and",
+            "or"
+          ]
+        },
+        "conditions": {
+          "kind": "conditions",
+          "required": true,
+          "label": "Conditions that must hold",
+          "description": "Each is {left, op, right}; left and right may hold {{ references }}."
+        },
+        "message": {
+          "kind": "template",
+          "required": true,
+          "label": "Message when it does not hold",
+          "description": "The reason the run stops, written for whoever reads the failure. May hold {{ references }}."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "left": "{{ trigger }}",
+              "op": "exists"
+            }
+          ],
+          "message": ""
+        }
+      }
+    },
+    {
+      "type": "code",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Code library function",
+      "description": "Run a proven function from the shared code library (sent-mail voice samples, event start and end). Its outward actions are the function's declared ones.",
+      "settings": {
+        "fn": {
+          "kind": "choice",
+          "required": true,
+          "label": "Function",
+          "description": "Which library function to run.",
+          "choices": [
+            "sent-mail-samples",
+            "event-window"
+          ]
+        },
+        "config": {
+          "kind": "fields",
+          "required": false,
+          "label": "Function settings",
+          "description": "The chosen function's own settings. Each value may be text with {{ references }}."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "fn": "sent-mail-samples",
+          "config": {
+            "to": "",
+            "max": 4,
+            "chars": 2000
+          }
+        }
+      }
+    },
+    {
+      "type": "table",
+      "kinds": [
+        "step"
+      ],
+      "group": "read",
+      "label": "Table",
+      "description": "Keep a table (a CSV file in this automation's data folder, openable in Excel): read it, look a row up, add a row, or add-or-update a row by key.",
+      "settings": {
+        "table": {
+          "kind": "text",
+          "required": true,
+          "label": "Table",
+          "description": "The table name: lower case letters, digits and \"-\". Its file is data/<name>.csv in this automation's folder."
+        },
+        "op": {
+          "kind": "choice",
+          "required": true,
+          "label": "Operation",
+          "description": "read returns every row; lookup returns the first row where the key column equals the match, or nothing; append adds a row; upsert updates the row with that key or adds one.",
+          "choices": [
+            "read",
+            "lookup",
+            "append",
+            "upsert"
+          ]
+        },
+        "key": {
+          "kind": "text",
+          "required": false,
+          "label": "Key column",
+          "description": "The column to match on (lookup and upsert)."
+        },
+        "match": {
+          "kind": "template",
+          "required": false,
+          "label": "Match value",
+          "description": "The value to find in the key column (lookup and upsert), e.g. {{ extract.email }}. Compared exactly; an empty value is refused."
+        },
+        "row": {
+          "kind": "fields",
+          "required": false,
+          "label": "Row",
+          "description": "Column -> value for the row to write (append and upsert). Values may use {{ references }}. An upsert row must include the key column, equal to the match value."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "table": "",
+          "op": "read"
+        }
+      }
+    },
+    {
+      "type": "compose",
+      "kinds": [
+        "step"
+      ],
+      "group": "logic",
+      "label": "Compose from template",
+      "description": "Read a template file (its path may use {{ references }}, e.g. templates/{{ extract.product }}.md) and fill in the {{ references }} inside it.",
+      "settings": {
+        "template": {
+          "kind": "template",
+          "required": true,
+          "label": "Template file",
+          "description": "The path of the template file, relative to this automation (or starting with \"/\" for a data-root file). The file's own {{ references }} are filled in from the nodes that ran before this one."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "template": ""
+        }
+      }
+    },
+    {
+      "type": "publish",
+      "kinds": [
+        "step"
+      ],
+      "group": "act",
+      "label": "Publish page",
+      "description": "Put a page this automation made (an .html file, or a folder with index.html) on your local-sites hub and get its addresses. The hub has no password: anyone on your network or tailnet can read it.",
+      "settings": {
+        "path": {
+          "kind": "template",
+          "required": true,
+          "label": "Page",
+          "description": "An .html file or a folder inside this automation or its run folder, e.g. {{ run.folder }}/index.html."
+        },
+        "name": {
+          "kind": "template",
+          "required": true,
+          "label": "Site name",
+          "description": "The address slug: lower case letters, digits and \"-\". Publishing the same name again replaces that site."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "path": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "type": "http",
+      "kinds": [
+        "step"
+      ],
+      "group": "read",
+      "label": "HTTP request",
+      "description": "Call a web address: GET a JSON API or POST to a webhook. The host must be written out in the address; the plan lists it, and a POST, PUT, PATCH or DELETE counts as a write. Secrets are named, never written here.",
+      "settings": {
+        "method": {
+          "kind": "choice",
+          "required": true,
+          "label": "Method",
+          "description": "GET and HEAD only read; POST, PUT, PATCH and DELETE change something on that host.",
+          "choices": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD"
+          ]
+        },
+        "url": {
+          "kind": "template",
+          "required": true,
+          "label": "Address",
+          "description": "Starts with http:// or https:// and a host written out in full. Only the path and query may use {{ references }}, e.g. https://api.example.org/items/{{ trigger.id }}."
+        },
+        "query": {
+          "kind": "fields",
+          "required": false,
+          "label": "Query",
+          "description": "Name -> value, appended to the address and URL-encoded. Values may use {{ references }}."
+        },
+        "headers": {
+          "kind": "fields",
+          "required": false,
+          "label": "Headers",
+          "description": "Name -> value. Not for Authorization: use Authentication, so the secret is never stored in the graph."
+        },
+        "body": {
+          "kind": "template",
+          "required": false,
+          "label": "Body",
+          "description": "Not for GET or HEAD. A reference to an object is sent as JSON; text is sent as written."
+        },
+        "bodyType": {
+          "kind": "choice",
+          "required": false,
+          "label": "Body type",
+          "description": "json (the default) sends an object as JSON with content-type application/json; text sends the body as text.",
+          "choices": [
+            "json",
+            "text"
+          ]
+        },
+        "auth": {
+          "kind": "choice",
+          "required": false,
+          "label": "Authentication",
+          "description": "none (the default), a bearer token, or a secret in a header you name.",
+          "choices": [
+            "none",
+            "bearer",
+            "header"
+          ]
+        },
+        "credential": {
+          "kind": "text",
+          "required": false,
+          "label": "Credential name",
+          "description": "The NAME of the secret, in UPPER CASE (letters, digits, \"_\"). The value is read from the environment variable EXSECAI_CRED_<NAME> in the data root .env."
+        },
+        "authHeader": {
+          "kind": "text",
+          "required": false,
+          "label": "Auth header",
+          "description": "The header that carries the secret when Authentication is \"header\", e.g. X-API-Key."
+        },
+        "response": {
+          "kind": "choice",
+          "required": false,
+          "label": "Response",
+          "description": "auto (the default) parses JSON when the response says it is JSON; json insists on it; text keeps the raw text.",
+          "choices": [
+            "auto",
+            "json",
+            "text"
+          ]
+        },
+        "timeoutMs": {
+          "kind": "number",
+          "required": false,
+          "label": "Timeout (ms)",
+          "description": "How long to wait for the whole call. Default 30000; from 1000 to 120000."
+        },
+        "failOnStatus": {
+          "kind": "boolean",
+          "required": false,
+          "label": "Fail on a non-2xx status",
+          "description": "Default true: an error status stops the node (so retry and \"if it fails\" apply). Untick to read the error response yourself."
+        }
+      },
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "method": "GET",
+          "url": ""
+        }
+      }
+    },
+    {
+      "type": "agent",
+      "kinds": [
+        "step"
+      ],
+      "group": "think",
+      "label": "Agent",
+      "description": "Run a full agent session (pi or claude-code) with tools, files and the web. Costs real money; the plan shows its harness and access tier.",
+      "settings": {},
+      "itemSettings": [],
+      "outputs": {
+        "mode": "none"
+      },
+      "starter": {
+        "kind": "step",
+        "config": {
+          "agent": {
+            "access": "read-only",
+            "cwd": null,
+            "prompt": ""
+          }
+        }
+      }
+    }
+  ],
+  "library": [
+    {
+      "name": "sent-mail-samples",
+      "label": "Sent-mail voice samples",
+      "description": "Read up to N of the mailbox's sent messages to one address and return their bodies, trimmed. Shows a drafting prompt how he writes to this person.",
+      "group": "read",
+      "uses": [
+        "google:gmail-search",
+        "google:gmail-read"
+      ],
+      "settings": {
+        "to": {
+          "kind": "template",
+          "required": true,
+          "label": "Recipient address",
+          "description": "The bare address he wrote to, e.g. {{ item.from | email }}."
+        },
+        "max": {
+          "kind": "number",
+          "required": true,
+          "label": "How many messages",
+          "description": "At most this many sent messages are read."
+        },
+        "chars": {
+          "kind": "number",
+          "required": true,
+          "label": "Characters per message",
+          "description": "Each body is cut here and marked as truncated."
+        }
+      },
+      "starter": {
+        "to": "",
+        "max": 4,
+        "chars": 2000
+      }
+    },
+    {
+      "name": "event-window",
+      "label": "Event start and end",
+      "description": "Turn a wall-clock start plus a duration into {start, end, timezone} for a calendar event. Daylight-saving safe and independent of the server's own zone.",
+      "group": "logic",
+      "uses": [],
+      "settings": {
+        "start": {
+          "kind": "template",
+          "required": true,
+          "label": "Start",
+          "description": "Wall clock, YYYY-MM-DDTHH:MM or with seconds."
+        },
+        "minutes": {
+          "kind": "template",
+          "required": false,
+          "label": "Duration (minutes)",
+          "description": "Leave empty to use the default duration."
+        },
+        "defaultMinutes": {
+          "kind": "number",
+          "required": true,
+          "label": "Default duration (minutes)",
+          "description": "Used when no duration is given."
+        },
+        "timezone": {
+          "kind": "text",
+          "required": true,
+          "label": "Timezone",
+          "description": "IANA zone the wall clock is in, e.g. America/New_York."
+        }
+      },
+      "starter": {
+        "start": "",
+        "defaultMinutes": 60,
+        "timezone": "America/New_York"
+      }
+    }
+  ],
+  "conditionOps": [
+    {
+      "op": "exists",
+      "label": "exists",
+      "operand": "none"
+    },
+    {
+      "op": "notExists",
+      "label": "does not exist",
+      "operand": "none"
+    },
+    {
+      "op": "isEmpty",
+      "label": "is empty",
+      "operand": "none"
+    },
+    {
+      "op": "isNotEmpty",
+      "label": "is not empty",
+      "operand": "none"
+    },
+    {
+      "op": "equals",
+      "label": "equals",
+      "operand": "value"
+    },
+    {
+      "op": "notEquals",
+      "label": "does not equal",
+      "operand": "value"
+    },
+    {
+      "op": "contains",
+      "label": "contains",
+      "operand": "value"
+    },
+    {
+      "op": "notContains",
+      "label": "does not contain",
+      "operand": "value"
+    },
+    {
+      "op": "startsWith",
+      "label": "starts with",
+      "operand": "value"
+    },
+    {
+      "op": "endsWith",
+      "label": "ends with",
+      "operand": "value"
+    },
+    {
+      "op": "matches",
+      "label": "matches regex",
+      "operand": "value"
+    },
+    {
+      "op": "gt",
+      "label": "is greater than",
+      "operand": "number"
+    },
+    {
+      "op": "gte",
+      "label": "is at least",
+      "operand": "number"
+    },
+    {
+      "op": "lt",
+      "label": "is less than",
+      "operand": "number"
+    },
+    {
+      "op": "lte",
+      "label": "is at most",
+      "operand": "number"
+    },
+    {
+      "op": "isTrue",
+      "label": "is true",
+      "operand": "none"
+    },
+    {
+      "op": "isFalse",
+      "label": "is false",
+      "operand": "none"
+    },
+    {
+      "op": "isToday",
+      "label": "is today",
+      "operand": "none"
+    },
+    {
+      "op": "isTomorrow",
+      "label": "is tomorrow",
+      "operand": "none"
+    },
+    {
+      "op": "withinNextDays",
+      "label": "is within the next N days",
+      "operand": "number"
+    },
+    {
+      "op": "anniversaryWithinDays",
+      "label": "has its anniversary within N days",
+      "operand": "number"
+    },
+    {
+      "op": "nthWeekdayOfMonth",
+      "label": "is the Nth weekday of its month",
+      "operand": "numbers"
+    }
+  ],
+  "referenceRoots": [
+    "trigger",
+    "item",
+    "previous",
+    "today",
+    "tomorrow",
+    "now",
+    "run",
+    "automation",
+    "file",
+    "account"
+  ],
+  "filters": [
+    "json",
+    "join",
+    "date",
+    "lines",
+    "first",
+    "last",
+    "length",
+    "upper",
+    "lower",
+    "trim",
+    "email",
+    "addMinutes",
+    "addHours",
+    "addDays",
+    "slice",
+    "pluck",
+    "truncate"
+  ]
+}

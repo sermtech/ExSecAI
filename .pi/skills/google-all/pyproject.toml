@@ -1,0 +1,26 @@
+[project]
+name = "google-all"
+version = "1.0.0"
+description = "Direct Google Workspace CLI - no MCP overhead"
+requires-python = ">=3.10"
+dependencies = [
+    "google-api-python-client>=2.100.0",
+    "google-auth-oauthlib>=1.2.0",
+    "google-auth-httplib2>=0.2.0",
+    "markdown-it-py>=4.2.0",
+    "css-inline>=0.22.0",
+    "python-dateutil>=3.0.0",
+    "tzdata>=2026.5",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["google_all*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

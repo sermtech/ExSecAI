@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exsecai.local/schemas/automation-graph.schema.json",
+  "title": "Automation graph",
+  "description": "AUTOMATIONS/<name>/graph.json -- an automation's wiring, configuration and declared outward actions. The bodies live beside it in bodies.ts and are never rewritten by anything that edits this file. THIS FILE IS A MIRROR of scripts/automation/src/graph/schema.ts and graph-file.ts; test/automation-graph-schema.test.js fails if the two disagree.",
+  "type": "object",
+  "required": ["id", "label", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Points at this file, so an editor offers completion and inline errors."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must equal the directory name. The directory name is how a task reaches this automation, so the two may not disagree."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What a person calls it."
+    },
+    "uses": {
+      "type": "array",
+      "description": "Every OUTWARD ACTION this automation may perform. FAIL-CLOSED: absent means the empty list, which permits nothing. The host refuses any call outside it, live and in preview alike.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "anyOf": [
+          { "enum": ["notify", "state", "publish", "ask"] },
+          { "pattern": "^google:.+$" },
+          { "pattern": "^agent:.+$" },
+          { "enum": ["file:read", "file:write"] },
+          { "pattern": "^llm:.+$" },
+          { "pattern": "^table:.+$" },
+          { "pattern": "^http:.+$" },
+          { "pattern": "^http-write:.+$" }
+        ]
+      }
+    },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": ["trigger", "step", "branch", "merge", "subgraph", "loop", "wait", "attachment", "note"]
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "The node's BEHAVIOUR (kind is its structure). Allowed only on step, branch and loop. The loader refuses a type it does not know."
+        },
+        "label": {
+          "type": "string",
+          "description": "Display name. ABSENT MEANS THE ID, which is what a code-authored node gets."
+        },
+        "outputs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Named output ports. Only branch and loop nodes declare more than one."
+        },
+        "canFail": {
+          "type": "boolean",
+          "description": "This node routes its own failure to an error edge instead of aborting the run. An error edge whose source is not canFail is refused."
+        },
+        "retry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max", "waitMs"],
+          "properties": {
+            "max": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Extra attempts after the first." },
+            "waitMs": { "type": "integer", "minimum": 0, "maximum": 60000, "description": "Pause between attempts, in milliseconds. A run stop ends it at once." }
+          },
+          "description": "Try the body again on failure. Only a step or branch may carry it. The host refuses a retry on any node that does something that must not happen twice (a write, a send, a full-access agent, code from bodies.ts)."
+        },
+        "credential": { "type": "string", "description": "Host-side credential id. Never a secret." },
+        "covers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "note only: the nodes this note annotates. A note may not have edges."
+        },
+        "config": { "$ref": "#/$defs/config" },
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/configDescriptor" },
+          "description": "What each SCALAR config key means, for the canvas form. Every key must exist in config; a current value outside its own min/max/integer/choices makes the file unloadable."
+        },
+        "graph": {
+          "$ref": "#/$defs/nestedGraph",
+          "description": "subgraph only: the graph it contains. Required on one, forbidden on everything else."
+        }
+      }
+    },
+    "nestedGraph": {
+      "type": "object",
+      "required": ["id", "nodes", "edges"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": ["main", "error", "model", "tool", "memory", "vectorStore", "embedding", "outputParser"],
+          "description": "ABSENT MEANS 'main'. An error or attachment edge is always deliberate, so the default is the one that cannot be chosen by accident."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Output port on `from`. 0 unless the source branches; an error edge leaves on port 1."
+        },
+        "inputPort": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Input port on `to`. 0 unless the target distinguishes its inputs, as a merge does."
+        }
+      }
+    },
+    "configDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How one setting is shown and bounded. Its TYPE is the value's own; constraints must fit it.",
+      "properties": {
+        "label": { "type": "string", "description": "Display name. Absent means the key." },
+        "description": { "type": "string", "description": "Shown under the field." },
+        "unit": { "type": "string", "description": "Shown beside the label, e.g. days." },
+        "min": { "type": "number", "description": "Numbers only." },
+        "max": { "type": "number", "description": "Numbers only." },
+        "integer": { "type": "boolean", "description": "Numbers only: whole numbers." },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": ["string", "number"] },
+          "description": "Allowed values, of the value's own type. Rendered as a select."
+        },
+        "multiline": { "type": "boolean", "description": "Strings only: a textarea." }
+      }
+    },
+    "config": {
+      "type": "object",
+      "description": "Free-form, never interpreted by the graph -- except `agent`, which the host reads to build a config-declared agent step's body.",
+      "properties": {
+        "agent": {
+          "type": "object",
+          "required": ["access", "prompt"],
+          "description": "Makes this step a config-declared AGENT STEP: the host runs a full agent session for it and no body is written in bodies.ts. The harness and the model come from the `model` attachment wired to this node.",
+          "properties": {
+            "access": {
+              "enum": ["read-only", "full"],
+              "description": "REQUIRED, no default: the safe tier and the useful one differ, so absence means the author has not decided. read-only is the HARNESS's guarantee, not this host's."
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A LITERAL prompt. One that must compute from an upstream node's output belongs in bodies.ts, where makeAgent hands it the context."
+            },
+            "cwd": {
+              "type": ["string", "null"],
+              "description": "Working directory. Absent or null means the task's own dated run directory."
+            },
+            "timeoutMinutes": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "harness": {
+          "type": "string",
+          "description": "attachment only (role `model`): which agent harness this model runs on, e.g. pi, claude-code."
+        },
+        "model": {
+          "type": ["string", "null"],
+          "description": "attachment only (role `model`): the model id, or null for the harness default."
+        }
+      }
+    }
+  }
+}

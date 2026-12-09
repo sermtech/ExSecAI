@@ -1,0 +1,10 @@
+{
+  "task": "completed-task.md",
+  "status": "Completed",
+  "completedAt": "2026-09-20T08:00:00.000Z",
+  "durationMs": 45000,
+  "summary": ["Summarized 4 emails and drafted 1 reply."],
+  "metrics": {},
+  "deliverables": [],
+  "cost": { "usd": 0.0231, "tokens": 5120, "model": "claudebridge-local/claude-haiku-4-5" }
+}

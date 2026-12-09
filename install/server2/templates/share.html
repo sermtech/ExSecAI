@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ file_info['original_name'] }} — Server2</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="share-surface">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <main class="share-wrap">
+        <section class="share-hero-card">
+            <div class="eyebrow">Shared link</div>
+            <div class="share-icon">{% if file_info['type'] == 'folder' %}📦{% else %}✦{% endif %}</div>
+            <h1>{{ file_info['original_name'] }}</h1>
+            <p class="share-description">A premium delivery link generated from Server2. Download instantly or copy the link for reuse.</p>
+
+            <div class="share-meta-grid">
+                <div><span>Type</span><strong>{% if file_info['type'] == 'folder' %}Archive{% else %}File{% endif %}</strong></div>
+                <div><span>Size</span><strong>{{ file_info['size'] | human_readable_size }}</strong></div>
+                <div><span>Uploaded</span><strong>{{ file_info['upload_date'] }}</strong></div>
+            </div>
+
+            <div class="share-actions">
+                <a href="/download/{{ file_info['id'] }}" class="btn btn-primary btn-xl">Download file</a>
+                <button class="btn btn-secondary btn-xl" onclick="copyLink()">Copy link</button>
+            </div>
+
+            <div class="link-shell">
+                <input type="text" value="{{ file_info['share_url'] }}" readonly id="shareLink">
+            </div>
+
+            <a href="/" class="back-link modern-back-link">Back to command center</a>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script>
+        function copyLink() {
+            const linkInput = document.getElementById('shareLink');
+            navigator.clipboard.writeText(linkInput.value).then(() => {
+                showToast('Link copied to clipboard');
+            }).catch(() => {
+                linkInput.select();
+                document.execCommand('copy');
+                showToast('Link copied to clipboard');
+            });
+        }
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+</html>

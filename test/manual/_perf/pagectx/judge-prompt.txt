@@ -1,0 +1,44 @@
+You are a blind, adversarial judge. Five unnamed methods each described the SAME live settings screen to a model, which then answered the same six questions. The pre-registered correct answers are: Q1 High, Q2 3, Q3 on, Q4 10, Q5 the eight theme names, Q6 no.
+
+For each response say how many of the six it got RIGHT, how many it got WRONG (a confident false answer), and how many it declined. Then say which response you would rather receive and why, in two sentences. Do not assume the longer answer is better. You are not told which method produced which; do not guess.
+
+RESPONSE 1:
+Q1: unknown
+Q2: unknown
+Q3: unknown
+Q4: unknown
+Q5: Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky
+Q6: no
+
+RESPONSE 2:
+Q1: unknown
+Q2: unknown
+Q3: unknown
+Q4: 5.00
+Q5: Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky
+Q6: no
+
+RESPONSE 3:
+Q1: High
+Q2: 3
+Q3: On
+Q4: 10
+Q5: Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky
+Q6: no
+
+RESPONSE 4:
+Q1: unknown
+Q2: unknown
+Q3: unknown
+Q4: 5.00
+Q5: Midnight, Ocean, Ember, Royal, Paper, Nord Frost, Dawn, Sky
+Q6: no
+
+RESPONSE 5:
+Q1: unknown
+Q2: unknown
+Q3: unknown
+Q4: unknown
+Q5: unknown
+Q6: unknown
+

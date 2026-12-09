@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "form-fulfilment",
+  "label": "Form fulfilment",
+  "uses": [],
+  "nodes": [
+    {
+      "id": "wake",
+      "kind": "trigger",
+      "label": "A form notification mail arrived"
+    },
+    {
+      "id": "fresh",
+      "kind": "step",
+      "type": "new-only",
+      "label": "Only notifications not handled before",
+      "config": {
+        "list": "{{ trigger.messages }}",
+        "key": "{{ item.id }}"
+      }
+    },
+    {
+      "id": "any",
+      "kind": "branch",
+      "type": "if",
+      "label": "Anything new?",
+      "outputs": [
+        "true",
+        "false"
+      ],
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ fresh | length }}",
+            "op": "gt",
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "each",
+      "kind": "loop",
+      "type": "for-each",
+      "label": "For each notification",
+      "outputs": [
+        "done",
+        "each"
+      ],
+      "config": {
+        "list": "{{ fresh }}"
+      }
+    },
+    {
+      "id": "read",
+      "kind": "step",
+      "type": "google",
+      "label": "Read the notification",
+      "config": {
+        "command": "gmail-read",
+        "args": {
+          "message-id": "{{ item.id }}"
+        }
+      }
+    },
+    {
+      "id": "extract",
+      "kind": "step",
+      "type": "write",
+      "label": "Who and which product",
+      "config": {
+        "output": "json",
+        "prompt": "Read this website form notification and extract who filled in the form and what they asked for.\n\nHOW THE NOTIFICATION LOOKS\n{{ file \"rules/form.md\" }}\n\nAnswer with one JSON object and nothing else: name, email, product. Copy them exactly as written; never invent, correct or complete anything. If the mail does not contain one of them, use an empty string.\n\nFROM: {{ read.data.from }}\nSUBJECT: {{ read.data.subject }}\n\nBODY:\n{{ read.data.body | truncate \"6000\" }}",
+        "schema": {
+          "type": "object",
+          "required": [
+            "name",
+            "email",
+            "product"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The person's name as typed in the form."
+            },
+            "email": {
+              "type": "string",
+              "description": "The email address the person typed in the form."
+            },
+            "product": {
+              "type": "string",
+              "description": "The product or download they asked for, exactly as the form writes it."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "has-address",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse a missing or malformed address",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ extract.email }}",
+            "op": "contains",
+            "right": "@"
+          }
+        ],
+        "message": "the form notification {{ item.id }} gave no usable email address ({{ extract.email }}); nothing was drafted. Check rules/form.md against the real notification."
+      }
+    },
+    {
+      "id": "product",
+      "kind": "step",
+      "type": "table",
+      "label": "Look the product up",
+      "config": {
+        "table": "products",
+        "op": "lookup",
+        "key": "product",
+        "match": "{{ extract.product }}"
+      }
+    },
+    {
+      "id": "product-known",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse an unknown product",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ product }}",
+            "op": "exists"
+          }
+        ],
+        "message": "the form asked for the product {{ extract.product }}, which is not in data/products.csv (the name must match exactly). Nothing was drafted or recorded; add the row and the next poll retries this mail."
+      }
+    },
+    {
+      "id": "product-ready",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse a placeholder product",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ product.drive_file_id }}",
+            "op": "isNotEmpty"
+          },
+          {
+            "left": "{{ product.drive_file_id }}",
+            "op": "notContains",
+            "right": "EXAMPLE"
+          },
+          {
+            "left": "{{ product.template }}",
+            "op": "isNotEmpty"
+          },
+          {
+            "left": "{{ product.attachment_name }}",
+            "op": "isNotEmpty"
+          },
+          {
+            "left": "{{ product.attachment_name }}",
+            "op": "notContains",
+            "right": "EXAMPLE"
+          }
+        ],
+        "message": "the products.csv row for {{ extract.product }} is still a placeholder or incomplete (file id {{ product.drive_file_id }}, template {{ product.template }}, attachment {{ product.attachment_name }}). Nothing was drafted, so no client is mailed a placeholder."
+      }
+    },
+    {
+      "id": "download",
+      "kind": "step",
+      "type": "google",
+      "label": "Download the product file",
+      "config": {
+        "command": "drive-download",
+        "args": {
+          "file-id": "{{ product.drive_file_id }}",
+          "output-path": "{{ run.folder }}/{{ product.attachment_name }}"
+        }
+      }
+    },
+    {
+      "id": "mail",
+      "kind": "step",
+      "type": "compose",
+      "label": "Fill in the product template",
+      "config": {
+        "template": "templates/{{ product.template }}.md"
+      }
+    },
+    {
+      "id": "draft",
+      "kind": "step",
+      "type": "google",
+      "label": "Stage it as a draft with the file, never send",
+      "config": {
+        "command": "gmail-draft",
+        "args": {
+          "to": "{{ extract.email }}",
+          "subject": "{{ product.subject }}",
+          "body": "{{ mail }}"
+        },
+        "attach": "{{ run.folder }}/{{ product.attachment_name }}"
+      }
+    },
+    {
+      "id": "save",
+      "kind": "step",
+      "type": "table",
+      "label": "Remember the client",
+      "config": {
+        "table": "clients",
+        "op": "upsert",
+        "key": "email",
+        "match": "{{ extract.email }}",
+        "row": {
+          "email": "{{ extract.email }}",
+          "name": "{{ extract.name }}",
+          "last_product": "{{ extract.product }}",
+          "last_seen": "{{ today }}"
+        }
+      }
+    },
+    {
+      "id": "log",
+      "kind": "step",
+      "type": "table",
+      "label": "Log the communication",
+      "config": {
+        "table": "communications",
+        "op": "append",
+        "row": {
+          "date": "{{ today }}",
+          "email": "{{ extract.email }}",
+          "name": "{{ extract.name }}",
+          "product": "{{ extract.product }}",
+          "subject": "{{ product.subject }}",
+          "attachment": "{{ product.attachment_name }}",
+          "channel": "email-draft"
+        }
+      }
+    },
+    {
+      "id": "rec",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: drafted",
+      "config": {
+        "fields": {
+          "line": "{{ extract.name }} ({{ extract.email }}) asked for {{ extract.product }}: draft {{ draft.data.draftId }} staged with {{ product.attachment_name }} attached (new client: {{ save.created }})."
+        }
+      }
+    },
+    {
+      "id": "digest",
+      "kind": "step",
+      "type": "notify",
+      "label": "Tell me once",
+      "config": {
+        "text": "[exsecai] form fulfilment ({{ account }}): {{ fresh | length }} notification(s).\n\n{{ each | pluck \"line\" | lines }}\n\nDrafts are staged, nothing was sent."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "wake",
+      "to": "fresh"
+    },
+    {
+      "from": "fresh",
+      "to": "any"
+    },
+    {
+      "from": "any",
+      "to": "each",
+      "port": 0
+    },
+    {
+      "from": "each",
+      "to": "digest",
+      "port": 0
+    },
+    {
+      "from": "each",
+      "to": "read",
+      "port": 1
+    },
+    {
+      "from": "read",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "has-address"
+    },
+    {
+      "from": "has-address",
+      "to": "product"
+    },
+    {
+      "from": "product",
+      "to": "product-known"
+    },
+    {
+      "from": "product-known",
+      "to": "product-ready"
+    },
+    {
+      "from": "product-ready",
+      "to": "download"
+    },
+    {
+      "from": "download",
+      "to": "mail"
+    },
+    {
+      "from": "mail",
+      "to": "draft"
+    },
+    {
+      "from": "draft",
+      "to": "save"
+    },
+    {
+      "from": "save",
+      "to": "log"
+    },
+    {
+      "from": "log",
+      "to": "rec"
+    },
+    {
+      "from": "rec",
+      "to": "each"
+    }
+  ]
+}

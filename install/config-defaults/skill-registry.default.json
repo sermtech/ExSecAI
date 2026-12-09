@@ -1,0 +1,397 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-02-24",
+  "total_skills": 23,
+  "total_agents": 12,
+  "skills": {
+    "document_manipulation": {
+      "category": "Document Manipulation",
+      "description": "Create and edit professional documents",
+      "skills": [
+        {
+          "id": "excel-master",
+          "name": "Excel Master",
+          "description": "Excel spreadsheet creation and editing with formulas, charts, pivot tables",
+          "path": "SKILLS/excel-master",
+          "status": "complete",
+          "cli": "excel_cli.py",
+          "dependencies": ["openpyxl", "pandas"],
+          "use_cases": ["spreadsheet creation", "data import", "chart generation", "template application"]
+        },
+        {
+          "id": "word-master",
+          "name": "Word Master",
+          "description": "Word document creation and editing with formatting, templates",
+          "path": "SKILLS/word-master",
+          "status": "complete",
+          "cli": "docx_cli.py",
+          "dependencies": ["python-docx"],
+          "use_cases": ["business letters", "resumes", "proposals", "reports"]
+        },
+        {
+          "id": "pdf-master",
+          "name": "PDF Master",
+          "description": "PDF creation from HTML/Markdown, text extraction, PDF manipulation",
+          "path": "SKILLS/pdf-master",
+          "status": "complete",
+          "cli": "pdf_cli.py",
+          "dependencies": ["weasyprint", "pdfplumber", "PyPDF2"],
+          "use_cases": ["report generation", "document conversion", "text extraction", "PDF merge/split"]
+        },
+        {
+          "id": "pptx-master",
+          "name": "PowerPoint Master",
+          "description": "PowerPoint presentation creation with slides, charts, images, animations",
+          "path": "SKILLS/pptx-master",
+          "status": "complete",
+          "cli": "pptx_cli.py",
+          "dependencies": ["python-pptx"],
+          "use_cases": ["presentation creation", "pitch decks", "training materials", "data visualization"]
+        }
+      ]
+    },
+    "research_content": {
+      "category": "Research & Writing",
+      "description": "Research and article writing with SEO optimization",
+      "skills": [
+        {
+          "id": "research-master",
+          "name": "Research Master",
+          "description": "Multi-source research with credibility scoring and cross-reference validation",
+          "path": "SKILLS/research-master",
+          "status": "complete",
+          "cli": "research_cli.py",
+          "dependencies": ["requests", "beautifulsoup4", "feedparser"],
+          "use_cases": ["topic research", "fact-checking", "comparative analysis", "trend analysis"],
+          "integration": ["smart-crawler"]
+        },
+        {
+          "id": "article-writer",
+          "name": "Article Writer",
+          "description": "SEO-optimized article and blog post creation with readability scoring",
+          "path": "SKILLS/article-writer",
+          "status": "complete",
+          "cli": "article_cli.py",
+          "dependencies": ["textstat"],
+          "use_cases": ["blog posts", "long-form articles", "tutorials", "listicles"],
+          "integration": ["research-master"]
+        }
+      ]
+    },
+    "social_media": {
+      "category": "Social Media",
+      "description": "Social media content creation and monitoring (placeholder for full implementation)",
+      "skills": [
+        {
+          "id": "twitter-content",
+          "name": "Twitter Content",
+          "description": "Twitter/X content creation - single tweets and threads",
+          "path": "SKILLS/twitter-content",
+          "status": "planned",
+          "use_cases": ["tweets", "threads", "polls"]
+        },
+        {
+          "id": "instagram-content",
+          "name": "Instagram Content",
+          "description": "Instagram content creation - captions, hashtags, image preparation",
+          "path": "SKILLS/instagram-content",
+          "status": "planned",
+          "use_cases": ["feed posts", "carousel posts", "reels", "stories"]
+        },
+        {
+          "id": "facebook-content",
+          "name": "Facebook Content",
+          "description": "Facebook content creation - posts, events, groups",
+          "path": "SKILLS/facebook-content",
+          "status": "planned",
+          "use_cases": ["status posts", "events", "group posting"]
+        },
+        {
+          "id": "reddit-content",
+          "name": "Reddit Content",
+          "description": "Reddit content creation with subreddit research and rules",
+          "path": "SKILLS/reddit-content",
+          "status": "planned",
+          "use_cases": ["subreddit posts", "discussions", "AMAs"]
+        },
+        {
+          "id": "reddit-scraper",
+          "name": "Reddit Scraper",
+          "description": "Reddit content extraction and monitoring",
+          "path": "SKILLS/reddit-scraper",
+          "status": "planned",
+          "use_cases": ["trend monitoring", "sentiment analysis", "topic extraction"]
+        },
+        {
+          "id": "twitter-scraper",
+          "name": "Twitter Scraper",
+          "description": "Twitter/X content extraction and monitoring",
+          "path": "SKILLS/twitter-scraper",
+          "status": "planned",
+          "use_cases": ["hashtag monitoring", "influencer tracking", "sentiment analysis"]
+        }
+      ]
+    },
+    "presentation_publishing": {
+      "category": "Presentation & Publishing",
+      "description": "Presentation design and web publishing (placeholder for full implementation)",
+      "skills": [
+        {
+          "id": "presentation-master",
+          "name": "Presentation Master",
+          "description": "Google Slides creation via Nanobanana Pro API",
+          "path": "SKILLS/presentation-master",
+          "status": "planned",
+          "use_cases": ["Google Slides generation", "collaborative presentations"]
+        },
+        {
+          "id": "presentation-designer",
+          "name": "Presentation Designer",
+          "description": "HTML-based presentations with reveal.js/impress.js",
+          "path": "SKILLS/presentation-designer",
+          "status": "planned",
+          "use_cases": ["interactive presentations", "web-based decks", "custom animations"]
+        },
+        {
+          "id": "wordpress-master",
+          "name": "WordPress Master",
+          "description": "WordPress content management and publishing",
+          "path": "SKILLS/wordpress-master",
+          "status": "planned",
+          "use_cases": ["blog publishing", "content management", "SEO optimization"]
+        },
+        {
+          "id": "canva-designer",
+          "name": "Canva Designer",
+          "description": "Canva design creation via browser automation",
+          "path": "SKILLS/canva-designer",
+          "status": "planned",
+          "use_cases": ["social graphics", "infographics", "presentations", "print design"]
+        }
+      ]
+    },
+    "enterprise": {
+      "category": "Enterprise Capabilities",
+      "description": "High-impact productivity and analysis tools (placeholder for full implementation)",
+      "skills": [
+        {
+          "id": "crm-manager",
+          "name": "CRM Manager",
+          "description": "Customer relationship management - contacts, deals, pipelines",
+          "path": "SKILLS/crm-manager",
+          "status": "planned",
+          "use_cases": ["HubSpot integration", "Salesforce integration", "deal tracking"]
+        },
+        {
+          "id": "data-visualizer",
+          "name": "Data Visualizer",
+          "description": "Data analysis and visualization with pandas, plotly, streamlit",
+          "path": "SKILLS/data-visualizer",
+          "status": "planned",
+          "use_cases": ["data analysis", "chart creation", "dashboard generation", "insights"]
+        },
+        {
+          "id": "financial-analyst",
+          "name": "Financial Analyst",
+          "description": "Financial modeling, DCF analysis, ratio calculation",
+          "path": "SKILLS/financial-analyst",
+          "status": "planned",
+          "use_cases": ["financial modeling", "valuation", "budget analysis", "forecasting"]
+        },
+        {
+          "id": "project-manager",
+          "name": "Project Manager",
+          "description": "Project and product management - specs, roadmaps, tracking",
+          "path": "SKILLS/project-manager",
+          "status": "planned",
+          "use_cases": ["Jira integration", "roadmap generation", "sprint planning", "spec writing"]
+        }
+      ]
+    },
+    "job_search": {
+      "category": "Job Search & Applications",
+      "description": "Automated job discovery, scoring, and application pipeline",
+      "skills": [
+        {
+          "id": "apply-pilot",
+          "name": "Apply Pilot",
+          "description": "AI-powered autonomous job application pipeline - discover, score, tailor, apply",
+          "path": ".pi/skills/apply-pilot",
+          "status": "complete",
+          "cli": "applypilot_cli.py",
+          "dependencies": ["typer", "httpx", "beautifulsoup4", "playwright", "pandas", "pyyaml"],
+          "use_cases": ["job discovery", "resume tailoring", "cover letter generation", "automated applications"],
+          "integration": ["research-master", "agent-browser"]
+        }
+      ]
+    },
+    "automation": {
+      "category": "Automation & Workflows",
+      "description": "Autonomous coding loops and workflow automation tools",
+      "skills": [
+        {
+          "id": "ralph-loop",
+          "name": "Ralph Loop",
+          "description": "Agent-agnostic autonomous coding loop - iterative PRD-driven task completion with fresh context per iteration",
+          "path": ".pi/skills/ralph-loop",
+          "status": "complete",
+          "cli": "scripts/ralph/ralph.ts",
+          "dependencies": ["tsx"],
+          "use_cases": ["autonomous feature implementation", "PRD-driven development", "multi-story task completion", "iterative coding loops"]
+        }
+      ]
+    },
+    "media_creation": {
+      "category": "Media Creation",
+      "description": "Video and multimedia content creation from AI-generated scene descriptions",
+      "skills": [
+        {
+          "id": "video-master",
+          "name": "Video Master",
+          "description": "AI-driven video creation pipeline with FFmpeg and Remotion engines. Fetches stock media from Pexels/Pixabay, renders from JSON scene descriptions.",
+          "path": ".pi/skills/video-master",
+          "status": "complete",
+          "cli": "dist/cli.js",
+          "dependencies": ["remotion", "commander", "ajv", "ffmpeg"],
+          "use_cases": ["explainer videos", "social media shorts", "marketing promos", "photo slideshows"],
+          "env_vars": ["PEXELS_API_KEY", "FREESOUND_API_KEY"]
+        }
+      ]
+    }
+  },
+  "agents": {
+    "content": [
+      {
+        "id": "content-strategist",
+        "name": "Content Strategist",
+        "description": "SEO-aware, audience-focused content planning",
+        "path": "AGENTS/content-strategist.md",
+        "focus": ["audience research", "SEO", "content strategy", "distribution"]
+      },
+      {
+        "id": "technical-writer",
+        "name": "Technical Writer",
+        "description": "Clear, structured documentation and tutorials",
+        "path": "AGENTS/technical-writer.md",
+        "focus": ["clarity", "structure", "examples", "accuracy"]
+      },
+      {
+        "id": "content-publisher",
+        "name": "Content Publisher",
+        "description": "SEO-aware, metadata-complete content publishing",
+        "path": "AGENTS/content-publisher.md",
+        "focus": ["SEO implementation", "publishing workflow", "promotion", "monitoring"]
+      }
+    ],
+    "social": [
+      {
+        "id": "social-media-manager",
+        "name": "Social Media Manager",
+        "description": "Engaging, on-trend, platform-aware social content",
+        "path": "AGENTS/social-media-manager.md",
+        "focus": ["platform expertise", "engagement", "trends", "community"]
+      },
+      {
+        "id": "community-manager",
+        "name": "Community Manager",
+        "description": "Engagement-focused, conversational community building",
+        "path": "AGENTS/community-manager.md",
+        "focus": ["member engagement", "moderation", "relationship building", "growth"]
+      }
+    ],
+    "visual": [
+      {
+        "id": "graphic-designer",
+        "name": "Graphic Designer",
+        "description": "Visual-first, brand-consistent design",
+        "path": "AGENTS/graphic-designer.md",
+        "focus": ["visual hierarchy", "color theory", "typography", "accessibility"]
+      },
+      {
+        "id": "presentation-designer",
+        "name": "Presentation Designer",
+        "description": "Storytelling, visual flow, narrative design",
+        "path": "AGENTS/presentation-designer.md",
+        "focus": ["narrative", "visual storytelling", "engagement", "flow"]
+      }
+    ],
+    "analytical": [
+      {
+        "id": "data-analyst",
+        "name": "Data Analyst",
+        "description": "Quantitative analysis, visualization, insights",
+        "path": "AGENTS/data-analyst.md",
+        "focus": ["statistics", "visualization", "insights", "storytelling"]
+      },
+      {
+        "id": "financial-analyst",
+        "name": "Financial Analyst",
+        "description": "Rigorous, risk-aware financial analysis",
+        "path": "AGENTS/financial-analyst.md",
+        "focus": ["modeling", "valuation", "risk assessment", "assumptions"]
+      },
+      {
+        "id": "fact-checker",
+        "name": "Fact Checker",
+        "description": "Skeptical, evidence-based verification",
+        "path": "AGENTS/fact-checker.md",
+        "focus": ["verification", "source quality", "logic", "evidence"]
+      }
+    ],
+    "business": [
+      {
+        "id": "product-manager",
+        "name": "Product Manager",
+        "description": "Strategic, user-focused product decisions",
+        "path": "AGENTS/product-manager.md",
+        "focus": ["user research", "strategy", "prioritization", "outcomes"]
+      },
+      {
+        "id": "sales-specialist",
+        "name": "Sales Specialist",
+        "description": "Pipeline-focused, relationship-driven selling",
+        "path": "AGENTS/sales-specialist.md",
+        "focus": ["qualification", "relationships", "pipeline", "value alignment"]
+      }
+    ]
+  },
+  "skill_usage_examples": {
+    "research_to_article_to_social": {
+      "name": "Research -> Article -> Social Pipeline",
+      "skills": ["research-master", "article-writer", "twitter-content", "instagram-content"],
+      "agents": ["content-strategist", "technical-writer", "social-media-manager"],
+      "description": "End-to-end content creation: research topic, write blog post, create social posts"
+    },
+    "document_automation": {
+      "name": "Document Automation",
+      "skills": ["excel-master", "pptx-master", "pdf-master"],
+      "agents": ["content-publisher"],
+      "description": "Generate Excel reports, create presentation, export as PDF"
+    },
+    "multi_channel_campaign": {
+      "name": "Multi-Channel Campaign",
+      "skills": ["research-master", "article-writer", "canva-designer", "wordpress-master"],
+      "agents": ["content-strategist", "graphic-designer", "social-media-manager"],
+      "description": "Research topic, write article, design graphics, publish to WordPress and social"
+    },
+    "financial_reporting": {
+      "name": "Financial Reporting",
+      "skills": ["excel-master", "data-visualizer", "financial-analyst", "pptx-master"],
+      "agents": ["financial-analyst", "data-analyst"],
+      "description": "Analyze financial data, create charts, build presentation with insights"
+    },
+    "job_application_pipeline": {
+      "name": "Job Application Pipeline",
+      "skills": ["apply-pilot", "research-master"],
+      "agents": ["admin-assistant"],
+      "description": "Discover jobs, score fit, tailor resumes, generate cover letters, auto-apply"
+    }
+  },
+  "integration_notes": {
+    "windows_unicode": "All Python skills include UTF-8 codec wrapper for Windows compatibility",
+    "cli_pattern": "All skills follow CLI pattern: uv run {skill}_cli.py {command} {args}",
+    "template_system": "Each skill includes reusable templates in templates/ directory with metadata.json",
+    "agent_injection": "Agents are injected via Agent: {agent-name} directive in tasks",
+    "future_enhancement": "Planned: MCP connector layer for external APIs (CRM, Google Workspace, Jira)"
+  }
+}

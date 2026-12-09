@@ -1,0 +1,774 @@
+[
+ {
+  "nav": {
+   "responseEnd": 3,
+   "domInteractive": 18,
+   "domContentLoaded": 234,
+   "loadEvent": 236
+  },
+  "paints": {
+   "first-paint": 187,
+   "first-contentful-paint": 418
+  },
+  "counts": {
+   "resources": 34,
+   "js": 10,
+   "css": 2,
+   "api": 19
+  },
+  "transferKB": {
+   "js": 7219,
+   "css": 300,
+   "api": 1479,
+   "all": 9020
+  },
+  "decodedKB": {
+   "js": 7216,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 384,
+    "start": 568
+   },
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 372,
+    "start": 304
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 359,
+    "start": 304
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 357,
+    "start": 310
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 356,
+    "start": 309
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 356,
+    "start": 309
+   },
+   {
+    "url": "/api/favorites",
+    "kb": 2,
+    "ms": 355,
+    "start": 309
+   },
+   {
+    "url": "/api/schedule",
+    "kb": 5,
+    "ms": 337,
+    "start": 568
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 334,
+    "start": 303
+   },
+   {
+    "url": "/api/agents",
+    "kb": 24,
+    "ms": 299,
+    "start": 303
+   },
+   {
+    "url": "/api/events/activities?limit=10",
+    "kb": 2,
+    "ms": 299,
+    "start": 568
+   },
+   {
+    "url": "/api/voice",
+    "kb": 1,
+    "ms": 285,
+    "start": 301
+   }
+  ],
+  "biggest": [
+   {
+    "url": "vendor-excalidraw-BLQ629On.js",
+    "transferKB": 4732,
+    "ms": 44,
+    "start": 12
+   },
+   {
+    "url": "index-DQ4hDI78.js",
+    "transferKB": 2152,
+    "ms": 19,
+    "start": 12
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 372,
+    "start": 304
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 284,
+    "start": 301
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 8,
+    "start": 12
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 12,
+    "start": 13
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 359,
+    "start": 304
+   },
+   {
+    "url": "vendor-excalidraw-LGMIhlcU.css",
+    "transferKB": 142,
+    "ms": 12,
+    "start": 12
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 334,
+    "start": 303
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 145,
+    "start": 300
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 44,
+    "start": 300
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 9,
+    "start": 12
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 145,
+    "d": 88
+   }
+  ],
+  "longTaskTotalMs": 88,
+  "profile": "baseline (EventSource live)",
+  "wallClockToLoadMs": 6253,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 2,
+   "domInteractive": 19,
+   "domContentLoaded": 224,
+   "loadEvent": 226
+  },
+  "paints": {
+   "first-paint": 265,
+   "first-contentful-paint": 331
+  },
+  "counts": {
+   "resources": 35,
+   "js": 10,
+   "css": 2,
+   "api": 20
+  },
+  "transferKB": {
+   "js": 7219,
+   "css": 300,
+   "api": 1479,
+   "all": 9020
+  },
+  "decodedKB": {
+   "js": 7216,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 379,
+    "start": 296
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 376,
+    "start": 296
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 376,
+    "start": 300
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 376,
+    "start": 300
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 375,
+    "start": 300
+   },
+   {
+    "url": "/api/favorites",
+    "kb": 2,
+    "ms": 374,
+    "start": 299
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 353,
+    "start": 295
+   },
+   {
+    "url": "/api/agents",
+    "kb": 24,
+    "ms": 319,
+    "start": 295
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 307,
+    "start": 292
+   },
+   {
+    "url": "/api/voice",
+    "kb": 1,
+    "ms": 307,
+    "start": 293
+   },
+   {
+    "url": "/api/terminal/sessions",
+    "kb": 0,
+    "ms": 306,
+    "start": 294
+   },
+   {
+    "url": "/api/settings",
+    "kb": 4,
+    "ms": 306,
+    "start": 295
+   }
+  ],
+  "biggest": [
+   {
+    "url": "vendor-excalidraw-BLQ629On.js",
+    "transferKB": 4732,
+    "ms": 46,
+    "start": 13
+   },
+   {
+    "url": "index-DQ4hDI78.js",
+    "transferKB": 2152,
+    "ms": 19,
+    "start": 13
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 379,
+    "start": 296
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 307,
+    "start": 292
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 7,
+    "start": 13
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 16,
+    "start": 13
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 376,
+    "start": 296
+   },
+   {
+    "url": "vendor-excalidraw-LGMIhlcU.css",
+    "transferKB": 142,
+    "ms": 16,
+    "start": 13
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 353,
+    "start": 295
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 161,
+    "start": 291
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 48,
+    "start": 291
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 8,
+    "start": 13
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 136,
+    "d": 88
+   }
+  ],
+  "longTaskTotalMs": 88,
+  "profile": "no-eventsource",
+  "wallClockToLoadMs": 6236,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 175,
+   "domInteractive": 215,
+   "domContentLoaded": 37649,
+   "loadEvent": 37655
+  },
+  "paints": {
+   "first-paint": 5402,
+   "first-contentful-paint": 37920
+  },
+  "counts": {
+   "resources": 35,
+   "js": 10,
+   "css": 2,
+   "api": 20
+  },
+  "transferKB": {
+   "js": 7219,
+   "css": 300,
+   "api": 1479,
+   "all": 9020
+  },
+  "decodedKB": {
+   "js": 7216,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 8004,
+    "start": 37937
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 4912,
+    "start": 37919
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 4312,
+    "start": 37938
+   },
+   {
+    "url": "/api/schedule",
+    "kb": 5,
+    "ms": 2827,
+    "start": 38108
+   },
+   {
+    "url": "/api/events/activities?limit=10",
+    "kb": 2,
+    "ms": 2705,
+    "start": 38106
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 2677,
+    "start": 37935
+   },
+   {
+    "url": "/api/commands",
+    "kb": 2,
+    "ms": 2569,
+    "start": 38101
+   },
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 2540,
+    "start": 38103
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 2459,
+    "start": 37995
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 2274,
+    "start": 37993
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 2246,
+    "start": 37990
+   },
+   {
+    "url": "/api/ralph-loops",
+    "kb": 66,
+    "ms": 2108,
+    "start": 37911
+   }
+  ],
+  "biggest": [
+   {
+    "url": "vendor-excalidraw-BLQ629On.js",
+    "transferKB": 4732,
+    "ms": 36948,
+    "start": 192
+   },
+   {
+    "url": "index-DQ4hDI78.js",
+    "transferKB": 2152,
+    "ms": 24220,
+    "start": 191
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 8004,
+    "start": 37937
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 4912,
+    "start": 37919
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 4941,
+    "start": 192
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 5127,
+    "start": 193
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 4312,
+    "start": 37938
+   },
+   {
+    "url": "vendor-excalidraw-LGMIhlcU.css",
+    "transferKB": 142,
+    "ms": 4005,
+    "start": 193
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 2677,
+    "start": 37935
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 2108,
+    "start": 37911
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 1954,
+    "start": 37909
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 1417,
+    "start": 192
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 37240,
+    "d": 409
+   },
+   {
+    "s": 37656,
+    "d": 131
+   },
+   {
+    "s": 37788,
+    "d": 102
+   },
+   {
+    "s": 37893,
+    "d": 118
+   },
+   {
+    "s": 39619,
+    "d": 70
+   }
+  ],
+  "longTaskTotalMs": 830,
+  "profile": "throttled 4xCPU/Fast3G, no-eventsource",
+  "wallClockToLoadMs": 49667,
+  "pageErrors": []
+ },
+ {
+  "nav": {
+   "responseEnd": 177,
+   "domInteractive": 222,
+   "domContentLoaded": 37617,
+   "loadEvent": 37624
+  },
+  "paints": {
+   "first-paint": 5408,
+   "first-contentful-paint": 37888
+  },
+  "counts": {
+   "resources": 34,
+   "js": 10,
+   "css": 2,
+   "api": 19
+  },
+  "transferKB": {
+   "js": 7219,
+   "css": 300,
+   "api": 1479,
+   "all": 9020
+  },
+  "decodedKB": {
+   "js": 7216,
+   "api": 1473
+  },
+  "apiCalls": [
+   {
+    "url": "/api/prompts",
+    "kb": 850,
+    "ms": 8649,
+    "start": 37897
+   },
+   {
+    "url": "/api/chat/sessions",
+    "kb": 244,
+    "ms": 5372,
+    "start": 37879
+   },
+   {
+    "url": "/api/schedule",
+    "kb": 5,
+    "ms": 5318,
+    "start": 38058
+   },
+   {
+    "url": "/api/events/activities?limit=10",
+    "kb": 2,
+    "ms": 5086,
+    "start": 38054
+   },
+   {
+    "url": "/api/status",
+    "kb": 1,
+    "ms": 4902,
+    "start": 38051
+   },
+   {
+    "url": "/api/commands",
+    "kb": 2,
+    "ms": 4748,
+    "start": 38047
+   },
+   {
+    "url": "/api/models",
+    "kb": 144,
+    "ms": 4708,
+    "start": 37900
+   },
+   {
+    "url": "/api/skills",
+    "kb": 70,
+    "ms": 2676,
+    "start": 37895
+   },
+   {
+    "url": "/api/tts/voices",
+    "kb": 2,
+    "ms": 2478,
+    "start": 37952
+   },
+   {
+    "url": "/api/scheduler/status",
+    "kb": 0,
+    "ms": 2294,
+    "start": 37948
+   },
+   {
+    "url": "/api/workspaces",
+    "kb": 2,
+    "ms": 2265,
+    "start": 37945
+   },
+   {
+    "url": "/api/ralph-loops",
+    "kb": 66,
+    "ms": 2120,
+    "start": 37873
+   }
+  ],
+  "biggest": [
+   {
+    "url": "vendor-excalidraw-BLQ629On.js",
+    "transferKB": 4732,
+    "ms": 36926,
+    "start": 198
+   },
+   {
+    "url": "index-DQ4hDI78.js",
+    "transferKB": 2152,
+    "ms": 24213,
+    "start": 197
+   },
+   {
+    "url": "prompts",
+    "transferKB": 850,
+    "ms": 8649,
+    "start": 37897
+   },
+   {
+    "url": "sessions",
+    "transferKB": 244,
+    "ms": 5372,
+    "start": 37879
+   },
+   {
+    "url": "vendor-react-B3WTQlgH.js",
+    "transferKB": 189,
+    "ms": 4935,
+    "start": 198
+   },
+   {
+    "url": "index-C_7YWNiX.css",
+    "transferKB": 158,
+    "ms": 5122,
+    "start": 199
+   },
+   {
+    "url": "models",
+    "transferKB": 144,
+    "ms": 4708,
+    "start": 37900
+   },
+   {
+    "url": "vendor-excalidraw-LGMIhlcU.css",
+    "transferKB": 142,
+    "ms": 4008,
+    "start": 199
+   },
+   {
+    "url": "skills",
+    "transferKB": 70,
+    "ms": 2676,
+    "start": 37895
+   },
+   {
+    "url": "ralph-loops",
+    "transferKB": 66,
+    "ms": 2120,
+    "start": 37873
+   },
+   {
+    "url": "tasks",
+    "transferKB": 60,
+    "ms": 1954,
+    "start": 37868
+   },
+   {
+    "url": "vendor-icons-BHEJa_-J.js",
+    "transferKB": 44,
+    "ms": 1409,
+    "start": 199
+   }
+  ],
+  "longTasks": [
+   {
+    "s": 37299,
+    "d": 318
+   },
+   {
+    "s": 37625,
+    "d": 121
+   },
+   {
+    "s": 37746,
+    "d": 104
+   },
+   {
+    "s": 37853,
+    "d": 112
+   }
+  ],
+  "longTaskTotalMs": 655,
+  "profile": "throttled 4xCPU/Fast3G, EventSource live",
+  "wallClockToLoadMs": 49639,
+  "pageErrors": []
+ }
+]

@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "member-occasions",
+  "label": "Member occasions",
+  "uses": [],
+  "nodes": [
+    {
+      "id": "wake",
+      "kind": "trigger",
+      "label": "Every morning"
+    },
+    {
+      "id": "settings",
+      "kind": "step",
+      "type": "set",
+      "label": "Settings you edit",
+      "config": {
+        "fields": {
+          "historyDays": 365,
+          "historyMax": 8
+        }
+      }
+    },
+    {
+      "id": "members",
+      "kind": "step",
+      "type": "table",
+      "label": "Read the members table",
+      "config": {
+        "table": "members",
+        "op": "read"
+      }
+    },
+    {
+      "id": "due",
+      "kind": "step",
+      "type": "filter",
+      "label": "Members with an occasion today",
+      "config": {
+        "list": "{{ members }}",
+        "combinator": "or",
+        "conditions": [
+          {
+            "left": "{{ item.birthday }}",
+            "op": "anniversaryWithinDays",
+            "right": 0
+          },
+          {
+            "left": "{{ item.anniversary }}",
+            "op": "anniversaryWithinDays",
+            "right": 0
+          },
+          {
+            "left": "{{ item.member_since }}",
+            "op": "anniversaryWithinDays",
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "any",
+      "kind": "branch",
+      "type": "if",
+      "label": "Anyone today?",
+      "outputs": [
+        "true",
+        "false"
+      ],
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ due | length }}",
+            "op": "gt",
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "each",
+      "kind": "loop",
+      "type": "for-each",
+      "label": "For each member",
+      "outputs": [
+        "done",
+        "each"
+      ],
+      "config": {
+        "list": "{{ due }}"
+      }
+    },
+    {
+      "id": "has-email",
+      "kind": "branch",
+      "type": "if",
+      "label": "Has an email address?",
+      "outputs": [
+        "true",
+        "false"
+      ],
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "left": "{{ item.email }}",
+            "op": "isNotEmpty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "history",
+      "kind": "step",
+      "type": "google",
+      "label": "Mail with this member",
+      "config": {
+        "command": "gmail-search",
+        "args": {
+          "query": "(from:{{ item.email }} OR to:{{ item.email }}) newer_than:{{ settings.historyDays }}d",
+          "max-results": "{{ settings.historyMax }}"
+        }
+      }
+    },
+    {
+      "id": "evidence",
+      "kind": "step",
+      "type": "set",
+      "label": "Cap what the model reads",
+      "config": {
+        "fields": {
+          "history": "{{ history.data.messages | json | truncate \"8000\" }}"
+        }
+      }
+    },
+    {
+      "id": "msg-email",
+      "kind": "step",
+      "type": "write",
+      "label": "Write the message in his voice",
+      "config": {
+        "output": "json",
+        "prompt": "Today is {{ today }}. A church member has an occasion today: the month and day of one of the three dates below equals today's month and day (a February 29 date counts as February 28 in a year that is not a leap year). Name the occasion that matches; if more than one matches, choose the first of birthday, wedding-anniversary, membership-anniversary. birthday is the birthday column, wedding-anniversary the anniversary column, membership-anniversary the member_since column. It is STAGED as a draft or pasted by the professor himself; nothing is sent.\n\nAnswer with one JSON object and nothing else: occasion, subject, message.\n\nHOW TO WRITE IT\n{{ file \"rules/message.md\" }}\n\nHOW HE WRITES\n{{ file \"/MEMORY/voice/email-voice.md\" }}\n\nTHE MEMBER (json row: name, email, birthday, anniversary, member_since):\n{{ item | json }}\n\nRECENT MAIL WITH THIS MEMBER (json list, empty when none):\n{{ evidence.history }}",
+        "schema": {
+          "type": "object",
+          "required": [
+            "occasion",
+            "subject",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "occasion": {
+              "type": "string",
+              "enum": [
+                "birthday",
+                "wedding-anniversary",
+                "membership-anniversary"
+              ],
+              "description": "The occasion whose date matches today's month and day."
+            },
+            "subject": {
+              "type": "string",
+              "description": "A short email subject."
+            },
+            "message": {
+              "type": "string",
+              "description": "The message text only."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "draft",
+      "kind": "step",
+      "type": "google",
+      "label": "Stage it as a draft, never send",
+      "config": {
+        "command": "gmail-draft",
+        "args": {
+          "to": "{{ item.email }}",
+          "subject": "{{ msg-email.subject }}",
+          "body": "{{ msg-email.message }}"
+        }
+      }
+    },
+    {
+      "id": "log-email",
+      "kind": "step",
+      "type": "table",
+      "label": "Log the communication",
+      "config": {
+        "table": "communications",
+        "op": "append",
+        "row": {
+          "date": "{{ today }}",
+          "name": "{{ item.name }}",
+          "email": "{{ item.email }}",
+          "occasion": "{{ msg-email.occasion }}",
+          "channel": "email-draft",
+          "subject": "{{ msg-email.subject }}",
+          "message": "{{ msg-email.message }}"
+        }
+      }
+    },
+    {
+      "id": "rec-email",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: drafted",
+      "config": {
+        "fields": {
+          "line": "{{ item.name }} ({{ msg-email.occasion }}): draft {{ draft.data.draftId }} staged to {{ item.email }}.\n{{ msg-email.message }}\n"
+        }
+      }
+    },
+    {
+      "id": "msg-manual",
+      "kind": "step",
+      "type": "write",
+      "label": "Write the message for pasting",
+      "config": {
+        "output": "json",
+        "prompt": "Today is {{ today }}. A church member has an occasion today: the month and day of one of the three dates below equals today's month and day (a February 29 date counts as February 28 in a year that is not a leap year). Name the occasion that matches; if more than one matches, choose the first of birthday, wedding-anniversary, membership-anniversary. birthday is the birthday column, wedding-anniversary the anniversary column, membership-anniversary the member_since column. It is STAGED as a draft or pasted by the professor himself; nothing is sent.\n\nAnswer with one JSON object and nothing else: occasion, subject, message.\n\nHOW TO WRITE IT\n{{ file \"rules/message.md\" }}\n\nHOW HE WRITES\n{{ file \"/MEMORY/voice/email-voice.md\" }}\n\nTHE MEMBER (json row: name, email, birthday, anniversary, member_since):\n{{ item | json }}\n\nThere is no earlier mail to read: this member has no email address.",
+        "schema": {
+          "type": "object",
+          "required": [
+            "occasion",
+            "subject",
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "occasion": {
+              "type": "string",
+              "enum": [
+                "birthday",
+                "wedding-anniversary",
+                "membership-anniversary"
+              ],
+              "description": "The occasion whose date matches today's month and day."
+            },
+            "subject": {
+              "type": "string",
+              "description": "A short email subject."
+            },
+            "message": {
+              "type": "string",
+              "description": "The message text only."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "log-manual",
+      "kind": "step",
+      "type": "table",
+      "label": "Log the communication",
+      "config": {
+        "table": "communications",
+        "op": "append",
+        "row": {
+          "date": "{{ today }}",
+          "name": "{{ item.name }}",
+          "email": "",
+          "occasion": "{{ msg-manual.occasion }}",
+          "channel": "manual",
+          "subject": "{{ msg-manual.subject }}",
+          "message": "{{ msg-manual.message }}"
+        }
+      }
+    },
+    {
+      "id": "rec-manual",
+      "kind": "step",
+      "type": "set",
+      "label": "Record: no email, paste it",
+      "config": {
+        "fields": {
+          "line": "{{ item.name }} ({{ msg-manual.occasion }}): NO EMAIL ADDRESS, nothing drafted. Paste into WhatsApp or SMS:\n{{ msg-manual.message }}\n"
+        }
+      }
+    },
+    {
+      "id": "digest",
+      "kind": "step",
+      "type": "notify",
+      "label": "Tell me once",
+      "config": {
+        "text": "[exsecai] member occasions {{ today }}: {{ due | length }} member(s) today.\n\n{{ each | pluck \"line\" | lines }}\nDrafts are staged for members with an email; nothing was sent."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "wake",
+      "to": "settings"
+    },
+    {
+      "from": "settings",
+      "to": "members"
+    },
+    {
+      "from": "members",
+      "to": "due"
+    },
+    {
+      "from": "due",
+      "to": "any"
+    },
+    {
+      "from": "any",
+      "to": "each",
+      "port": 0
+    },
+    {
+      "from": "each",
+      "to": "digest",
+      "port": 0
+    },
+    {
+      "from": "each",
+      "to": "has-email",
+      "port": 1
+    },
+    {
+      "from": "has-email",
+      "to": "history",
+      "port": 0
+    },
+    {
+      "from": "has-email",
+      "to": "msg-manual",
+      "port": 1
+    },
+    {
+      "from": "history",
+      "to": "evidence"
+    },
+    {
+      "from": "evidence",
+      "to": "msg-email"
+    },
+    {
+      "from": "msg-email",
+      "to": "draft"
+    },
+    {
+      "from": "draft",
+      "to": "log-email"
+    },
+    {
+      "from": "log-email",
+      "to": "rec-email"
+    },
+    {
+      "from": "rec-email",
+      "to": "each"
+    },
+    {
+      "from": "msg-manual",
+      "to": "log-manual"
+    },
+    {
+      "from": "log-manual",
+      "to": "rec-manual"
+    },
+    {
+      "from": "rec-manual",
+      "to": "each"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The app's own page (desktop/ui) only. No remote URL is listed, so the dashboard page on 127.0.0.1:3001 reaches no app command (Tauri refuses remote IPC without a remote capability).",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

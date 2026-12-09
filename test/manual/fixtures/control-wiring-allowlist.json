@@ -1,0 +1,70 @@
+[
+  {
+    "key": "div|ExSecAIDashboardProjectsTasksRalph Loops",
+    "reason": "the #root container itself, flagged interactive by the dehydrator's cursor:pointer heuristic (see src/lib/dehydrate.ts's own header on this exact failure mode). It has no click handler of its own; every real control inside it is separately audited."
+  },
+  {
+    "key": "nav|DashboardProjectsTasksRalph LoopsWorkflo",
+    "reason": "the sidebar <nav> wrapper itself, same heuristic false-positive as the #root entry above -- not a real control."
+  },
+  {
+    "key": "a|Settings",
+    "route": "/settings",
+    "reason": "the sidebar's own link to the page already being viewed. Clicking it while already on /settings correctly produces no navigation and no local effect. Route-scoped ON PURPOSE: the same link clicked from any other route must still navigate, and this entry must never mask that."
+  },
+  {
+    "key": "div|Settings",
+    "route": "/settings",
+    "reason": "the inner <div> the Settings nav link wraps around its label text -- same self-link no-op as the a|Settings entry, route-scoped for the same reason."
+  },
+  {
+    "key": "a|Captures",
+    "route": "/captures",
+    "reason": "the sidebar's own link to the page already being viewed, same reasoning and same route-scoping as a|Settings."
+  },
+  {
+    "key": "div|Captures",
+    "route": "/captures",
+    "reason": "the inner <div> the Captures nav link wraps, same reasoning as div|Settings."
+  },
+  {
+    "key": "button|General",
+    "reason": "the Settings page's own default-active tab button. Clicking the already-selected tab correctly produces no local effect (the content it would switch to is already shown)."
+  },
+  {
+    "key": "button|MidnightClassic dark, green accent",
+    "reason": "a theme swatch (ThemePicker.tsx). Applying a theme is a pure CSS custom-property + localStorage change with no server round trip and no change to its OWN label -- exactly the 'theme toggle' example the plan itself names as legitimately allowlisted."
+  },
+  {
+    "key": "button|OceanSlate-blue, cyan accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|EmberWarm charcoal, amber accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|RoyalDeep indigo, violet accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|PaperClassic light, green accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|Nord FrostMuted Nordic blue",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|DawnWarm cream, coral accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|SkyCrisp white, azure accent",
+    "reason": "theme swatch, see button|MidnightClassic dark, green accent."
+  },
+  {
+    "key": "button|Add",
+    "reason": "the free-text 'Add' buttons next to Skip Evaluation Keywords / Telegram / WhatsApp group-id fields (SettingsPage.tsx) are guarded by `if (value.trim())` -- correctly a no-op when clicked with the paired text input empty, which is exactly what this click-only audit does (it never types). Wiring these for real needs the type() action, out of scope for a click audit."
+  }
+]

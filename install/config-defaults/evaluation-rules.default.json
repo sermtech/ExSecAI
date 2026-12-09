@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "evaluateByDefault": false,
+  "riskLevels": {
+    "High": {
+      "alwaysEvaluate": true,
+      "maxSteps": 5
+    },
+    "Medium": {
+      "evaluateOn": ["contains_decision", "produces_deliverables"],
+      "maxSteps": 5
+    },
+    "Low": {
+      "evaluateOn": "never"
+    }
+  },
+  "evaluationCriteria": {
+    "contains_decision": "Task asks agent to make or recommend a decision",
+    "produces_deliverables": "Task produces files or outputs",
+    "involves_analysis": "Task analyzes data or information",
+    "expensive": "Task costs more than $0.05"
+  }
+}

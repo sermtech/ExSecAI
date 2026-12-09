@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server2 — File sharing command center</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="app-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-c"></div>
+
+    <main class="page-wrap">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <div class="eyebrow">Command center</div>
+                <h1>Share files with style.</h1>
+                <p class="hero-subtitle">
+                    A premium upload surface for fast personal delivery and small-team sharing — bold visuals, instant links, and a cleaner library for everything you publish.
+                </p>
+
+                <div class="hero-badges">
+                    <span>Instant links</span>
+                    <span>Premium delivery</span>
+                    <span>Local-first</span>
+                </div>
+            </div>
+
+            <div class="upload-stage">
+                <div class="upload-card drop-zone" id="dropZone">
+                    <div class="upload-orb">✦</div>
+                    <h2>Drop files to upload</h2>
+                    <p>or click to browse your device</p>
+                    <input type="file" id="fileInput" multiple hidden>
+                </div>
+
+                <div class="secondary-actions">
+                    <form class="inline-upload-form" action="/upload-native-page" method="POST" enctype="multipart/form-data">
+                        <label class="secondary-upload">
+                            <span>Standard upload</span>
+                            <input type="file" name="file" multiple>
+                        </label>
+                        <button class="btn btn-primary" type="submit">Upload with browser form</button>
+                    </form>
+                    <p class="helper-copy">If browser security blocks drag & drop, use the standard upload action.</p>
+                </div>
+
+                <form id="nativeUploadForm" action="/upload-native" method="POST" enctype="multipart/form-data" target="uploadTarget" hidden>
+                    <input type="file" id="nativeFileInput" name="file">
+                </form>
+                <iframe name="uploadTarget" id="uploadTarget" hidden></iframe>
+            </div>
+        </section>
+
+        {% if uploaded %}
+        <section class="status-banner success-banner">
+            <strong>Upload complete.</strong>
+            <span>{{ uploaded }} file(s) added to your library.</span>
+        </section>
+        {% endif %}
+
+        {% if error %}
+        <section class="status-banner error-banner">
+            <strong>Upload failed.</strong>
+            <span>{{ error }}</span>
+        </section>
+        {% endif %}
+
+        <section class="stats-grid">
+            <div class="stat-card stat-card-primary">
+                <span class="stat-label">Files</span>
+                <strong class="stat-value" id="totalFiles">0</strong>
+                <span class="stat-foot">Uploaded items</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Folders / zips</span>
+                <strong class="stat-value" id="totalFolders">0</strong>
+                <span class="stat-foot">Packaged shares</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Storage</span>
+                <strong class="stat-value" id="totalSize">0 B</strong>
+                <span class="stat-foot">Across your library</span>
+            </div>
+        </section>
+
+        <section class="progress-shell" id="progressContainer" style="display:none;">
+            <div class="progress-head">
+                <span>Upload activity</span>
+                <span id="progressText">Uploading…</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="library-panel">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">Library</div>
+                    <h2>Your shared files</h2>
+                    <p>Everything you’ve uploaded, with fast actions for download, link copy, and cleanup.</p>
+                </div>
+                <button class="refresh-btn" onclick="loadFiles()">Refresh</button>
+            </div>
+
+            <div class="file-list premium-list" id="fileList">
+                <div class="loading-state">
+                    <div class="loading-glow"></div>
+                    <p>Loading your command center…</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

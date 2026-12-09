@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/recurring",
+    "reason": "REVIEWED 2026-07-31. Legacy redirect only (App.tsx: <Navigate to=\"/schedule\" replace />) for old bookmarks; never a real page and never listed in lib/nav-groups.ts, so nav BFS can never reach it. Not a defect."
+  },
+  {
+    "path": "/tasks/new",
+    "reason": "REVIEWED 2026-07-31. Reached from page CONTENT, not the sidebar: TasksPage's \"+ New Task\" link, DashboardPage's quick-launch card, ProjectsPage row/detail actions, QuickMenu, and CommandPalette all link to it. Deliberately not a sidebar item. Not a defect."
+  },
+  {
+    "path": "/voice-diagnostics",
+    "reason": "REVIEWED 2026-07-31. Reached from page CONTENT: a link inside VoiceSettingsPanel.tsx (rendered from the Settings page), verified by grep -- 'Reachable at /voice-diagnostics (linked from the voice settings modal)' per that page's own header comment. Not in lib/nav-groups.ts, so nav BFS never reaches it. Not a defect."
+  }
+]

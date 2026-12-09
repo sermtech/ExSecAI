@@ -1,0 +1,20 @@
+# Secrets -- never commit
+.env
+.env.*
+*client_secret*.json
+*credentials*.json
+token*.json
+
+# One-off personal scripts (email bodies, addresses, Drive IDs) -- local only
+/_*.py
+
+# Environment and build output
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+*.egg-info/
+
+# Backups and stray files (git history replaces *.bak.*; "nul" is a Windows reserved name)
+*.bak.*
+nul

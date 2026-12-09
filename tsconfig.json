@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "target": "ESNext",
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true
+  },
+  "include": ["scripts/**/*.js", "scripts/**/*.ts", "*.js"],
+  "exclude": ["scripts/dashboard/client/**", "node_modules/**", "scripts/patches/**", "scripts/test-*.js", "scripts/automation/**"]
+}

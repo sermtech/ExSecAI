@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../schema/automation-graph.schema.json",
+  "id": "meeting-prep",
+  "label": "Meeting prep (day before)",
+  "uses": [],
+  "nodes": [
+    { "id": "wake", "kind": "trigger", "label": "Every day at 8:00 AM (set in the When tab)" },
+    {
+      "id": "settings",
+      "kind": "step",
+      "type": "set",
+      "label": "Settings you edit",
+      "config": {
+        "fields": {
+          "calendarKeyword": "CHANGE-ME-KEYWORD",
+          "calendarId": "primary",
+          "minutesFolderId": "CHANGE-ME-FOLDER-ID",
+          "draftTo": "professor@example.org",
+          "themesMonthRule": "once-per-calendar-month",
+          "historyDays": 30,
+          "historyMax": 20
+        }
+      }
+    },
+    {
+      "id": "keyword-set",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse the placeholder keyword",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ settings.calendarKeyword }}", "op": "isNotEmpty" },
+          { "left": "{{ settings.calendarKeyword }}", "op": "notContains", "right": "CHANGE-ME" }
+        ],
+        "message": "set calendarKeyword in the settings node before arming (it is still {{ settings.calendarKeyword }}). It is the word that appears in the title of the meeting's calendar event, for example the name of the meeting. Refusing to guess, because a wrong keyword prepares the wrong meeting or none."
+      }
+    },
+    {
+      "id": "folder-set",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse the placeholder minutes folder",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ settings.minutesFolderId }}", "op": "isNotEmpty" },
+          { "left": "{{ settings.minutesFolderId }}", "op": "notContains", "right": "CHANGE-ME" }
+        ],
+        "message": "set minutesFolderId in the settings node before arming (it is still {{ settings.minutesFolderId }}). It is the id of the Google Drive folder that holds the previous minutes; it is the last part of the folder's address in Drive. Refusing to guess, because a wrong folder summarises the wrong documents."
+      }
+    },
+    {
+      "id": "draft-to-set",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse a missing recipient",
+      "config": {
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ settings.draftTo }}", "op": "isNotEmpty" },
+          { "left": "{{ settings.draftTo }}", "op": "contains", "right": "@" }
+        ],
+        "message": "draftTo in the settings node is not an email address ({{ settings.draftTo }}). The agenda is only ever staged as a draft to that address."
+      }
+    },
+    {
+      "id": "rule-known",
+      "kind": "step",
+      "type": "guard",
+      "label": "Refuse a theme rule that is not implemented",
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ settings.themesMonthRule }}", "op": "equals", "right": "once-per-calendar-month" }],
+        "message": "themesMonthRule in the settings node is {{ settings.themesMonthRule }}, but only once-per-calendar-month is implemented: a theme already in data/themes-used.csv for the current month is not chosen again. The other reading (the list is replaced every month) is an open owner question, backlog W4; it needs its own node, not a different word here."
+      }
+    },
+    {
+      "id": "calendar",
+      "kind": "step",
+      "type": "google",
+      "label": "Calendar events around tomorrow",
+      "config": {
+        "command": "calendar-list",
+        "args": {
+          "calendar-id": "{{ settings.calendarId }}",
+          "time-min": "{{ today }}",
+          "time-max": "{{ today | addDays \"3\" }}",
+          "max-results": 50
+        }
+      }
+    },
+    {
+      "id": "meetings",
+      "kind": "step",
+      "type": "filter",
+      "label": "Tomorrow's events whose title has the keyword",
+      "config": {
+        "list": "{{ calendar.data.events }}",
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ item.start }}", "op": "isTomorrow" },
+          { "left": "{{ item.summary | lower }}", "op": "contains", "right": "{{ settings.calendarKeyword | lower }}" }
+        ]
+      }
+    },
+    {
+      "id": "any",
+      "kind": "branch",
+      "type": "if",
+      "label": "Is the meeting tomorrow?",
+      "outputs": ["true", "false"],
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ meetings | length }}", "op": "gt", "right": 0 }]
+      }
+    },
+    {
+      "id": "prepared",
+      "kind": "step",
+      "type": "table",
+      "label": "Was this meeting already prepared?",
+      "config": { "table": "themes-used", "op": "lookup", "key": "eventId", "match": "{{ meetings[0].id }}" }
+    },
+    {
+      "id": "fresh",
+      "kind": "branch",
+      "type": "if",
+      "label": "Not prepared yet?",
+      "outputs": ["true", "false"],
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ prepared }}", "op": "notExists" }]
+      }
+    },
+    {
+      "id": "has-attendees",
+      "kind": "step",
+      "type": "guard",
+      "label": "The meeting needs invited people",
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ meetings[0].attendees | length }}", "op": "gt", "right": 0 }],
+        "message": "the calendar event \"{{ meetings[0].summary }}\" has no attendees, so there is nobody to search mail for. Invite the participants on the event, or the mail history for this meeting cannot be gathered."
+      }
+    },
+    {
+      "id": "folder",
+      "kind": "step",
+      "type": "google",
+      "label": "List the minutes folder",
+      "config": {
+        "command": "drive-list",
+        "args": { "folder-id": "{{ settings.minutesFolderId }}", "max-results": 20 }
+      }
+    },
+    {
+      "id": "minutes-docs",
+      "kind": "step",
+      "type": "filter",
+      "label": "Google Docs only",
+      "config": {
+        "list": "{{ folder.data.files }}",
+        "combinator": "and",
+        "conditions": [{ "left": "{{ item.mimeType }}", "op": "equals", "right": "application/vnd.google-apps.document" }]
+      }
+    },
+    {
+      "id": "read-each",
+      "kind": "loop",
+      "type": "for-each",
+      "label": "For each of the first two minutes",
+      "outputs": ["done", "each"],
+      "config": { "list": "{{ minutes-docs | slice \"0,2\" }}" }
+    },
+    {
+      "id": "read-minutes",
+      "kind": "step",
+      "type": "google",
+      "label": "Read the document",
+      "config": { "command": "docs-get", "args": { "document-id": "{{ item.id }}" } }
+    },
+    {
+      "id": "minute",
+      "kind": "step",
+      "type": "set",
+      "label": "Keep the title and a capped text",
+      "config": {
+        "fields": {
+          "title": "{{ read-minutes.data.title }}",
+          "modified": "{{ item.modifiedTime }}",
+          "text": "{{ read-minutes.data.content | truncate \"6000\" }}"
+        }
+      }
+    },
+    {
+      "id": "participants",
+      "kind": "step",
+      "type": "set",
+      "label": "Who was invited",
+      "config": { "fields": { "emails": "{{ meetings[0].attendees | pluck \"email\" | join \" OR \" }}" } }
+    },
+    {
+      "id": "mail",
+      "kind": "step",
+      "type": "google",
+      "label": "Recent mail with the participants",
+      "config": {
+        "command": "gmail-search",
+        "args": {
+          "query": "({{ participants.emails }}) newer_than:{{ settings.historyDays }}d",
+          "max-results": "{{ settings.historyMax }}"
+        }
+      }
+    },
+    {
+      "id": "news",
+      "kind": "step",
+      "label": "Read the church website news (read-only)",
+      "config": {
+        "agent": {
+          "access": "read-only",
+          "prompt": "READ-ONLY TASK. Read the public news and announcements pages of the church website https://example.org and report what is current. You may only read: do not write or change any file, do not fill in or submit any form, do not send, post or publish anything, do not log in. Answer with at most eight short bullets, each with its date when the page shows one and the page it came from. If the site cannot be reached or shows nothing recent, say exactly that; never fill the gap from memory."
+        }
+      }
+    },
+    { "id": "news.model", "kind": "attachment", "label": "Model for the news reader", "config": { "harness": "pi", "model": null } },
+    {
+      "id": "themes",
+      "kind": "step",
+      "type": "table",
+      "label": "The rotating theme list",
+      "config": { "table": "themes", "op": "read" }
+    },
+    {
+      "id": "used-rows",
+      "kind": "step",
+      "type": "table",
+      "label": "Themes already used",
+      "config": { "table": "themes-used", "op": "read" }
+    },
+    {
+      "id": "used-now",
+      "kind": "step",
+      "type": "filter",
+      "label": "Used this calendar month",
+      "config": {
+        "list": "{{ used-rows }}",
+        "combinator": "and",
+        "conditions": [{ "left": "{{ item.month }}", "op": "equals", "right": "{{ today | date \"yyyy-MM\" }}" }]
+      }
+    },
+    {
+      "id": "unused",
+      "kind": "step",
+      "type": "filter",
+      "label": "Real themes not used this month",
+      "config": {
+        "list": "{{ themes }}",
+        "combinator": "and",
+        "conditions": [
+          { "left": "{{ item.theme }}", "op": "notContains", "right": "EXAMPLE" },
+          { "left": "{{ used-now | pluck \"theme\" }}", "op": "notContains", "right": "{{ item.theme }}" }
+        ]
+      }
+    },
+    {
+      "id": "has-theme",
+      "kind": "step",
+      "type": "guard",
+      "label": "A theme must be left",
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ unused | length }}", "op": "gt", "right": 0 }],
+        "message": "no theme is available: every real theme in data/themes.csv has been used this month, or the list still holds only the shipped EXAMPLE rows (rows with EXAMPLE in the theme are never used). Add themes to data/themes.csv."
+      }
+    },
+    {
+      "id": "plan",
+      "kind": "step",
+      "type": "write",
+      "label": "Agenda, devotional and theme",
+      "config": {
+        "output": "json",
+        "prompt": "Prepare the meeting below. It is STAGED as an email draft for a person to read, edit and send himself; nothing is sent.\n\nAnswer with one JSON object and nothing else:\n- agenda: a suggested agenda as plain text, one numbered line per item, in the order they should be taken. Build it from the previous minutes (unfinished items and decisions to follow up), the recent mail and the church news. Do not invent decisions, names, dates or amounts that are not in the evidence below.\n- devotional: a short devotional of at most 200 words on the chosen theme, suited to opening the meeting.\n- theme: the chosen theme, copied EXACTLY, letter for letter, from the AVAILABLE THEMES list below. Choose one; do not invent one.\n\nTHE MEETING: {{ meetings[0].summary }} on {{ meetings[0].start | date \"EEEE, MMMM dd\" }}\nLocation: {{ meetings[0].location }}\nDescription: {{ meetings[0].description }}\n\nPREVIOUS MINUTES, in the order the folder listed them (json list; empty when the folder has no Google Docs):\n{{ read-each | json | truncate \"14000\" }}\n\nRECENT MAIL WITH THE PARTICIPANTS (json):\n{{ mail.data.messages | json | truncate \"6000\" }}\n\nCHURCH WEBSITE NEWS:\n{{ news.text | truncate \"6000\" }}\n\nAVAILABLE THEMES (json list of {theme, description}):\n{{ unused | json | truncate \"4000\" }}",
+        "schema": {
+          "type": "object",
+          "required": ["agenda", "devotional", "theme"],
+          "additionalProperties": false,
+          "properties": {
+            "agenda": { "type": "string", "description": "The suggested agenda, numbered lines." },
+            "devotional": { "type": "string", "description": "A short devotional on the chosen theme." },
+            "theme": { "type": "string", "description": "The chosen theme, copied exactly from the available list." }
+          }
+        }
+      }
+    },
+    {
+      "id": "theme-valid",
+      "kind": "step",
+      "type": "guard",
+      "label": "The chosen theme must be one offered",
+      "config": {
+        "combinator": "and",
+        "conditions": [{ "left": "{{ unused | pluck \"theme\" }}", "op": "contains", "right": "{{ plan.theme }}" }],
+        "message": "the model chose the theme \"{{ plan.theme }}\", which is not in the list of themes available this month. Nothing was drafted."
+      }
+    },
+    {
+      "id": "draft",
+      "kind": "step",
+      "type": "google",
+      "label": "Stage the agenda as a draft, never send",
+      "config": {
+        "command": "gmail-draft",
+        "args": {
+          "to": "{{ settings.draftTo }}",
+          "subject": "Agenda: {{ meetings[0].summary }}, {{ meetings[0].start | date \"EEEE, MMMM dd\" }}",
+          "body": "{{ plan.agenda }}\n\nDevotional: {{ plan.theme }}\n\n{{ plan.devotional }}"
+        }
+      }
+    },
+    {
+      "id": "mark-used",
+      "kind": "step",
+      "type": "table",
+      "label": "Record the meeting and its theme",
+      "config": {
+        "table": "themes-used",
+        "op": "upsert",
+        "key": "eventId",
+        "match": "{{ meetings[0].id }}",
+        "row": {
+          "eventId": "{{ meetings[0].id }}",
+          "month": "{{ today | date \"yyyy-MM\" }}",
+          "theme": "{{ plan.theme }}",
+          "meeting": "{{ meetings[0].summary }}",
+          "meetingDate": "{{ meetings[0].start | date \"yyyy-MM-dd\" }}",
+          "draftId": "{{ draft.data.draftId }}"
+        }
+      }
+    },
+    {
+      "id": "tell",
+      "kind": "step",
+      "type": "notify",
+      "label": "Tell me once",
+      "config": {
+        "text": "[exsecai] meeting prep: a draft agenda for \"{{ meetings[0].summary }}\" ({{ meetings[0].start | date \"EEEE, MMMM dd\" }}) is staged for {{ settings.draftTo }}. Theme: {{ plan.theme }}. Draft {{ draft.data.draftId }}. Nothing was sent.",
+        "key": "{{ meetings[0].id }}"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "wake", "to": "settings" },
+    { "from": "settings", "to": "keyword-set" },
+    { "from": "keyword-set", "to": "folder-set" },
+    { "from": "folder-set", "to": "draft-to-set" },
+    { "from": "draft-to-set", "to": "rule-known" },
+    { "from": "rule-known", "to": "calendar" },
+    { "from": "calendar", "to": "meetings" },
+    { "from": "meetings", "to": "any" },
+    { "from": "any", "to": "prepared", "port": 0 },
+    { "from": "prepared", "to": "fresh" },
+    { "from": "fresh", "to": "has-attendees", "port": 0 },
+    { "from": "has-attendees", "to": "folder" },
+    { "from": "folder", "to": "minutes-docs" },
+    { "from": "minutes-docs", "to": "read-each" },
+    { "from": "read-each", "to": "participants", "port": 0 },
+    { "from": "read-each", "to": "read-minutes", "port": 1 },
+    { "from": "read-minutes", "to": "minute" },
+    { "from": "minute", "to": "read-each" },
+    { "from": "participants", "to": "mail" },
+    { "from": "mail", "to": "news" },
+    { "from": "news.model", "to": "news", "kind": "model" },
+    { "from": "news", "to": "themes" },
+    { "from": "themes", "to": "used-rows" },
+    { "from": "used-rows", "to": "used-now" },
+    { "from": "used-now", "to": "unused" },
+    { "from": "unused", "to": "has-theme" },
+    { "from": "has-theme", "to": "plan" },
+    { "from": "plan", "to": "theme-valid" },
+    { "from": "theme-valid", "to": "draft" },
+    { "from": "draft", "to": "mark-used" },
+    { "from": "mark-used", "to": "tell" }
+  ]
+}

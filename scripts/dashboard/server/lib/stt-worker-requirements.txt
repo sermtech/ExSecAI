@@ -1,0 +1,28 @@
+# Python dependencies for the STT worker (stt-worker.py).
+#
+# IMPORTANT: install these into the SAME interpreter the dashboard spawns --
+# the one EXSECAI_PYTHON names (findPythonBinary, python-binary.js). On this
+# machine that is a uv venv; rebuild it with:
+#
+#     uv venv --python 3.11 C:/Users/user/.venvs/exsecai-voice
+#     uv pip install --python C:/Users/user/.venvs/exsecai-voice/Scripts/python.exe
+#         -r desk-dictation/requirements.txt -r stt-worker-requirements.txt
+#
+# (run from scripts/dashboard/server/lib). Smart Turn (turn-worker.py) shares
+# the interpreter; its onnxruntime is listed in stt-worker-requirements.txt.
+
+# transcribe.cpp (ggml) is the ONLY STT engine -- prebuilt native lib on PyPI
+# (CPU + Vulkan bundled; loads via ctypes, so the py3-none wheel works on any
+# CPython 3). PINNED: the binding refuses a mismatched native provider
+# (fail-fast). Selects model ids 'parakeet-unified-en-0.6b' (English) and
+# 'nemotron-3.5-asr-streaming-0.6b' (multilingual). It does NOT pull
+# huggingface_hub (listed below). onnx-asr and faster-whisper were removed (Phase 1
+# simplification): a model id outside the transcribe.cpp table now fails loud.
+transcribe-cpp==0.1.3
+
+# Smart Turn endpointing (turn-worker.py) runs on the same interpreter.
+onnxruntime
+
+# GGUF resolver in stt-worker.py / capture-stt-worker.py (hf_hub_download). transcribe-cpp
+# 0.1.3 requires only transcribe-cpp-native, so this must be listed explicitly.
+huggingface_hub

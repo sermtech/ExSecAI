@@ -1,0 +1,32 @@
+/*
+ * Motion for the board spike. Keyframes and transitions only -- no custom
+ * properties, because src/lib/style-contract.test.ts requires every bare
+ * var(--token) referenced from TSX to be declared in one of the four stylesheets
+ * it knows about, and this file is not one of them. Board TSX therefore uses
+ * only tokens that already exist in index.css.
+ *
+ * Imported by the page, so it rides the page's own chunk.
+ */
+
+@keyframes board-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* One orchestrated entrance rather than scattered micro-interactions: the dock
+   lifts into place, its controls staggered by --board-delay set inline. */
+.board-rise {
+  animation: board-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The gauge is the page's one moving number; the ease matches .transition-press
+   in index.css so it feels like the same instrument. */
+.board-gauge-fill {
+  transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1), background-color 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* WCAG 2.3.3, same treatment index.css gives its own animations. */
+@media (prefers-reduced-motion: reduce) {
+  .board-rise { animation: none; }
+  .board-gauge-fill { transition: none; }
+}
