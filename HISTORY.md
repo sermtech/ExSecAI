@@ -1,6 +1,6 @@
 # ExSecAI history
 
-This repository was squashed for publication. The private development history had 2662 commits, from 2026-01-28 to 2026-12-09, adding 2174074 lines and removing 1026143 (sum of per-commit insertions and deletions). The dates and subjects below are the only part of that history kept; author names and emails are not included.
+This repository was squashed for publication. The private development history had 2663 commits, from 2026-01-28 to 2026-12-09, adding 2174081 lines and removing 1026144 (sum of per-commit insertions and deletions). The dates and subjects below are the only part of that history kept; author names and emails are not included.
 
 ## Commits (oldest first)
 
@@ -2666,3 +2666,4 @@ This repository was squashed for publication. The private development history ha
 - 2026-12-09  docs(decisions): record the open-source release setup, monetization options and the update path
 - 2026-12-09  docs(readme): phone screenshots from the demo instance
 - 2026-12-09  docs(readme): five phone shots fit one row
+- 2026-12-09  docs(readme): Why -- daily use since January 2026, privacy, local models, speech to action

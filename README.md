@@ -30,7 +30,13 @@ The dashboard is a mobile web app: open it from your phone over your own network
 
 ## Why?
 
-I created this app to be my executive AI secretary with best practices from other SOTA projects, and human readable with .md memory, tasks, settings, etc.
+I created this app to be my executive AI secretary, with best practices from other state-of-the-art projects, and human-readable: memory, tasks and settings are plain `.md` files.
+
+I have been building it since January 2026 (more than 2,600 commits so far) and I use it every day. The parts I like most:
+
+- **Privacy.** Your data stays on your machine, in plain files you can read and edit. The dashboard listens only on 127.0.0.1 unless you choose otherwise.
+- **Local models.** Agents can run on local models as well as cloud APIs, through the Pi SDK's model providers. Some of mine run on a consumer GPU.
+- **Speech to action.** Say the wake word or hold a key and talk: it becomes a task, a message to the right agent, or a command. Dictation also works in any Windows app.
 
 ## Status
 
